@@ -43,6 +43,7 @@ func (s *SitesDevices) ListSiteDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -100,6 +101,7 @@ func (s *SitesDevices) CountSiteDeviceConfigHistory(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -165,6 +167,7 @@ func (s *SitesDevices) SearchSiteDeviceConfigHistory(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -240,6 +243,7 @@ func (s *SitesDevices) CountSiteDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -331,6 +335,7 @@ func (s *SitesDevices) CountSiteDeviceEvents(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -402,6 +407,7 @@ func (s *SitesDevices) SearchSiteDeviceEvents(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -473,6 +479,7 @@ func (s *SitesDevices) ExportSiteDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -506,6 +513,7 @@ func (s *SitesDevices) SetSiteDevicesGbpTag(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -548,6 +556,7 @@ func (s *SitesDevices) ImportSiteDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -592,6 +601,7 @@ func (s *SitesDevices) CountSiteDeviceLastConfig(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -657,6 +667,7 @@ func (s *SitesDevices) SearchSiteDeviceLastConfigs(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -767,6 +778,7 @@ func (s *SitesDevices) SearchSiteDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -929,6 +941,7 @@ func (s *SitesDevices) GetSiteDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -966,6 +979,7 @@ func (s *SitesDevices) UpdateSiteDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -990,6 +1004,44 @@ func (s *SitesDevices) UpdateSiteDevice(
 	return models.NewApiResponse(result, resp), err
 }
 
+// GetSiteDeviceDerivedConfig takes context, siteId, deviceId as parameters and
+// returns an models.ApiResponse with interface{} data and
+// an error if there was an issue with the request or response.
+// For an AP, switch or gateway, return the fully-merged, read-only configuration that Mist would generate for the device, resolved across the configuration inheritance hierarchy. This is the *intent* config in Mist format (not the device-native CLI), it does not depend on the config last reported by the device.
+// Only AP, switch and gateway devices are supported. Secret fields (passwords, keys, secrets) are masked with `********`, same as other GET endpoints.
+func (s *SitesDevices) GetSiteDeviceDerivedConfig(
+	ctx context.Context,
+	siteId uuid.UUID,
+	deviceId uuid.UUID) (
+	models.ApiResponse[interface{}],
+	error) {
+	req := s.prepareRequest(ctx, "GET", "/api/v1/sites/%v/devices/%v/derived")
+	req.AppendTemplateParams(siteId, deviceId)
+	req.Authenticate(
+		NewOrAuth(
+			NewAuth("apiToken"),
+			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
+		),
+	)
+	req.AppendErrors(map[string]https.ErrorBuilder[error]{
+		"400": {Message: "Bad Syntax", Unmarshaller: errors.NewResponseHttp400},
+		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
+		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
+		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
+		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
+	})
+
+	var result interface{}
+	decoder, resp, err := req.CallAsJson()
+	if err != nil {
+		return models.NewApiResponse(result, resp), err
+	}
+
+	result, err = utilities.DecodeResults[interface{}](decoder)
+	return models.NewApiResponse(result, resp), err
+}
+
 // DeleteSiteDeviceImage takes context, siteId, deviceId, imageNumber as parameters and
 // returns an *Response and
 // an error if there was an issue with the request or response.
@@ -1007,6 +1059,7 @@ func (s *SitesDevices) DeleteSiteDeviceImage(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -1043,6 +1096,7 @@ func (s *SitesDevices) AddSiteDeviceImage(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

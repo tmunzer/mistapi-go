@@ -1,7 +1,7 @@
 
 # Org Logs Count Distinct Enum
 
-enum: `admin_id`, `admin_name`, `message`, `site_id`
+enum: `admin_id`, `admin_name`, `category`, `message`, `site_id`
 
 ## Enumeration
 
@@ -13,6 +13,7 @@ enum: `admin_id`, `admin_name`, `message`, `site_id`
 |  --- |
 | `admin_id` |
 | `admin_name` |
+| `category` |
 | `message` |
 | `site_id` |
 
@@ -26,7 +27,7 @@ import (
 )
 
 func main() {
-    orgLogsCountDistinct := models.OrgLogsCountDistinctEnum_MESSAGE
+    orgLogsCountDistinct := models.OrgLogsCountDistinctEnum_CATEGORY
 
 }
 ```

@@ -56,7 +56,7 @@ CancelOrgDeviceUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -127,7 +127,7 @@ CancelOrgMxEdgeUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -198,7 +198,7 @@ CancelOrgSsrUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -269,7 +269,7 @@ CancelSiteDeviceUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -340,7 +340,7 @@ CancelSiteMxEdgeUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -411,7 +411,7 @@ GetOrgDeviceUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -519,7 +519,7 @@ GetOrgMxEdgeUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -592,7 +592,7 @@ GetOrgSsrUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -685,7 +685,7 @@ GetSiteDeviceUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -806,7 +806,7 @@ GetSiteMxEdgeUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -879,7 +879,7 @@ GetSiteSsrUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -973,7 +973,7 @@ ListOrgAvailableDeviceVersions(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1066,7 +1066,7 @@ ListOrgAvailableSsrVersions(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1151,7 +1151,7 @@ ListOrgDeviceUpgrades(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1236,7 +1236,7 @@ ListOrgMxEdgeUpgrades(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1305,7 +1305,7 @@ ListOrgSsrUpgrades(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1383,13 +1383,14 @@ if err != nil {
 
 # List Site Available Device Versions
 
-List firmware versions available for devices in a site, optionally filtered by device type and model. Use [List Org Available Device Versions](../../doc/controllers/utilities-upgrade.md#list-org-available-device-versions) to retrieve available device versions across the organization.
+List firmware versions available for devices in a site, optionally filtered by device type, device family and model. Use [List Org Available Device Versions](../../doc/controllers/utilities-upgrade.md#list-org-available-device-versions) to retrieve available device versions across the organization.
 
 ```go
 ListSiteAvailableDeviceVersions(
     ctx context.Context,
     siteId uuid.UUID,
-    mType *models.DeviceTypeDefaultApEnum,
+    mType *models.DeviceVersionsTypeEnum,
+    family *string,
     model *string) (
     models.ApiResponse[[]models.DeviceVersionItem],
     error)
@@ -1397,15 +1398,16 @@ ListSiteAvailableDeviceVersions(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `siteId` | `uuid.UUID` | Template, Required | - |
-| `mType` | [`*models.DeviceTypeDefaultApEnum`](../../doc/models/device-type-default-ap-enum.md) | Query, Optional | Filter results by type. enum: `ap`, `gateway`, `switch`<br><br>**Default**: `"ap"` |
-| `model` | `*string` | Query, Optional | Fetch version for device model, use/combine with `type` as needed (for switch and gateway devices) |
+| `mType` | [`*models.DeviceVersionsTypeEnum`](../../doc/models/device-versions-type-enum.md) | Query, Optional | Fetch versions for device type. `router` returns Junos firmware for MX routers only (no AOS-CX). enum: `ap`, `gateway`, `router`, `switch`<br><br>**Default**: `"ap"` |
+| `family` | `*string` | Query, Optional | Fetch versions for device family within the device type, e.g. `aoscx` (Aruba OS) or `junos` (Junos OS) |
+| `model` | `*string` | Query, Optional | Fetch version for device model, use/combine with `type` as needed (for switch, gateway and router devices) |
 
 ## Response Type
 
@@ -1420,9 +1422,11 @@ ctx := context.Background()
 
 siteId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
-mType := models.DeviceTypeDefaultApEnum_AP
+mType := models.DeviceVersionsTypeEnum_AP
 
-apiResponse, err := utilitiesUpgrade.ListSiteAvailableDeviceVersions(ctx, siteId, &mType, nil)
+family := "aoscx"
+
+apiResponse, err := utilitiesUpgrade.ListSiteAvailableDeviceVersions(ctx, siteId, &mType, &family, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -1487,7 +1491,7 @@ ListSiteDeviceUpgrades(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1582,7 +1586,7 @@ ListSiteMxEdgeUpgrades(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1653,7 +1657,7 @@ UpdateOrgMxEdgeUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1739,7 +1743,7 @@ UpdateSiteMxEdgeUpgrade(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1825,7 +1829,7 @@ UpgradeDevice(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1912,7 +1916,7 @@ UpgradeOrgDevices(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -2050,7 +2054,7 @@ UpgradeOrgJsiDevice(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -2126,7 +2130,7 @@ UpgradeOrgMxEdges(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -2223,7 +2227,7 @@ UpgradeOrgSsrs(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -2325,7 +2329,7 @@ UpgradeSiteDevices(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -2437,7 +2441,7 @@ UpgradeSiteMxEdges(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -2535,7 +2539,7 @@ UpgradeSsr(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

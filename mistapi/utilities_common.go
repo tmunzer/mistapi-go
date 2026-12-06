@@ -40,6 +40,7 @@ func (u *UtilitiesCommon) RestartSiteMultipleDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -97,6 +98,7 @@ func (u *UtilitiesCommon) ArpFromDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -158,6 +160,7 @@ func (u *UtilitiesCommon) BounceDevicePort(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -208,6 +211,7 @@ func (u *UtilitiesCommon) ClearSiteDeviceMacTable(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -253,6 +257,7 @@ func (u *UtilitiesCommon) ClearSiteDevicePolicyHitCount(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -296,6 +301,7 @@ func (u *UtilitiesCommon) GetSiteDeviceConfigCmd(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -346,6 +352,7 @@ func (u *UtilitiesCommon) StartSiteLocateDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -390,6 +397,7 @@ func (u *UtilitiesCommon) MonitorSiteDeviceTraffic(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -450,6 +458,7 @@ func (u *UtilitiesCommon) PingFromDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -490,6 +499,7 @@ func (u *UtilitiesCommon) ReadoptSiteOctermDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -528,6 +538,7 @@ func (u *UtilitiesCommon) ReleaseSiteDeviceDhcpLease(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -565,6 +576,7 @@ func (u *UtilitiesCommon) ReprovisionSiteOctermDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -602,6 +614,7 @@ func (u *UtilitiesCommon) GetSiteDeviceZtpPassword(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -639,6 +652,7 @@ func (u *UtilitiesCommon) RestartSiteDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -677,6 +691,7 @@ func (u *UtilitiesCommon) CreateSiteDeviceShellSession(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -744,6 +759,7 @@ func (u *UtilitiesCommon) ShowSiteDeviceBgpSummary(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -789,6 +805,7 @@ func (u *UtilitiesCommon) ShowSiteDeviceDhcpLeases(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -838,6 +855,7 @@ func (u *UtilitiesCommon) ShowSiteDeviceDot1xTable(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -883,6 +901,7 @@ func (u *UtilitiesCommon) ShowSiteDeviceEvpnDatabase(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -939,6 +958,7 @@ func (u *UtilitiesCommon) ShowSiteDeviceForwardingTable(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -1015,6 +1035,7 @@ func (u *UtilitiesCommon) ShowSiteDeviceMacTable(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -1067,6 +1088,7 @@ func (u *UtilitiesCommon) UploadSiteDeviceSupportFile(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -1123,6 +1145,7 @@ func (u *UtilitiesCommon) TracerouteFromDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -1163,6 +1186,7 @@ func (u *UtilitiesCommon) StopSiteLocateDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

@@ -38,6 +38,7 @@ func (o *OrgsDevicesAOSCX) GetOrgAoscxRegisterCmd(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

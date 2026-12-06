@@ -18,6 +18,7 @@ Account configuration payload for adding a supported OAuth-linked application
 | [`models.AccountCrowdstrikeConfig`](../../../doc/models/account-crowdstrike-config.md) | models.AccountOauthAddContainer.FromAccountCrowdstrikeConfig(models.AccountCrowdstrikeConfig accountCrowdstrikeConfig) |
 | [`models.AccountPrismaConfig`](../../../doc/models/account-prisma-config.md) | models.AccountOauthAddContainer.FromAccountPrismaConfig(models.AccountPrismaConfig accountPrismaConfig) |
 | [`models.AccountSentineloneConfig`](../../../doc/models/account-sentinelone-config.md) | models.AccountOauthAddContainer.FromAccountSentineloneConfig(models.AccountSentineloneConfig accountSentineloneConfig) |
+| [`models.AccountInfobloxConfig`](../../../doc/models/account-infoblox-config.md) | models.AccountOauthAddContainer.FromAccountInfobloxConfig(models.AccountInfobloxConfig accountInfobloxConfig) |
 
 ## models.AccountJamfConfig
 
@@ -44,6 +45,7 @@ value := models.AccountOauthAddContainer.FromAccountJamfConfig(models.AccountJam
 value := models.AccountOauthAddContainer.FromAccountVmwareConfig(models.AccountVmwareConfig{
     ClientId:             "client_id8",
     ClientSecret:         "client_secret4",
+    CloudName:            models.ToPointer(models.AccountVmwareCloudNameEnum_NA),
     InstanceUrl:          "instance_url4",
     WebhookEnabled:       false,
 })
@@ -120,6 +122,19 @@ value := models.AccountOauthAddContainer.FromAccountPrismaConfig(models.AccountP
 value := models.AccountOauthAddContainer.FromAccountSentineloneConfig(models.AccountSentineloneConfig{
     ApiToken:             "api_token6",
     InstanceUrl:          "instance_url4",
+})
+```
+
+## models.AccountInfobloxConfig
+
+### Initialization Code
+
+#### Example
+
+```go
+value := models.AccountOauthAddContainer.FromAccountInfobloxConfig(models.AccountInfobloxConfig{
+    ApiKey:               "dasvn9784ty309qijds184f1445",
+    CloudName:            models.ToPointer(models.AccountInfobloxCloudNameEnum_US),
 })
 ```
 

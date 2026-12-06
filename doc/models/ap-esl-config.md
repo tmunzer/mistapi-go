@@ -12,13 +12,13 @@ Electronic shelf label integration settings for an AP
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Cacert` | `*string` | Optional | Only if `type`==`imagotag` or `type`==`native` |
-| `Channel` | `*int` | Optional | Only if `type`==`imagotag` or `type`==`native` |
+| `Channel` | `*int` | Optional | Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only<br><br>**Constraints**: `>= 0`, `<= 10` |
 | `Enabled` | `*bool` | Optional | usb_config is ignored if esl_config enabled<br><br>**Default**: `false` |
 | `Host` | `*string` | Optional | Only if `type`==`imagotag` or `type`==`native` |
-| `Port` | `*int` | Optional | Only if `type`==`imagotag` or `type`==`native` |
-| `Type` | [`*models.ApEslTypeEnum`](../../doc/models/ap-esl-type-enum.md) | Optional | note: ble_config will be ignored if esl_config is enabled and with native mode. enum: `hanshow`, `imagotag`, `native`, `solum` |
+| `Port` | `*int` | Optional | Only if `type`==`imagotag` or `type`==`native`. Defaults to 0<br><br>**Default**: `0` |
+| `Type` | [`*models.ApEslTypeEnum`](../../doc/models/ap-esl-type-enum.md) | Optional | note: ble_config will be ignored if esl_config is enabled and with native mode. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion` |
 | `VerifyCert` | `*bool` | Optional | Only if `type`==`imagotag` or `type`==`native` |
-| `VlanId` | `*int` | Optional | Only if `type`==`solum` or `type`==`hanshow`<br><br>**Default**: `1` |
+| `VlanId` | `*int` | Optional | Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`<br><br>**Default**: `1` |
 
 ## Example
 

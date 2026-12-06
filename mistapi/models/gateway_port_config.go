@@ -82,7 +82,7 @@ type GatewayPortConfig struct {
 	SvrPortRange *string `json:"svr_port_range,omitempty"`
 	// Traffic shaping settings for a gateway interface or VPN path
 	TrafficShaping *GatewayTrafficShaping `json:"traffic_shaping,omitempty"`
-	// port usage name. enum: `ha_control`, `ha_data`, `lan`, `wan`
+	// port usage name. enum: `ha_control`, `ha_data`, `ha_link`, `lan`, `wan`
 	Usage GatewayPortUsageEnum `json:"usage"`
 	// If WAN interface is on a VLAN. Can be the VLAN ID (i.e. "10") or a Variable (i.e. "{{myvar}}")
 	VlanId *GatewayPortVlanIdWithVariable `json:"vlan_id,omitempty"`

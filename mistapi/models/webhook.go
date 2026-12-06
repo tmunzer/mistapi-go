@@ -45,8 +45,16 @@ type Webhook struct {
 	Oauth2Username *string `json:"oauth2_username,omitempty"`
 	// Unique identifier of a Mist organization
 	OrgId *uuid.UUID `json:"org_id,omitempty"`
-	// Optional filtering rules to override `topics`
-	Rules []WebhookRule `json:"rules,omitempty"`
+	// Optional per-topic filtering rules, `map<topic, list<rule>>` keyed by topic name. Useful when the webhook should not receive all messages from a given topic. The rules are executed after the check that the message topic is included in `topics`. The first matching rule's `action` is applied, if no rule matches, the message is accepted by default.
+	// * **Opt-in**: receive only a subset of a topic's messages, define one or more `accept` rules matching the desired messages, followed by a final catch-all `drop` rule (a rule with no `matching`)
+	// * **Opt-out**: receive a topic's messages except some, define one or more `drop` rules matching the messages to exclude
+	// Notes:
+	// * An `accept` rule has effect only if a `drop` rule later in the list would otherwise have matched the same message
+	// * A rule list with no `drop` rule is a no-op, equivalent to leaving `rules` unset for that topic
+	// * An `accept` rule placed after the last `drop` rule is also a no-op
+	// * If a topic is in `topics` but has no entry in `rules`, all of its messages are accepted
+	// * A topic used as `rules` key is not required to be in `topics`, so that removing a topic from `topics` does not require removing it from `rules`
+	Rules map[string][]WebhookRule `json:"rules,omitempty"`
 	// Only if `type`=`http-post`
 	// when `secret` is provided, two HTTP headers will be added:
 	// * X-Mist-Signature-v2: HMAC_SHA256(secret, body)
@@ -252,7 +260,7 @@ type tempWebhook struct {
 	Oauth2TokenUrl        *string                     `json:"oauth2_token_url,omitempty"`
 	Oauth2Username        *string                     `json:"oauth2_username,omitempty"`
 	OrgId                 *uuid.UUID                  `json:"org_id,omitempty"`
-	Rules                 []WebhookRule               `json:"rules,omitempty"`
+	Rules                 map[string][]WebhookRule    `json:"rules,omitempty"`
 	Secret                Optional[string]            `json:"secret"`
 	SingleEventPerMessage *bool                       `json:"single_event_per_message,omitempty"`
 	SiteId                *uuid.UUID                  `json:"site_id,omitempty"`

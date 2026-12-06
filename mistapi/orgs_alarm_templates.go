@@ -41,6 +41,7 @@ func (o *OrgsAlarmTemplates) ListOrgAlarmTemplates(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -86,6 +87,7 @@ func (o *OrgsAlarmTemplates) CreateOrgAlarmTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -125,6 +127,7 @@ func (o *OrgsAlarmTemplates) UnsuppressOrgSuppressedAlarms(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -158,6 +161,7 @@ func (o *OrgsAlarmTemplates) ListOrgSuppressedAlarms(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -197,6 +201,7 @@ func (o *OrgsAlarmTemplates) SuppressOrgAlarm(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -234,6 +239,7 @@ func (o *OrgsAlarmTemplates) DeleteOrgAlarmTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -267,6 +273,7 @@ func (o *OrgsAlarmTemplates) GetOrgAlarmTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -304,6 +311,7 @@ func (o *OrgsAlarmTemplates) UpdateOrgAlarmTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

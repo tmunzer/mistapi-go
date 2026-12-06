@@ -16,13 +16,13 @@ AP model capability definition returned by the constants API
 | `Band5` | [`*models.ConstDeviceApBand5`](../../doc/models/const-device-ap-band-5.md) | Optional | 5 GHz radio capability limits for an AP model |
 | `Band6` | [`*models.ConstDeviceApBand6`](../../doc/models/const-device-ap-band-6.md) | Optional | 6 GHz radio capability limits for an AP model |
 | `Band24Usages` | [`[]models.ConstDeviceApBand24UsageEnum`](../../doc/models/const-device-ap-band-24-usage-enum.md) | Optional | Supported 2.4 GHz radio usage modes for AP models |
-| `CeDfsOk` | `*bool` | Optional | Whether DFS operation is allowed for this AP model under CE rules |
+| `CeDfsOk` | `*bool` | Optional | EU-only. Whether DFS channels are allowed in EU countries for the AP model |
 | `CiscoPace` | `*bool` | Optional | Whether the AP model supports Cisco PACE interoperability |
 | `Description` | `*string` | Optional | Product description for the AP model |
 | `DisallowedChannels` | `map[string][]int` | Optional | Property key is a list of country codes (e.g. "GB, DE") |
 | `Display` | `*string` | Optional | User-facing model name shown for the AP |
 | `Extio` | [`map[string]models.ConstDeviceApExtios`](../../doc/models/const-device-ap-extios.md) | Optional | Property key is the GPIO port name (e.g. "D0", "A1") |
-| `FccDfsOk` | `*bool` | Optional | Whether DFS operation is allowed for this AP model under FCC rules |
+| `FccDfsOk` | `*bool` | Optional | US-only. Whether DFS channels are allowed in the US for the AP model |
 | `Has11ax` | `*bool` | Optional | Whether the AP model supports 802.11ax |
 | `HasCompass` | `*bool` | Optional | Whether the AP model includes a compass sensor |
 | `HasExtAnt` | `*bool` | Optional | Whether the AP model supports external antennas |
@@ -40,7 +40,7 @@ AP model capability definition returned by the constants API
 | `MaxPoeOut` | `*int` | Optional | Maximum PoE-out power budget supported by the AP model, in milliwatts |
 | `MaxWlans` | `*int` | Optional | Maximum number of WLANs supported by this AP model |
 | `Model` | `*string` | Optional | AP model identifier for this capability definition |
-| `OtherDfsOk` | `*bool` | Optional | Whether DFS operation is allowed for this AP model in other regulatory domains |
+| `OtherDfsOk` | `*bool` | Optional | JP + all other countries. Whether DFS channels are allowed in JP and other remaining countries for the AP model |
 | `Outdoor` | `*bool` | Optional | Whether the AP model is rated for outdoor deployment |
 | `Radios` | `map[string]string` | Optional | Property key is the radio number (e.g. r0, r1, ...). Property value is the RF band (e.g. "24", "5", ...) |
 | `SharedScanningRadio` | `*bool` | Optional | Whether scanning-radio capability shares a radio with client service |

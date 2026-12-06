@@ -15,6 +15,7 @@ Route match criteria for a switch routing policy term; all specified criteria mu
 | `Community` | `[]string` | Optional | BGP community values used as routing-policy match criteria |
 | `Prefix` | `[]string` | Optional | zero or more criteria/filter can be specified to match the term, all criteria have to be met |
 | `Protocol` | [`[]models.SwRoutingPolicyTermMatchingProtocolEnum`](../../doc/models/sw-routing-policy-term-matching-protocol-enum.md) | Optional | Routing protocols that can match a switch routing policy term |
+| `Tag` | `[]int` | Optional | Route tags to match, 1-4294967295 (AOS-CX)<br><br>**Constraints**: `>= 1`, `<= 4294967295` |
 
 ## Example
 
@@ -43,6 +44,10 @@ func main() {
         },
         Protocol:             []models.SwRoutingPolicyTermMatchingProtocolEnum{
             models.SwRoutingPolicyTermMatchingProtocolEnum_STATIC,
+        },
+        Tag:                  []int{
+            10,
+            20,
         },
     }
 

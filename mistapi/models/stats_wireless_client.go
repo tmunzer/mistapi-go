@@ -37,10 +37,14 @@ type StatsWirelessClient struct {
 	DualBand *bool `json:"dual_band,omitempty"`
 	// Device family, through fingerprinting. iPod / Nexus Galaxy / Windows Mobile or CE …
 	Family *string `json:"family,omitempty"`
+	// Device firmware, through fingerprinting
+	Firmware *string `json:"firmware,omitempty"`
 	// Client group label reported for the wireless client
 	Group *string `json:"group,omitempty"`
 	// Guest authorization record at site scope
 	Guest *Guest `json:"guest,omitempty"`
+	// Device hardware, through fingerprinting
+	Hardware *string `json:"hardware,omitempty"`
 	// DHCP hostname learned for the wireless client
 	Hostname *string `json:"hostname,omitempty"`
 	// How long, in seconds, has the client been idle (since the last RX packet)
@@ -67,6 +71,10 @@ type StatsWirelessClient struct {
 	NumLocatingAps *int `json:"num_locating_aps,omitempty"`
 	// Device os, through fingerprinting
 	Os *string `json:"os,omitempty"`
+	// Device os type, through fingerprinting
+	OsType *string `json:"os_type,omitempty"`
+	// Device os version, through fingerprinting
+	OsVersion *string `json:"os_version,omitempty"`
 	// If it’s currently in power-save mode
 	PowerSaving *bool `json:"power_saving,omitempty"`
 	// enum: `a`, `ac`, `ax`, `b`, `be`, `g`, `n`
@@ -136,8 +144,8 @@ type StatsWirelessClient struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s StatsWirelessClient) String() string {
 	return fmt.Sprintf(
-		"StatsWirelessClient[Accuracy=%v, AirespaceIfname=%v, Airwatch=%v, Annotation=%v, ApId=%v, ApMac=%v, AssocTime=%v, Band=%v, Bssid=%v, Channel=%v, DualBand=%v, Family=%v, Group=%v, Guest=%v, Hostname=%v, IdleTime=%v, Ip=%v, IsGuest=%v, KeyMgmt=%v, LastSeen=%v, Mac=%v, Manufacture=%v, MapId=%v, Model=%v, MxedgeId=%v, NumLocatingAps=%v, Os=%v, PowerSaving=%v, Proto=%v, PskId=%v, Rssi=%v, Rssizones=%v, RxBps=%v, RxBytes=%v, RxPkts=%v, RxRate=%v, RxRetries=%v, SiteId=%v, Snr=%v, Ssid=%v, TxBps=%v, TxBytes=%v, TxPkts=%v, TxRate=%v, TxRetries=%v, Type=%v, Uptime=%v, Username=%v, Vbeacons=%v, VlanId=%v, WlanId=%v, WxruleId=%v, WxruleUsage=%v, X=%v, XM=%v, Y=%v, YM=%v, Zones=%v, AdditionalProperties=%v]",
-		s.Accuracy, s.AirespaceIfname, s.Airwatch, s.Annotation, s.ApId, s.ApMac, s.AssocTime, s.Band, s.Bssid, s.Channel, s.DualBand, s.Family, s.Group, s.Guest, s.Hostname, s.IdleTime, s.Ip, s.IsGuest, s.KeyMgmt, s.LastSeen, s.Mac, s.Manufacture, s.MapId, s.Model, s.MxedgeId, s.NumLocatingAps, s.Os, s.PowerSaving, s.Proto, s.PskId, s.Rssi, s.Rssizones, s.RxBps, s.RxBytes, s.RxPkts, s.RxRate, s.RxRetries, s.SiteId, s.Snr, s.Ssid, s.TxBps, s.TxBytes, s.TxPkts, s.TxRate, s.TxRetries, s.Type, s.Uptime, s.Username, s.Vbeacons, s.VlanId, s.WlanId, s.WxruleId, s.WxruleUsage, s.X, s.XM, s.Y, s.YM, s.Zones, s.AdditionalProperties)
+		"StatsWirelessClient[Accuracy=%v, AirespaceIfname=%v, Airwatch=%v, Annotation=%v, ApId=%v, ApMac=%v, AssocTime=%v, Band=%v, Bssid=%v, Channel=%v, DualBand=%v, Family=%v, Firmware=%v, Group=%v, Guest=%v, Hardware=%v, Hostname=%v, IdleTime=%v, Ip=%v, IsGuest=%v, KeyMgmt=%v, LastSeen=%v, Mac=%v, Manufacture=%v, MapId=%v, Model=%v, MxedgeId=%v, NumLocatingAps=%v, Os=%v, OsType=%v, OsVersion=%v, PowerSaving=%v, Proto=%v, PskId=%v, Rssi=%v, Rssizones=%v, RxBps=%v, RxBytes=%v, RxPkts=%v, RxRate=%v, RxRetries=%v, SiteId=%v, Snr=%v, Ssid=%v, TxBps=%v, TxBytes=%v, TxPkts=%v, TxRate=%v, TxRetries=%v, Type=%v, Uptime=%v, Username=%v, Vbeacons=%v, VlanId=%v, WlanId=%v, WxruleId=%v, WxruleUsage=%v, X=%v, XM=%v, Y=%v, YM=%v, Zones=%v, AdditionalProperties=%v]",
+		s.Accuracy, s.AirespaceIfname, s.Airwatch, s.Annotation, s.ApId, s.ApMac, s.AssocTime, s.Band, s.Bssid, s.Channel, s.DualBand, s.Family, s.Firmware, s.Group, s.Guest, s.Hardware, s.Hostname, s.IdleTime, s.Ip, s.IsGuest, s.KeyMgmt, s.LastSeen, s.Mac, s.Manufacture, s.MapId, s.Model, s.MxedgeId, s.NumLocatingAps, s.Os, s.OsType, s.OsVersion, s.PowerSaving, s.Proto, s.PskId, s.Rssi, s.Rssizones, s.RxBps, s.RxBytes, s.RxPkts, s.RxRate, s.RxRetries, s.SiteId, s.Snr, s.Ssid, s.TxBps, s.TxBytes, s.TxPkts, s.TxRate, s.TxRetries, s.Type, s.Uptime, s.Username, s.Vbeacons, s.VlanId, s.WlanId, s.WxruleId, s.WxruleUsage, s.X, s.XM, s.Y, s.YM, s.Zones, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for StatsWirelessClient.
@@ -146,7 +154,7 @@ func (s StatsWirelessClient) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"accuracy", "airespace_ifname", "airwatch", "annotation", "ap_id", "ap_mac", "assoc_time", "band", "bssid", "channel", "dual_band", "family", "group", "guest", "hostname", "idle_time", "ip", "is_guest", "key_mgmt", "last_seen", "mac", "manufacture", "map_id", "model", "mxedge_id", "num_locating_aps", "os", "power_saving", "proto", "psk_id", "rssi", "rssizones", "rx_bps", "rx_bytes", "rx_pkts", "rx_rate", "rx_retries", "site_id", "snr", "ssid", "tx_bps", "tx_bytes", "tx_pkts", "tx_rate", "tx_retries", "type", "uptime", "username", "vbeacons", "vlan_id", "wlan_id", "wxrule_id", "wxrule_usage", "x", "x_m", "y", "y_m", "zones"); err != nil {
+		"accuracy", "airespace_ifname", "airwatch", "annotation", "ap_id", "ap_mac", "assoc_time", "band", "bssid", "channel", "dual_band", "family", "firmware", "group", "guest", "hardware", "hostname", "idle_time", "ip", "is_guest", "key_mgmt", "last_seen", "mac", "manufacture", "map_id", "model", "mxedge_id", "num_locating_aps", "os", "os_type", "os_version", "power_saving", "proto", "psk_id", "rssi", "rssizones", "rx_bps", "rx_bytes", "rx_pkts", "rx_rate", "rx_retries", "site_id", "snr", "ssid", "tx_bps", "tx_bytes", "tx_pkts", "tx_rate", "tx_retries", "type", "uptime", "username", "vbeacons", "vlan_id", "wlan_id", "wxrule_id", "wxrule_usage", "x", "x_m", "y", "y_m", "zones"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -184,11 +192,17 @@ func (s StatsWirelessClient) toMap() map[string]any {
 	if s.Family != nil {
 		structMap["family"] = s.Family
 	}
+	if s.Firmware != nil {
+		structMap["firmware"] = s.Firmware
+	}
 	if s.Group != nil {
 		structMap["group"] = s.Group
 	}
 	if s.Guest != nil {
 		structMap["guest"] = s.Guest.toMap()
+	}
+	if s.Hardware != nil {
+		structMap["hardware"] = s.Hardware
 	}
 	if s.Hostname != nil {
 		structMap["hostname"] = s.Hostname
@@ -226,6 +240,12 @@ func (s StatsWirelessClient) toMap() map[string]any {
 	}
 	if s.Os != nil {
 		structMap["os"] = s.Os
+	}
+	if s.OsType != nil {
+		structMap["os_type"] = s.OsType
+	}
+	if s.OsVersion != nil {
+		structMap["os_version"] = s.OsVersion
 	}
 	if s.PowerSaving != nil {
 		structMap["power_saving"] = s.PowerSaving
@@ -365,7 +385,7 @@ func (s *StatsWirelessClient) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "accuracy", "airespace_ifname", "airwatch", "annotation", "ap_id", "ap_mac", "assoc_time", "band", "bssid", "channel", "dual_band", "family", "group", "guest", "hostname", "idle_time", "ip", "is_guest", "key_mgmt", "last_seen", "mac", "manufacture", "map_id", "model", "mxedge_id", "num_locating_aps", "os", "power_saving", "proto", "psk_id", "rssi", "rssizones", "rx_bps", "rx_bytes", "rx_pkts", "rx_rate", "rx_retries", "site_id", "snr", "ssid", "tx_bps", "tx_bytes", "tx_pkts", "tx_rate", "tx_retries", "type", "uptime", "username", "vbeacons", "vlan_id", "wlan_id", "wxrule_id", "wxrule_usage", "x", "x_m", "y", "y_m", "zones")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "accuracy", "airespace_ifname", "airwatch", "annotation", "ap_id", "ap_mac", "assoc_time", "band", "bssid", "channel", "dual_band", "family", "firmware", "group", "guest", "hardware", "hostname", "idle_time", "ip", "is_guest", "key_mgmt", "last_seen", "mac", "manufacture", "map_id", "model", "mxedge_id", "num_locating_aps", "os", "os_type", "os_version", "power_saving", "proto", "psk_id", "rssi", "rssizones", "rx_bps", "rx_bytes", "rx_pkts", "rx_rate", "rx_retries", "site_id", "snr", "ssid", "tx_bps", "tx_bytes", "tx_pkts", "tx_rate", "tx_retries", "type", "uptime", "username", "vbeacons", "vlan_id", "wlan_id", "wxrule_id", "wxrule_usage", "x", "x_m", "y", "y_m", "zones")
 	if err != nil {
 		return err
 	}
@@ -383,8 +403,10 @@ func (s *StatsWirelessClient) UnmarshalJSON(input []byte) error {
 	s.Channel = *temp.Channel
 	s.DualBand = temp.DualBand
 	s.Family = temp.Family
+	s.Firmware = temp.Firmware
 	s.Group = temp.Group
 	s.Guest = temp.Guest
+	s.Hardware = temp.Hardware
 	s.Hostname = temp.Hostname
 	s.IdleTime = temp.IdleTime
 	s.Ip = temp.Ip
@@ -398,6 +420,8 @@ func (s *StatsWirelessClient) UnmarshalJSON(input []byte) error {
 	s.MxedgeId = temp.MxedgeId
 	s.NumLocatingAps = temp.NumLocatingAps
 	s.Os = temp.Os
+	s.OsType = temp.OsType
+	s.OsVersion = temp.OsVersion
 	s.PowerSaving = temp.PowerSaving
 	s.Proto = *temp.Proto
 	s.PskId = temp.PskId
@@ -446,8 +470,10 @@ type tempStatsWirelessClient struct {
 	Channel         *int                             `json:"channel"`
 	DualBand        *bool                            `json:"dual_band,omitempty"`
 	Family          *string                          `json:"family,omitempty"`
+	Firmware        *string                          `json:"firmware,omitempty"`
 	Group           *string                          `json:"group,omitempty"`
 	Guest           *Guest                           `json:"guest,omitempty"`
+	Hardware        *string                          `json:"hardware,omitempty"`
 	Hostname        *string                          `json:"hostname,omitempty"`
 	IdleTime        *float64                         `json:"idle_time,omitempty"`
 	Ip              *string                          `json:"ip,omitempty"`
@@ -461,6 +487,8 @@ type tempStatsWirelessClient struct {
 	MxedgeId        *uuid.UUID                       `json:"mxedge_id,omitempty"`
 	NumLocatingAps  *int                             `json:"num_locating_aps,omitempty"`
 	Os              *string                          `json:"os,omitempty"`
+	OsType          *string                          `json:"os_type,omitempty"`
+	OsVersion       *string                          `json:"os_version,omitempty"`
 	PowerSaving     *bool                            `json:"power_saving,omitempty"`
 	Proto           *Dot11ProtoEnum                  `json:"proto"`
 	PskId           *uuid.UUID                       `json:"psk_id,omitempty"`

@@ -42,6 +42,7 @@ func (o *OrgsEVPNTopologies) ListOrgEvpnTopologies(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -98,6 +99,7 @@ func (o *OrgsEVPNTopologies) CreateOrgEvpnTopology(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -138,6 +140,7 @@ func (o *OrgsEVPNTopologies) DeleteOrgEvpnTopology(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -171,6 +174,7 @@ func (o *OrgsEVPNTopologies) GetOrgEvpnTopology(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -208,6 +212,7 @@ func (o *OrgsEVPNTopologies) UpdateOrgEvpnTopology(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

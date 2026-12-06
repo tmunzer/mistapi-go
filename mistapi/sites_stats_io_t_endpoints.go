@@ -44,6 +44,7 @@ func (s *SitesStatsIoTEndpoints) CountSiteIotEndpoints(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -102,6 +103,7 @@ func (s *SitesStatsIoTEndpoints) SearchSiteIotEndpoints(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -166,6 +168,7 @@ func (s *SitesStatsIoTEndpoints) RejoinSiteIotEndpointZigbee(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

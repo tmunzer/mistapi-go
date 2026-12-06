@@ -14,7 +14,7 @@ type RftemplateRadioBand5 struct {
 	AllowRrmDisable *bool `json:"allow_rrm_disable,omitempty"`
 	// External antenna gain for the 5 GHz radio
 	AntGain Optional[int] `json:"ant_gain"`
-	// enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`
+	// enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`
 	AntennaMode *RadioBandAntennaModeEnum `json:"antenna_mode,omitempty"`
 	// channel width for the 5GHz band. enum: `0`(disabled, response only), `20`, `40`, `80`
 	Bandwidth *Dot11Bandwidth5Enum `json:"bandwidth,omitempty"`

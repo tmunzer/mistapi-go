@@ -25,8 +25,10 @@ Wireless client connection, traffic, and location statistics
 | `Channel` | `int` | Required | Radio channel used by the wireless client connection |
 | `DualBand` | `*bool` | Optional | Whether the client is dual_band capable (determined by whether we’ve seen probe requests from both bands) |
 | `Family` | `*string` | Optional | Device family, through fingerprinting. iPod / Nexus Galaxy / Windows Mobile or CE … |
+| `Firmware` | `*string` | Optional | Device firmware, through fingerprinting |
 | `Group` | `*string` | Optional | Client group label reported for the wireless client |
 | `Guest` | [`*models.Guest`](../../doc/models/guest.md) | Optional | Guest authorization record at site scope |
+| `Hardware` | `*string` | Optional | Device hardware, through fingerprinting |
 | `Hostname` | `*string` | Optional | DHCP hostname learned for the wireless client |
 | `IdleTime` | `*float64` | Optional | How long, in seconds, has the client been idle (since the last RX packet) |
 | `Ip` | `*string` | Optional | Current IP address reported for the wireless client |
@@ -40,6 +42,8 @@ Wireless client connection, traffic, and location statistics
 | `MxedgeId` | `*uuid.UUID` | Optional | Mist Edge the wireless client connection is tunneled through, when applicable |
 | `NumLocatingAps` | `*int` | Optional | Number of APs used to locate this client |
 | `Os` | `*string` | Optional | Device os, through fingerprinting |
+| `OsType` | `*string` | Optional | Device os type, through fingerprinting |
+| `OsVersion` | `*string` | Optional | Device os version, through fingerprinting |
 | `PowerSaving` | `*bool` | Optional | If it’s currently in power-save mode |
 | `Proto` | [`models.Dot11ProtoEnum`](../../doc/models/dot-11-proto-enum.md) | Required | enum: `a`, `ac`, `ax`, `b`, `be`, `g`, `n` |
 | `PskId` | `*uuid.UUID` | Optional | PSK id (if multi-psk is used) |

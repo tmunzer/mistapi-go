@@ -32,7 +32,7 @@ CreateSiteAssetFilter(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -56,6 +56,8 @@ siteId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
 body := models.AssetFilter{
     AeroscoutForwarding:   models.ToPointer(false),
+    AltbeaconMajor:        models.ToPointer(13),
+    AltbeaconUuid:         models.ToPointer("f3f17139-704a-f03a-2786-0400279e37c3"),
     Disabled:              models.ToPointer(false),
     EddystoneUidNamespace: models.ToPointer("2818e3868dec25629ede"),
     EddystoneUrl:          models.ToPointer("https://www.abc.com"),
@@ -136,7 +138,7 @@ DeleteSiteAssetFilter(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -207,7 +209,7 @@ GetSiteAssetFilter(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -302,7 +304,7 @@ ListSiteAssetFilters(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -379,7 +381,7 @@ UpdateSiteAssetFilter(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -406,6 +408,8 @@ assetfilterId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
 body := models.AssetFilter{
     AeroscoutForwarding:   models.ToPointer(false),
+    AltbeaconMajor:        models.ToPointer(13),
+    AltbeaconUuid:         models.ToPointer("f3f17139-704a-f03a-2786-0400279e37c3"),
     Disabled:              models.ToPointer(false),
     EddystoneUidNamespace: models.ToPointer("2818e3868dec25629ede"),
     EddystoneUrl:          models.ToPointer("https://www.abc.com"),

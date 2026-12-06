@@ -38,6 +38,7 @@ func (o *OrgsDevices) ListOrgDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -92,6 +93,7 @@ func (o *OrgsDevices) CountOrgDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -196,6 +198,7 @@ func (o *OrgsDevices) CountOrgDeviceEvents(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -280,6 +283,7 @@ func (o *OrgsDevices) SearchOrgDeviceEvents(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -360,6 +364,7 @@ func (o *OrgsDevices) CountOrgDeviceLastConfigs(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -398,10 +403,10 @@ func (o *OrgsDevices) CountOrgDeviceLastConfigs(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchOrgDeviceLastConfigs takes context, orgId, deviceType, mac, name, version, certExpiryDuration, start, end, limit, duration, sort, searchAfter as parameters and
+// SearchOrgDeviceLastConfigs takes context, orgId, deviceType, mac, name, version, certExpiryDuration, certExpiry, ssids, ssids6, ssids5, ssids24, channel5, channel6, channel24, radioMacs, secpolicyViolated, wlanIds, mErrors, usesMxtunnel, evpntopoId, evpntopoRole, evpntopoType, evpntopoAs, networks, vrfs, services, lanNetworks, servicepolicies, securityzones, zones, zonepolicies, idpprofiles, start, end, limit, duration, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseConfigHistorySearch data and
 // an error if there was an issue with the request or response.
-// Search device config history records across the organization with filters for device type, MAC address, name, software version, certificate-expiry duration, and time range.
+// Search device config history records across the organization with filters for device type, MAC address, name, software version, certificate expiry, time range, and device-type specific attributes (AP SSIDs, channels, radio MACs and WLANs, switch EVPN topology, networks and VRFs, gateway services, networks, policies, zones and IDP profiles).
 func (o *OrgsDevices) SearchOrgDeviceLastConfigs(
 	ctx context.Context,
 	orgId uuid.UUID,
@@ -410,6 +415,32 @@ func (o *OrgsDevices) SearchOrgDeviceLastConfigs(
 	name *string,
 	version *string,
 	certExpiryDuration *string,
+	certExpiry *int,
+	ssids *string,
+	ssids6 *string,
+	ssids5 *string,
+	ssids24 *string,
+	channel5 *int,
+	channel6 *int,
+	channel24 *int,
+	radioMacs *string,
+	secpolicyViolated *bool,
+	wlanIds *string,
+	mErrors *string,
+	usesMxtunnel *bool,
+	evpntopoId *string,
+	evpntopoRole *string,
+	evpntopoType *string,
+	evpntopoAs *int,
+	networks *string,
+	vrfs *string,
+	services *string,
+	lanNetworks *string,
+	servicepolicies *string,
+	securityzones *string,
+	zones *string,
+	zonepolicies *string,
+	idpprofiles *string,
 	start *string,
 	end *string,
 	limit *int,
@@ -424,6 +455,7 @@ func (o *OrgsDevices) SearchOrgDeviceLastConfigs(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -447,6 +479,84 @@ func (o *OrgsDevices) SearchOrgDeviceLastConfigs(
 	}
 	if certExpiryDuration != nil {
 		req.QueryParam("cert_expiry_duration", *certExpiryDuration)
+	}
+	if certExpiry != nil {
+		req.QueryParam("cert_expiry", *certExpiry)
+	}
+	if ssids != nil {
+		req.QueryParam("ssids", *ssids)
+	}
+	if ssids6 != nil {
+		req.QueryParam("ssids_6", *ssids6)
+	}
+	if ssids5 != nil {
+		req.QueryParam("ssids_5", *ssids5)
+	}
+	if ssids24 != nil {
+		req.QueryParam("ssids_24", *ssids24)
+	}
+	if channel5 != nil {
+		req.QueryParam("channel_5", *channel5)
+	}
+	if channel6 != nil {
+		req.QueryParam("channel_6", *channel6)
+	}
+	if channel24 != nil {
+		req.QueryParam("channel_24", *channel24)
+	}
+	if radioMacs != nil {
+		req.QueryParam("radio_macs", *radioMacs)
+	}
+	if secpolicyViolated != nil {
+		req.QueryParam("secpolicy_violated", *secpolicyViolated)
+	}
+	if wlanIds != nil {
+		req.QueryParam("wlan_ids", *wlanIds)
+	}
+	if mErrors != nil {
+		req.QueryParam("errors", *mErrors)
+	}
+	if usesMxtunnel != nil {
+		req.QueryParam("uses_mxtunnel", *usesMxtunnel)
+	}
+	if evpntopoId != nil {
+		req.QueryParam("evpntopo_id", *evpntopoId)
+	}
+	if evpntopoRole != nil {
+		req.QueryParam("evpntopo_role", *evpntopoRole)
+	}
+	if evpntopoType != nil {
+		req.QueryParam("evpntopo_type", *evpntopoType)
+	}
+	if evpntopoAs != nil {
+		req.QueryParam("evpntopo_as", *evpntopoAs)
+	}
+	if networks != nil {
+		req.QueryParam("networks", *networks)
+	}
+	if vrfs != nil {
+		req.QueryParam("vrfs", *vrfs)
+	}
+	if services != nil {
+		req.QueryParam("services", *services)
+	}
+	if lanNetworks != nil {
+		req.QueryParam("lan_networks", *lanNetworks)
+	}
+	if servicepolicies != nil {
+		req.QueryParam("servicepolicies", *servicepolicies)
+	}
+	if securityzones != nil {
+		req.QueryParam("securityzones", *securityzones)
+	}
+	if zones != nil {
+		req.QueryParam("zones", *zones)
+	}
+	if zonepolicies != nil {
+		req.QueryParam("zonepolicies", *zonepolicies)
+	}
+	if idpprofiles != nil {
+		req.QueryParam("idpprofiles", *idpprofiles)
 	}
 	if start != nil {
 		req.QueryParam("start", *start)
@@ -495,6 +605,7 @@ func (o *OrgsDevices) ListOrgApsMacs(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -578,6 +689,7 @@ func (o *OrgsDevices) SearchOrgDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -739,6 +851,7 @@ func (o *OrgsDevices) ListOrgDevicesSummary(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -777,6 +890,7 @@ func (o *OrgsDevices) GetOrgJuniperDevicesCommand(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

@@ -382,8 +382,12 @@ func TestSitesMapsTestImportSiteWayfindings(t *testing.T) {
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-
-	resp, err := sitesMaps.ImportSiteWayfindings(ctx, siteId, mapId, nil)
+	var body models.WayfindingImportJson
+	errBody := json.Unmarshal([]byte(`{"config":"HPELasVegas","floor_id":"1","url":"https://use.mazemap.com","vendor_name":"maze_map"}`), &body)
+	if errBody != nil {
+		t.Errorf("Cannot parse the model object.")
+	}
+	resp, err := sitesMaps.ImportSiteWayfindings(ctx, siteId, mapId, &body)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

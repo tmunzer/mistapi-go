@@ -11,5 +11,6 @@ func createAuthenticationFromConfig(config Configuration) map[string]https.AuthI
 	return map[string]https.AuthInterface{
 		"apiToken":  config.ApiTokenCredentials(),
 		"csrfToken": config.CsrfTokenCredentials(),
+		"oauth2":    config.Oauth2Credentials(),
 	}
 }

@@ -160,7 +160,7 @@ func TestOrgsSCEPTestListOrgIssuedClientCertificates(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"limit":100,"page":1,"results":[{"cert_provider":"jamf","common_name":"john@corp.com","created_time":1431382121,"device_id":"b069b358-4c97-5319-1f8c-7c5ca64d6ab1","expire_time":1718921115,"serial_number":"13 00 13 03 23 EE D5 84 01"}]}`
+	expected := `{"end":1748314800,"limit":100,"page":1,"results":[{"cert_provider":"jamf","common_name":"john@corp.com","created_time":1431382121,"device_id":"b069b358-4c97-5319-1f8c-7c5ca64d6ab1","expire_time":1718921115,"serial_number":"13 00 13 03 23 EE D5 84 01"}],"start":1748228400,"total":1}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -183,7 +183,7 @@ func TestOrgsSCEPTestListOrgIssuedClientCertificates1(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"limit":100,"page":1,"results":[{"cert_provider":"jamf","common_name":"john@corp.com","created_time":1431382121,"device_id":"b069b358-4c97-5319-1f8c-7c5ca64d6ab1","expire_time":1718921115,"serial_number":"13 00 13 03 23 EE D5 84 01"}]}`
+	expected := `{"end":1748314800,"limit":100,"page":1,"results":[{"cert_provider":"jamf","common_name":"john@corp.com","created_time":1431382121,"device_id":"b069b358-4c97-5319-1f8c-7c5ca64d6ab1","expire_time":1718921115,"serial_number":"13 00 13 03 23 EE D5 84 01"}],"start":1748228400,"total":1}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 

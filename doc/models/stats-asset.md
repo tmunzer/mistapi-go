@@ -12,6 +12,9 @@ BLE asset location and advertisement statistics
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Ttl` | `*int` | Optional | Time-to-live in seconds; how long this asset data is valid in cache |
+| `AltbeaconMajor` | `*int` | Optional | AltBeacon major value advertised by the asset |
+| `AltbeaconMinor` | `*int` | Optional | AltBeacon minor value advertised by the asset |
+| `AltbeaconUuid` | `*string` | Optional | AltBeacon 16-byte beacon id (UUID) advertised by the asset |
 | `BatteryPercent` | `*int` | Optional | Estimated battery level (1–100%); currently supported for Aruba/HPE asset tags |
 | `BatteryVoltage` | `*float64` | Optional | Battery voltage, in mV |
 | `Beam` | `*int` | Optional | BLE beam number where the asset was observed |
@@ -54,6 +57,9 @@ import (
 func main() {
     statsAsset := models.StatsAsset{
         Ttl:                   models.ToPointer(196),
+        AltbeaconMajor:        models.ToPointer(13),
+        AltbeaconMinor:        models.ToPointer(138),
+        AltbeaconUuid:         models.ToPointer("f3f17139-704a-f03a-2786-0400279e37c3"),
         BatteryPercent:        models.ToPointer(50),
         BatteryVoltage:        models.ToPointer(float64(2970)),
         Beam:                  models.ToPointer(6),

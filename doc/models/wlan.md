@@ -61,6 +61,7 @@
 | `DynamicVlan` | [`models.Optional[models.WlanDynamicVlan]`](../../doc/models/wlan-dynamic-vlan.md) | Optional | Dynamic VLAN assignment settings for 802.1X WLAN authentication |
 | `EnableFtm` | `*bool` | Optional | Enable FTM (Fine-Time Measurement, 802.11mc); configures the AP as an FTM Responder (target), allowing clients to perform ranging requests against it<br><br>**Default**: `false` |
 | `EnableLocalKeycaching` | `*bool` | Optional | Enable AP-AP keycaching via multicast<br><br>**Default**: `false` |
+| `EnableMlo` | `*bool` | Optional | Enable Multi-Link Operation (MLO)<br><br>**Default**: `false` |
 | `EnableWirelessBridging` | `*bool` | Optional | By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wireless_bridging can be enabled<br><br>**Default**: `false` |
 | `EnableWirelessBridgingDhcpTracking` | `*bool` | Optional | If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcp_tracking will cut down DHCP response packets to be forwarded to wireless<br><br>**Default**: `false` |
 | `Enabled` | `*bool` | Optional | If this wlan is enabled<br><br>**Default**: `true` |
@@ -107,6 +108,7 @@
 | `Ssid` | `string` | Required | Name of the SSID |
 | `TemplateId` | `models.Optional[uuid.UUID]` | Optional | Identifier of the WLAN template associated with this WLAN |
 | `Thumbnail` | `models.Optional[string]` | Optional, Read-only | Url of portal background image thumbnail |
+| `TimezoneIe` | `*bool` | Optional | Whether to include the Time Zone information element in beacons and probe responses<br><br>**Default**: `false` |
 | `UseEapolV1` | `*bool` | Optional | If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices<br><br>**Default**: `false` |
 | `VlanEnabled` | `*bool` | Optional | If vlan tagging is enabled<br><br>**Default**: `false` |
 | `VlanId` | [`models.Optional[models.WlanVlanIdWithVariable]`](../../doc/models/containers/wlan-vlan-id-with-variable.md) | Optional | WLAN VLAN ID, either numeric, a variable string, or null |
@@ -180,6 +182,7 @@ func main() {
         Dtim:                                 models.ToPointer(2),
         EnableFtm:                            models.ToPointer(false),
         EnableLocalKeycaching:                models.ToPointer(false),
+        EnableMlo:                            models.ToPointer(false),
         EnableWirelessBridging:               models.ToPointer(false),
         EnableWirelessBridgingDhcpTracking:   models.ToPointer(false),
         Enabled:                              models.ToPointer(true),
@@ -216,6 +219,7 @@ func main() {
         SiteId:                               models.ToPointer(uuid.MustParse("441a1214-6928-442a-8e92-e1d34b8ec6a6")),
         SleExcluded:                          models.ToPointer(false),
         Ssid:                                 "corporate",
+        TimezoneIe:                           models.ToPointer(false),
         UseEapolV1:                           models.ToPointer(false),
         VlanEnabled:                          models.ToPointer(false),
         VlanPooling:                          models.ToPointer(false),

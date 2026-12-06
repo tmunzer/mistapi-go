@@ -46,6 +46,7 @@ func (s *SitesDevicesWiredVirtualChassis) ChangeSiteSwitchVcPortMode(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -84,6 +85,7 @@ func (s *SitesDevicesWiredVirtualChassis) DeleteSiteVirtualChassis(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -118,6 +120,7 @@ func (s *SitesDevicesWiredVirtualChassis) GetSiteDeviceVirtualChassis(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -163,6 +166,7 @@ func (s *SitesDevicesWiredVirtualChassis) CreateSiteVirtualChassis(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -239,6 +243,7 @@ func (s *SitesDevicesWiredVirtualChassis) UpdateSiteVirtualChassisMember(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -287,6 +292,7 @@ func (s *SitesDevicesWiredVirtualChassis) ConvertSiteVirtualChassisToVirtualMac(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -321,6 +327,7 @@ func (s *SitesDevicesWiredVirtualChassis) SetSiteVcPort(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

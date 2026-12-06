@@ -39,6 +39,7 @@ func (o *OrgsIntegrationZscaler) DeleteOrgZscalerIntegration(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -71,6 +72,7 @@ func (o *OrgsIntegrationZscaler) GetOrgZscalerIntegration(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -107,6 +109,7 @@ func (o *OrgsIntegrationZscaler) SetupOrgZscalerIntegration(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

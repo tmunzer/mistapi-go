@@ -38,6 +38,7 @@ func (a *AdminsLoginOAuth2) UnlinkOauth2Provider(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

@@ -41,6 +41,7 @@ func (o *OrgsStatsTunnels) CountOrgTunnelsStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -128,6 +129,7 @@ func (o *OrgsStatsTunnels) SearchOrgTunnelsStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

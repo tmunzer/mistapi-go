@@ -70,7 +70,7 @@ func TestOrgsSiteTemplatesTestCreateOrgSiteTemplate(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"name":"string","vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
+	expected := `{"alarmtemplate_id":"684dfc5c-fe77-2290-eb1d-ef3d677fe168","aptemplate_id":"16bdf952-ade2-4491-80b0-85ce506c760b","auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"gatewaytemplate_id":"6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f","name":"string","networktemplate_id":"12ae9bd2-e0ab-107b-72e8-a7a005565ec2","rftemplate_id":"bb8a9017-1e36-5d6c-6f2b-551abe8a76a2","routertemplate_id":"1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11","secpolicy_id":"3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef","sitegroup_ids":["581328b6-e382-f54e-c9dc-999983183a34","f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"],"vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -91,7 +91,7 @@ func TestOrgsSiteTemplatesTestCreateOrgSiteTemplate1(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"name":"string","vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
+	expected := `{"alarmtemplate_id":"684dfc5c-fe77-2290-eb1d-ef3d677fe168","aptemplate_id":"16bdf952-ade2-4491-80b0-85ce506c760b","auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"gatewaytemplate_id":"6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f","name":"string","networktemplate_id":"12ae9bd2-e0ab-107b-72e8-a7a005565ec2","rftemplate_id":"bb8a9017-1e36-5d6c-6f2b-551abe8a76a2","routertemplate_id":"1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11","secpolicy_id":"3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef","sitegroup_ids":["581328b6-e382-f54e-c9dc-999983183a34","f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"],"vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -133,7 +133,7 @@ func TestOrgsSiteTemplatesTestGetOrgSiteTemplate(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"name":"string","vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
+	expected := `{"alarmtemplate_id":"684dfc5c-fe77-2290-eb1d-ef3d677fe168","aptemplate_id":"16bdf952-ade2-4491-80b0-85ce506c760b","auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"gatewaytemplate_id":"6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f","name":"string","networktemplate_id":"12ae9bd2-e0ab-107b-72e8-a7a005565ec2","rftemplate_id":"bb8a9017-1e36-5d6c-6f2b-551abe8a76a2","routertemplate_id":"1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11","secpolicy_id":"3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef","sitegroup_ids":["581328b6-e382-f54e-c9dc-999983183a34","f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"],"vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -157,7 +157,7 @@ func TestOrgsSiteTemplatesTestGetOrgSiteTemplate1(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"name":"string","vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
+	expected := `{"alarmtemplate_id":"684dfc5c-fe77-2290-eb1d-ef3d677fe168","aptemplate_id":"16bdf952-ade2-4491-80b0-85ce506c760b","auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"gatewaytemplate_id":"6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f","name":"string","networktemplate_id":"12ae9bd2-e0ab-107b-72e8-a7a005565ec2","rftemplate_id":"bb8a9017-1e36-5d6c-6f2b-551abe8a76a2","routertemplate_id":"1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11","secpolicy_id":"3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef","sitegroup_ids":["581328b6-e382-f54e-c9dc-999983183a34","f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"],"vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -182,7 +182,7 @@ func TestOrgsSiteTemplatesTestUpdateOrgSiteTemplate(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"name":"string","vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
+	expected := `{"alarmtemplate_id":"684dfc5c-fe77-2290-eb1d-ef3d677fe168","aptemplate_id":"16bdf952-ade2-4491-80b0-85ce506c760b","auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"gatewaytemplate_id":"6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f","name":"string","networktemplate_id":"12ae9bd2-e0ab-107b-72e8-a7a005565ec2","rftemplate_id":"bb8a9017-1e36-5d6c-6f2b-551abe8a76a2","routertemplate_id":"1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11","secpolicy_id":"3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef","sitegroup_ids":["581328b6-e382-f54e-c9dc-999983183a34","f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"],"vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -207,6 +207,6 @@ func TestOrgsSiteTemplatesTestUpdateOrgSiteTemplate1(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"name":"string","vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
+	expected := `{"alarmtemplate_id":"684dfc5c-fe77-2290-eb1d-ef3d677fe168","aptemplate_id":"16bdf952-ade2-4491-80b0-85ce506c760b","auto_upgrade":{"day_of_week":"mon","enabled":true,"time_of_day":"string","version":"string"},"gatewaytemplate_id":"6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f","name":"string","networktemplate_id":"12ae9bd2-e0ab-107b-72e8-a7a005565ec2","rftemplate_id":"bb8a9017-1e36-5d6c-6f2b-551abe8a76a2","routertemplate_id":"1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11","secpolicy_id":"3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef","sitegroup_ids":["581328b6-e382-f54e-c9dc-999983183a34","f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"],"vars":{"SSID_STR":"string","VLAN_ID":"string"}}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }

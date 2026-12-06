@@ -65,7 +65,7 @@ func TestSitesStatsAssetsTestCountSiteAssets(t *testing.T) {
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-	distinct := models.SiteAssetsCountDistinctEnum("map_id")
+	distinct := models.SiteAssetsCountDistinctEnum("site_id")
 	limit := int(100)
 	apiResponse, err := sitesStatsAssets.CountSiteAssets(ctx, siteId, &distinct, &limit)
 	if err != nil {
@@ -87,7 +87,7 @@ func TestSitesStatsAssetsTestCountSiteAssets1(t *testing.T) {
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-	distinct := models.SiteAssetsCountDistinctEnum("map_id")
+	distinct := models.SiteAssetsCountDistinctEnum("site_id")
 	limit := int(100)
 	apiResponse, err := sitesStatsAssets.CountSiteAssets(ctx, siteId, &distinct, &limit)
 	if err != nil {
@@ -114,6 +114,9 @@ func TestSitesStatsAssetsTestSearchSiteAssets(t *testing.T) {
 	ibeaconUuid := "3ce2ef69-4414-469d-9d55-3ec7fcc38520"
 	ibeaconMajor := int(1)
 	ibeaconMinor := int(1)
+	altbeaconUuid := "3ce2ef69-4414-469d-9d55-3ec7fcc38520"
+	altbeaconMajor := int(1)
+	altbeaconMinor := int(1)
 	eddystoneUidNamespace := "1234567890abcdef1234567890abcdef"
 	eddystoneUidInstance := "1234567890abcdef1234567890abcdef"
 	eddystoneUrl := "https://example.com"
@@ -128,7 +131,7 @@ func TestSitesStatsAssetsTestSearchSiteAssets(t *testing.T) {
 	duration := "1d"
 	sort := "timestamp"
 
-	apiResponse, err := sitesStatsAssets.SearchSiteAssets(ctx, siteId, &mac, &mapId, &ibeaconUuid, &ibeaconMajor, &ibeaconMinor, &eddystoneUidNamespace, &eddystoneUidInstance, &eddystoneUrl, &deviceName, &by, &name, &apMac, &beam, nil, &limit, nil, nil, &duration, &sort, nil)
+	apiResponse, err := sitesStatsAssets.SearchSiteAssets(ctx, siteId, &mac, &mapId, &ibeaconUuid, &ibeaconMajor, &ibeaconMinor, &altbeaconUuid, &altbeaconMajor, &altbeaconMinor, &eddystoneUidNamespace, &eddystoneUidInstance, &eddystoneUrl, &deviceName, &by, &name, &apMac, &beam, nil, &limit, nil, nil, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -153,6 +156,9 @@ func TestSitesStatsAssetsTestSearchSiteAssets1(t *testing.T) {
 	ibeaconUuid := "3ce2ef69-4414-469d-9d55-3ec7fcc38520"
 	ibeaconMajor := int(1)
 	ibeaconMinor := int(1)
+	altbeaconUuid := "3ce2ef69-4414-469d-9d55-3ec7fcc38520"
+	altbeaconMajor := int(1)
+	altbeaconMinor := int(1)
 	eddystoneUidNamespace := "1234567890abcdef1234567890abcdef"
 	eddystoneUidInstance := "1234567890abcdef1234567890abcdef"
 	eddystoneUrl := "https://example.com"
@@ -167,7 +173,7 @@ func TestSitesStatsAssetsTestSearchSiteAssets1(t *testing.T) {
 	duration := "1d"
 	sort := "timestamp"
 
-	apiResponse, err := sitesStatsAssets.SearchSiteAssets(ctx, siteId, &mac, &mapId, &ibeaconUuid, &ibeaconMajor, &ibeaconMinor, &eddystoneUidNamespace, &eddystoneUidInstance, &eddystoneUrl, &deviceName, &by, &name, &apMac, &beam, nil, &limit, nil, nil, &duration, &sort, nil)
+	apiResponse, err := sitesStatsAssets.SearchSiteAssets(ctx, siteId, &mac, &mapId, &ibeaconUuid, &ibeaconMajor, &ibeaconMinor, &altbeaconUuid, &altbeaconMajor, &altbeaconMinor, &eddystoneUidNamespace, &eddystoneUidInstance, &eddystoneUrl, &deviceName, &by, &name, &apMac, &beam, nil, &limit, nil, nil, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -202,7 +208,7 @@ func TestSitesStatsAssetsTestGetSiteAssetStats(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"_ttl":86400,"battery_voltage":3370,"by":"asset","device_id":"00000000-0000-0000-1000-5c5b35000001","device_name":"BLE Device","eddystone_uid_instance":"5c5b35000001","eddystone_uid_namespace":"2818e3868dec25629ede","eddystone_url_url":"https://www.abc.com","ibeacon_major":13,"ibeacon_minor":138,"ibeacon_uuid":"f3f17139-704a-f03a-2786-0400279e37c3","id":"845a23bf-bed9-e43c-4c86-6fa474be7ae5","last_seen":1480716946,"mac":"4a0222000e31","manufacture":"Asset Manufacturer Name","map_id":"63eda950-c6da-11e4-a628-60f81dd250cc","mfg_company_id":935,"mfg_data":"648520a1020000","name":"Asset Name","rssi":-45,"rssizones":[{"id":"480f6eca-6276-4993-bfeb-59cbbbbaaf08","since":0}],"service_packets":[{"data":"640","last_rx_time":1645855923,"rx_cnt":213065,"uuid":"00003e10-0000-1000-8000-00805f9b34fb"}],"temperature":23.5,"x":51.0,"y":29.0,"zones":[{"id":"479f6eca-6276-4993-bfeb-5acbbbbabf08","since":0}]}`
+	expected := `{"_ttl":86400,"altbeacon_major":13,"altbeacon_minor":138,"altbeacon_uuid":"f3f17139-704a-f03a-2786-0400279e37c3","battery_voltage":3370,"by":"asset","device_id":"00000000-0000-0000-1000-5c5b35000001","device_name":"BLE Device","eddystone_uid_instance":"5c5b35000001","eddystone_uid_namespace":"2818e3868dec25629ede","eddystone_url_url":"https://www.abc.com","ibeacon_major":13,"ibeacon_minor":138,"ibeacon_uuid":"f3f17139-704a-f03a-2786-0400279e37c3","id":"845a23bf-bed9-e43c-4c86-6fa474be7ae5","last_seen":1480716946,"mac":"4a0222000e31","manufacture":"Asset Manufacturer Name","map_id":"63eda950-c6da-11e4-a628-60f81dd250cc","mfg_company_id":935,"mfg_data":"648520a1020000","name":"Asset Name","rssi":-45,"rssizones":[{"id":"480f6eca-6276-4993-bfeb-59cbbbbaaf08","since":0}],"service_packets":[{"data":"640","last_rx_time":1645855923,"rx_cnt":213065,"uuid":"00003e10-0000-1000-8000-00805f9b34fb"}],"temperature":23.5,"x":51.0,"y":29.0,"zones":[{"id":"479f6eca-6276-4993-bfeb-5acbbbbabf08","since":0}]}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -228,7 +234,7 @@ func TestSitesStatsAssetsTestGetSiteAssetStats1(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"_ttl":86400,"battery_voltage":3370,"by":"asset","device_id":"00000000-0000-0000-1000-5c5b35000001","device_name":"BLE Device","eddystone_uid_instance":"5c5b35000001","eddystone_uid_namespace":"2818e3868dec25629ede","eddystone_url_url":"https://www.abc.com","ibeacon_major":13,"ibeacon_minor":138,"ibeacon_uuid":"f3f17139-704a-f03a-2786-0400279e37c3","id":"845a23bf-bed9-e43c-4c86-6fa474be7ae5","last_seen":1480716946,"mac":"4a0222000e31","manufacture":"Asset Manufacturer Name","map_id":"63eda950-c6da-11e4-a628-60f81dd250cc","mfg_company_id":935,"mfg_data":"648520a1020000","name":"Asset Name","rssi":-45,"rssizones":[{"id":"480f6eca-6276-4993-bfeb-59cbbbbaaf08","since":0}],"service_packets":[{"data":"640","last_rx_time":1645855923,"rx_cnt":213065,"uuid":"00003e10-0000-1000-8000-00805f9b34fb"}],"temperature":23.5,"x":51.0,"y":29.0,"zones":[{"id":"479f6eca-6276-4993-bfeb-5acbbbbabf08","since":0}]}`
+	expected := `{"_ttl":86400,"altbeacon_major":13,"altbeacon_minor":138,"altbeacon_uuid":"f3f17139-704a-f03a-2786-0400279e37c3","battery_voltage":3370,"by":"asset","device_id":"00000000-0000-0000-1000-5c5b35000001","device_name":"BLE Device","eddystone_uid_instance":"5c5b35000001","eddystone_uid_namespace":"2818e3868dec25629ede","eddystone_url_url":"https://www.abc.com","ibeacon_major":13,"ibeacon_minor":138,"ibeacon_uuid":"f3f17139-704a-f03a-2786-0400279e37c3","id":"845a23bf-bed9-e43c-4c86-6fa474be7ae5","last_seen":1480716946,"mac":"4a0222000e31","manufacture":"Asset Manufacturer Name","map_id":"63eda950-c6da-11e4-a628-60f81dd250cc","mfg_company_id":935,"mfg_data":"648520a1020000","name":"Asset Name","rssi":-45,"rssizones":[{"id":"480f6eca-6276-4993-bfeb-59cbbbbaaf08","since":0}],"service_packets":[{"data":"640","last_rx_time":1645855923,"rx_cnt":213065,"uuid":"00003e10-0000-1000-8000-00805f9b34fb"}],"temperature":23.5,"x":51.0,"y":29.0,"zones":[{"id":"479f6eca-6276-4993-bfeb-5acbbbbabf08","since":0}]}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -313,7 +319,8 @@ func TestSitesStatsAssetsTestGetSiteDiscoveredAssetByMap(t *testing.T) {
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-	apiResponse, err := sitesStatsAssets.GetSiteDiscoveredAssetByMap(ctx, siteId, mapId)
+	duration := int(60)
+	apiResponse, err := sitesStatsAssets.GetSiteDiscoveredAssetByMap(ctx, siteId, mapId, &duration)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

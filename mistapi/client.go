@@ -24,6 +24,7 @@ type ClientInterface interface {
 	MSPsAdmins() *MSPsAdmins
 	OrgsSecIntelProfiles() *OrgsSecIntelProfiles
 	SitesSecIntelProfiles() *SitesSecIntelProfiles
+	SitesSecurityZones() *SitesSecurityZones
 	MSPsInventory() *MSPsInventory
 	MSPsLogo() *MSPsLogo
 	MSPsLogs() *MSPsLogs
@@ -97,9 +98,11 @@ type ClientInterface interface {
 	OrgsStatsSites() *OrgsStatsSites
 	OrgsStatsTunnels() *OrgsStatsTunnels
 	OrgsStatsVPNPeers() *OrgsStatsVPNPeers
+	OrgsStatsVTEPPeers() *OrgsStatsVTEPPeers
 	OrgsNACRules() *OrgsNACRules
 	OrgsNetworkTemplates() *OrgsNetworkTemplates
 	OrgsNetworks() *OrgsNetworks
+	OrgsOAuth2() *OrgsOAuth2
 	OrgsPremiumAnalytics() *OrgsPremiumAnalytics
 	OrgsPsks() *OrgsPsks
 	OrgsPskPortals() *OrgsPskPortals
@@ -128,6 +131,7 @@ type ClientInterface interface {
 	OrgsWxRules() *OrgsWxRules
 	OrgsWxTags() *OrgsWxTags
 	OrgsWxTunnels() *OrgsWxTunnels
+	OrgsZonePolicies() *OrgsZonePolicies
 	SitesSpectrumAnalysis() *SitesSpectrumAnalysis
 	Sites() *Sites
 	SitesAlarms() *SitesAlarms
@@ -193,6 +197,7 @@ type ClientInterface interface {
 	SitesWxTags() *SitesWxTags
 	SitesWxTunnels() *SitesWxTunnels
 	SitesZones() *SitesZones
+	SitesZonePolicies() *SitesZonePolicies
 	SitesStats() *SitesStats
 	SitesStatsApps() *SitesStatsApps
 	SitesStatsAssets() *SitesStatsAssets
@@ -205,6 +210,7 @@ type ClientInterface interface {
 	SitesStatsMxEdges() *SitesStatsMxEdges
 	SitesStatsOspf() *SitesStatsOspf
 	SitesStatsPorts() *SitesStatsPorts
+	SitesStatsVTEPPeers() *SitesStatsVTEPPeers
 	SitesStatsWxRules() *SitesStatsWxRules
 	SitesStatsZones() *SitesStatsZones
 	SitesStatsDiscoveredSwitches() *SitesStatsDiscoveredSwitches
@@ -226,7 +232,9 @@ type ClientInterface interface {
 	UtilitiesLocation() *UtilitiesLocation
 	UtilitiesMxEdge() *UtilitiesMxEdge
 	UtilitiesUpgrade() *UtilitiesUpgrade
+	OAuthAuthorization() *OAuthAuthorization
 	UserAgent() *string
+	Oauth2Manager() *Oauth2Manager
 }
 
 // client is an implementation of the Client interface.
@@ -245,6 +253,7 @@ type client struct {
 	mSPsAdmins                       MSPsAdmins
 	orgsSecIntelProfiles             OrgsSecIntelProfiles
 	sitesSecIntelProfiles            SitesSecIntelProfiles
+	sitesSecurityZones               SitesSecurityZones
 	mSPsInventory                    MSPsInventory
 	mSPsLogo                         MSPsLogo
 	mSPsLogs                         MSPsLogs
@@ -318,9 +327,11 @@ type client struct {
 	orgsStatsSites                   OrgsStatsSites
 	orgsStatsTunnels                 OrgsStatsTunnels
 	orgsStatsVPNPeers                OrgsStatsVPNPeers
+	orgsStatsVTEPPeers               OrgsStatsVTEPPeers
 	orgsNACRules                     OrgsNACRules
 	orgsNetworkTemplates             OrgsNetworkTemplates
 	orgsNetworks                     OrgsNetworks
+	orgsOAuth2                       OrgsOAuth2
 	orgsPremiumAnalytics             OrgsPremiumAnalytics
 	orgsPsks                         OrgsPsks
 	orgsPskPortals                   OrgsPskPortals
@@ -349,6 +360,7 @@ type client struct {
 	orgsWxRules                      OrgsWxRules
 	orgsWxTags                       OrgsWxTags
 	orgsWxTunnels                    OrgsWxTunnels
+	orgsZonePolicies                 OrgsZonePolicies
 	sitesSpectrumAnalysis            SitesSpectrumAnalysis
 	sites                            Sites
 	sitesAlarms                      SitesAlarms
@@ -414,6 +426,7 @@ type client struct {
 	sitesWxTags                      SitesWxTags
 	sitesWxTunnels                   SitesWxTunnels
 	sitesZones                       SitesZones
+	sitesZonePolicies                SitesZonePolicies
 	sitesStats                       SitesStats
 	sitesStatsApps                   SitesStatsApps
 	sitesStatsAssets                 SitesStatsAssets
@@ -426,6 +439,7 @@ type client struct {
 	sitesStatsMxEdges                SitesStatsMxEdges
 	sitesStatsOspf                   SitesStatsOspf
 	sitesStatsPorts                  SitesStatsPorts
+	sitesStatsVTEPPeers              SitesStatsVTEPPeers
 	sitesStatsWxRules                SitesStatsWxRules
 	sitesStatsZones                  SitesStatsZones
 	sitesStatsDiscoveredSwitches     SitesStatsDiscoveredSwitches
@@ -447,6 +461,8 @@ type client struct {
 	utilitiesLocation                UtilitiesLocation
 	utilitiesMxEdge                  UtilitiesMxEdge
 	utilitiesUpgrade                 UtilitiesUpgrade
+	oAuthAuthorization               OAuthAuthorization
+	oauth2Manager                    Oauth2Manager
 }
 
 // NewClient is the constructor for creating a new client instance.
@@ -485,6 +501,7 @@ func NewClient(configuration Configuration) ClientInterface {
 	client.mSPsAdmins = *NewMSPsAdmins(*baseController)
 	client.orgsSecIntelProfiles = *NewOrgsSecIntelProfiles(*baseController)
 	client.sitesSecIntelProfiles = *NewSitesSecIntelProfiles(*baseController)
+	client.sitesSecurityZones = *NewSitesSecurityZones(*baseController)
 	client.mSPsInventory = *NewMSPsInventory(*baseController)
 	client.mSPsLogo = *NewMSPsLogo(*baseController)
 	client.mSPsLogs = *NewMSPsLogs(*baseController)
@@ -558,9 +575,11 @@ func NewClient(configuration Configuration) ClientInterface {
 	client.orgsStatsSites = *NewOrgsStatsSites(*baseController)
 	client.orgsStatsTunnels = *NewOrgsStatsTunnels(*baseController)
 	client.orgsStatsVPNPeers = *NewOrgsStatsVPNPeers(*baseController)
+	client.orgsStatsVTEPPeers = *NewOrgsStatsVTEPPeers(*baseController)
 	client.orgsNACRules = *NewOrgsNACRules(*baseController)
 	client.orgsNetworkTemplates = *NewOrgsNetworkTemplates(*baseController)
 	client.orgsNetworks = *NewOrgsNetworks(*baseController)
+	client.orgsOAuth2 = *NewOrgsOAuth2(*baseController)
 	client.orgsPremiumAnalytics = *NewOrgsPremiumAnalytics(*baseController)
 	client.orgsPsks = *NewOrgsPsks(*baseController)
 	client.orgsPskPortals = *NewOrgsPskPortals(*baseController)
@@ -589,6 +608,7 @@ func NewClient(configuration Configuration) ClientInterface {
 	client.orgsWxRules = *NewOrgsWxRules(*baseController)
 	client.orgsWxTags = *NewOrgsWxTags(*baseController)
 	client.orgsWxTunnels = *NewOrgsWxTunnels(*baseController)
+	client.orgsZonePolicies = *NewOrgsZonePolicies(*baseController)
 	client.sitesSpectrumAnalysis = *NewSitesSpectrumAnalysis(*baseController)
 	client.sites = *NewSites(*baseController)
 	client.sitesAlarms = *NewSitesAlarms(*baseController)
@@ -654,6 +674,7 @@ func NewClient(configuration Configuration) ClientInterface {
 	client.sitesWxTags = *NewSitesWxTags(*baseController)
 	client.sitesWxTunnels = *NewSitesWxTunnels(*baseController)
 	client.sitesZones = *NewSitesZones(*baseController)
+	client.sitesZonePolicies = *NewSitesZonePolicies(*baseController)
 	client.sitesStats = *NewSitesStats(*baseController)
 	client.sitesStatsApps = *NewSitesStatsApps(*baseController)
 	client.sitesStatsAssets = *NewSitesStatsAssets(*baseController)
@@ -666,6 +687,7 @@ func NewClient(configuration Configuration) ClientInterface {
 	client.sitesStatsMxEdges = *NewSitesStatsMxEdges(*baseController)
 	client.sitesStatsOspf = *NewSitesStatsOspf(*baseController)
 	client.sitesStatsPorts = *NewSitesStatsPorts(*baseController)
+	client.sitesStatsVTEPPeers = *NewSitesStatsVTEPPeers(*baseController)
 	client.sitesStatsWxRules = *NewSitesStatsWxRules(*baseController)
 	client.sitesStatsZones = *NewSitesStatsZones(*baseController)
 	client.sitesStatsDiscoveredSwitches = *NewSitesStatsDiscoveredSwitches(*baseController)
@@ -687,6 +709,8 @@ func NewClient(configuration Configuration) ClientInterface {
 	client.utilitiesLocation = *NewUtilitiesLocation(*baseController)
 	client.utilitiesMxEdge = *NewUtilitiesMxEdge(*baseController)
 	client.utilitiesUpgrade = *NewUtilitiesUpgrade(*baseController)
+	client.oAuthAuthorization = *NewOAuthAuthorization(*baseController)
+	client.oauth2Manager = *newOauth2Manager(configuration.oauth2Credentials, client.oAuthAuthorization, configuration)
 	return client
 }
 
@@ -753,6 +777,11 @@ func (c *client) OrgsSecIntelProfiles() *OrgsSecIntelProfiles {
 // SitesSecIntelProfiles returns the sitesSecIntelProfiles instance of the client.
 func (c *client) SitesSecIntelProfiles() *SitesSecIntelProfiles {
 	return &c.sitesSecIntelProfiles
+}
+
+// SitesSecurityZones returns the sitesSecurityZones instance of the client.
+func (c *client) SitesSecurityZones() *SitesSecurityZones {
+	return &c.sitesSecurityZones
 }
 
 // MSPsInventory returns the mSPsInventory instance of the client.
@@ -1120,6 +1149,11 @@ func (c *client) OrgsStatsVPNPeers() *OrgsStatsVPNPeers {
 	return &c.orgsStatsVPNPeers
 }
 
+// OrgsStatsVTEPPeers returns the orgsStatsVTEPPeers instance of the client.
+func (c *client) OrgsStatsVTEPPeers() *OrgsStatsVTEPPeers {
+	return &c.orgsStatsVTEPPeers
+}
+
 // OrgsNACRules returns the orgsNACRules instance of the client.
 func (c *client) OrgsNACRules() *OrgsNACRules {
 	return &c.orgsNACRules
@@ -1133,6 +1167,11 @@ func (c *client) OrgsNetworkTemplates() *OrgsNetworkTemplates {
 // OrgsNetworks returns the orgsNetworks instance of the client.
 func (c *client) OrgsNetworks() *OrgsNetworks {
 	return &c.orgsNetworks
+}
+
+// OrgsOAuth2 returns the orgsOAuth2 instance of the client.
+func (c *client) OrgsOAuth2() *OrgsOAuth2 {
+	return &c.orgsOAuth2
 }
 
 // OrgsPremiumAnalytics returns the orgsPremiumAnalytics instance of the client.
@@ -1273,6 +1312,11 @@ func (c *client) OrgsWxTags() *OrgsWxTags {
 // OrgsWxTunnels returns the orgsWxTunnels instance of the client.
 func (c *client) OrgsWxTunnels() *OrgsWxTunnels {
 	return &c.orgsWxTunnels
+}
+
+// OrgsZonePolicies returns the orgsZonePolicies instance of the client.
+func (c *client) OrgsZonePolicies() *OrgsZonePolicies {
+	return &c.orgsZonePolicies
 }
 
 // SitesSpectrumAnalysis returns the sitesSpectrumAnalysis instance of the client.
@@ -1600,6 +1644,11 @@ func (c *client) SitesZones() *SitesZones {
 	return &c.sitesZones
 }
 
+// SitesZonePolicies returns the sitesZonePolicies instance of the client.
+func (c *client) SitesZonePolicies() *SitesZonePolicies {
+	return &c.sitesZonePolicies
+}
+
 // SitesStats returns the sitesStats instance of the client.
 func (c *client) SitesStats() *SitesStats {
 	return &c.sitesStats
@@ -1658,6 +1707,11 @@ func (c *client) SitesStatsOspf() *SitesStatsOspf {
 // SitesStatsPorts returns the sitesStatsPorts instance of the client.
 func (c *client) SitesStatsPorts() *SitesStatsPorts {
 	return &c.sitesStatsPorts
+}
+
+// SitesStatsVTEPPeers returns the sitesStatsVTEPPeers instance of the client.
+func (c *client) SitesStatsVTEPPeers() *SitesStatsVTEPPeers {
+	return &c.sitesStatsVTEPPeers
 }
 
 // SitesStatsWxRules returns the sitesStatsWxRules instance of the client.
@@ -1763,6 +1817,16 @@ func (c *client) UtilitiesMxEdge() *UtilitiesMxEdge {
 // UtilitiesUpgrade returns the utilitiesUpgrade instance of the client.
 func (c *client) UtilitiesUpgrade() *UtilitiesUpgrade {
 	return &c.utilitiesUpgrade
+}
+
+// OAuthAuthorization returns the oAuthAuthorization instance of the client.
+func (c *client) OAuthAuthorization() *OAuthAuthorization {
+	return &c.oAuthAuthorization
+}
+
+// Oauth2Manager returns the oauth2Manager instance of the client.
+func (c *client) Oauth2Manager() *Oauth2Manager {
+	return &c.oauth2Manager
 }
 
 // UserAgent returns the userAgent instance of the client.

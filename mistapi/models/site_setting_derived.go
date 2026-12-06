@@ -97,6 +97,8 @@ type SiteSettingDerived struct {
 	Marvis *Marvis `json:"marvis,omitempty"`
 	// Mist NAC RadSec settings for a switch
 	MistNac *SwitchMistNac `json:"mist_nac,omitempty"`
+	// Multi-Node High Availability (MNHA) configuration, supported on SRX devices only. When enabled, the device operates in MNHA mode instead of chassis-cluster mode.
+	MnhaConfig *GatewayMnhaConfig `json:"mnha_config,omitempty"`
 	// When the object has been modified for the last time, in epoch
 	ModifiedTime *float64 `json:"modified_time,omitempty"`
 	// Service settings for the site Mist Edge cluster
@@ -221,16 +223,22 @@ type SiteSettingDerived struct {
 	AutoProbeSubnet *string `json:"auto_probe_subnet,omitempty"`
 	// Customer account Client ID
 	ClientId *string `json:"client_id,omitempty"`
-	// Name of the company whose account mist has subscribed to
+	// Cloud/datacenter the linked account authenticates against. For VMware accounts, the Workspace ONE UEM datacenter (`na`, `emea`, `apac`, `uat`) and for Infoblox accounts, the CSP console region (`us`, `eu`); may be absent or `null` for accounts linked before it was supported
 	CloudName *string `json:"cloud_name,omitempty"`
 	// Name of the company whose account mist has subscribed to
 	Company *string `json:"company,omitempty"`
+	// For Infoblox accounts only, numeric CSP ID associated with the linked account
+	CspId Optional[string] `json:"csp_id"`
 	// For Prisma accounts only, tunnel probe enable/disable
 	EnableProbe *bool `json:"enable_probe,omitempty"`
 	// This error is provided when the account fails to fetch token/data
 	Error *string `json:"error,omitempty"`
 	// Read-only OAuth account error messages
 	Errors []string `json:"errors,omitempty"`
+	// For Infoblox accounts only, epoch timestamp when the API key will expire
+	ExpiresAt *int `json:"expires_at,omitempty"`
+	// For Infoblox accounts only, Infoblox's own account UUID. A link is rejected if this account is already linked
+	InfobloxAccountId *string `json:"infoblox_account_id,omitempty"`
 	// Customer account instance URL
 	InstanceUrl *string `json:"instance_url,omitempty"`
 	// For ZDX Account only, Customer account API key ID
@@ -249,7 +257,7 @@ type SiteSettingDerived struct {
 	Name *string `json:"name,omitempty"`
 	// Customer account password instance URL
 	Password *string `json:"password,omitempty"`
-	// For Prisma accounts only
+	// For Prisma accounts, the Prisma region. For CrowdStrike accounts, the CrowdStrike cloud region the account is hosted in
 	Region *string `json:"region,omitempty"`
 	// For Prisma accounts only, property key is the region name. Regions with allocated bandwidth
 	Regions map[string]AccountOauthInfoAccountRegion `json:"regions,omitempty"`
@@ -286,8 +294,8 @@ type SiteSettingDerived struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s SiteSettingDerived) String() string {
 	return fmt.Sprintf(
-		"SiteSettingDerived[AclPolicies=%v, AclTags=%v, AdditionalConfigCmds=%v, AllowMist=%v, Analytic=%v, ApMatching=%v, ApPortConfig=%v, ApSyntheticTest=%v, ApUpdownThreshold=%v, AutoPlacement=%v, AutoUpgrade=%v, AutoUpgradeEsl=%v, AutoUpgradeLinecard=%v, BgpNeighborUpdownThreshold=%v, BlacklistUrl=%v, BleConfig=%v, ConfigAutoRevert=%v, ConfigPushPolicy=%v, CreatedTime=%v, CriticalUrlMonitoring=%v, DeviceUpdownThreshold=%v, DhcpSnooping=%v, DisabledSystemDefinedPortUsages=%v, DnsServers=%v, DnsSuffix=%v, EnableUnii4=%v, Engagement=%v, EvpnOptions=%v, ExtraRoutes=%v, ExtraRoutes6=%v, Flags=%v, ForSite=%v, Gateway=%v, GatewayAdditionalConfigCmds=%v, GatewayMgmt=%v, GatewayTunnelUpdownThreshold=%v, GatewayUpdownThreshold=%v, Id=%v, Iotproxy=%v, JuniperSrx=%v, Led=%v, Marvis=%v, MistNac=%v, ModifiedTime=%v, Mxedge=%v, MxedgeMgmt=%v, Mxtunnel=%v, Networks=%v, NtpServers=%v, Occupancy=%v, OrgId=%v, OspfAreas=%v, PaloaltoNetworks=%v, PersistConfigOnDevice=%v, PortMirroring=%v, PortUsages=%v, Proxy=%v, RadioConfig=%v, RadiusConfig=%v, RemoteSyslog=%v, RemoveExistingConfigs=%v, ReportGatt=%v, Rogue=%v, RoutingPolicies=%v, Rtsa=%v, SimpleAlert=%v, SiteId=%v, Skyatp=%v, SleThresholds=%v, SnmpConfig=%v, SrxApp=%v, SshKeys=%v, Ssr=%v, StatusPortal=%v, Switch=%v, SwitchMatching=%v, SwitchMgmt=%v, SwitchUpdownThreshold=%v, SyntheticTest=%v, TrackAnonymousDevices=%v, TuntermMonitoring=%v, TuntermMonitoringDisabled=%v, TuntermMulticastConfig=%v, UplinkPortConfig=%v, UsesDescriptionFromPortUsage=%v, UwbConfig=%v, Vars=%v, VarsAnnotations=%v, Vna=%v, VpnPathUpdownThreshold=%v, VpnPeerUpdownThreshold=%v, VrfConfig=%v, VrfInstances=%v, VrrpGroups=%v, VsInstance=%v, WanVna=%v, WatchedStationUrl=%v, WhitelistUrl=%v, Wids=%v, Wifi=%v, WiredVna=%v, ZoneOccupancyAlert=%v, AccountId=%v, AutoProbeSubnet=%v, ClientId=%v, CloudName=%v, Company=%v, EnableProbe=%v, Error=%v, Errors=%v, InstanceUrl=%v, KeyId=%v, LastStatus=%v, LastSync=%v, LinkedBy=%v, LinkedTimestamp=%v, MaxDailyApiRequests=%v, Name=%v, Password=%v, Region=%v, Regions=%v, ServiceAccountName=%v, ServiceConnections=%v, SmartgroupName=%v, TsgId=%v, Username=%v, WebhookAuthType=%v, WebhookEnabled=%v, WebhookPassword=%v, WebhookSecret=%v, WebhookToken=%v, WebhookUrl=%v, WebhookUsername=%v, ZdxOrgId=%v, AdditionalProperties=%v]",
-		s.AclPolicies, s.AclTags, s.AdditionalConfigCmds, s.AllowMist, s.Analytic, s.ApMatching, s.ApPortConfig, s.ApSyntheticTest, s.ApUpdownThreshold, s.AutoPlacement, s.AutoUpgrade, s.AutoUpgradeEsl, s.AutoUpgradeLinecard, s.BgpNeighborUpdownThreshold, s.BlacklistUrl, s.BleConfig, s.ConfigAutoRevert, s.ConfigPushPolicy, s.CreatedTime, s.CriticalUrlMonitoring, s.DeviceUpdownThreshold, s.DhcpSnooping, s.DisabledSystemDefinedPortUsages, s.DnsServers, s.DnsSuffix, s.EnableUnii4, s.Engagement, s.EvpnOptions, s.ExtraRoutes, s.ExtraRoutes6, s.Flags, s.ForSite, s.Gateway, s.GatewayAdditionalConfigCmds, s.GatewayMgmt, s.GatewayTunnelUpdownThreshold, s.GatewayUpdownThreshold, s.Id, s.Iotproxy, s.JuniperSrx, s.Led, s.Marvis, s.MistNac, s.ModifiedTime, s.Mxedge, s.MxedgeMgmt, s.Mxtunnel, s.Networks, s.NtpServers, s.Occupancy, s.OrgId, s.OspfAreas, s.PaloaltoNetworks, s.PersistConfigOnDevice, s.PortMirroring, s.PortUsages, s.Proxy, s.RadioConfig, s.RadiusConfig, s.RemoteSyslog, s.RemoveExistingConfigs, s.ReportGatt, s.Rogue, s.RoutingPolicies, s.Rtsa, s.SimpleAlert, s.SiteId, s.Skyatp, s.SleThresholds, s.SnmpConfig, s.SrxApp, s.SshKeys, s.Ssr, s.StatusPortal, s.Switch, s.SwitchMatching, s.SwitchMgmt, s.SwitchUpdownThreshold, s.SyntheticTest, s.TrackAnonymousDevices, s.TuntermMonitoring, s.TuntermMonitoringDisabled, s.TuntermMulticastConfig, s.UplinkPortConfig, s.UsesDescriptionFromPortUsage, s.UwbConfig, s.Vars, s.VarsAnnotations, s.Vna, s.VpnPathUpdownThreshold, s.VpnPeerUpdownThreshold, s.VrfConfig, s.VrfInstances, s.VrrpGroups, s.VsInstance, s.WanVna, s.WatchedStationUrl, s.WhitelistUrl, s.Wids, s.Wifi, s.WiredVna, s.ZoneOccupancyAlert, s.AccountId, s.AutoProbeSubnet, s.ClientId, s.CloudName, s.Company, s.EnableProbe, s.Error, s.Errors, s.InstanceUrl, s.KeyId, s.LastStatus, s.LastSync, s.LinkedBy, s.LinkedTimestamp, s.MaxDailyApiRequests, s.Name, s.Password, s.Region, s.Regions, s.ServiceAccountName, s.ServiceConnections, s.SmartgroupName, s.TsgId, s.Username, s.WebhookAuthType, s.WebhookEnabled, s.WebhookPassword, s.WebhookSecret, s.WebhookToken, s.WebhookUrl, s.WebhookUsername, s.ZdxOrgId, s.AdditionalProperties)
+		"SiteSettingDerived[AclPolicies=%v, AclTags=%v, AdditionalConfigCmds=%v, AllowMist=%v, Analytic=%v, ApMatching=%v, ApPortConfig=%v, ApSyntheticTest=%v, ApUpdownThreshold=%v, AutoPlacement=%v, AutoUpgrade=%v, AutoUpgradeEsl=%v, AutoUpgradeLinecard=%v, BgpNeighborUpdownThreshold=%v, BlacklistUrl=%v, BleConfig=%v, ConfigAutoRevert=%v, ConfigPushPolicy=%v, CreatedTime=%v, CriticalUrlMonitoring=%v, DeviceUpdownThreshold=%v, DhcpSnooping=%v, DisabledSystemDefinedPortUsages=%v, DnsServers=%v, DnsSuffix=%v, EnableUnii4=%v, Engagement=%v, EvpnOptions=%v, ExtraRoutes=%v, ExtraRoutes6=%v, Flags=%v, ForSite=%v, Gateway=%v, GatewayAdditionalConfigCmds=%v, GatewayMgmt=%v, GatewayTunnelUpdownThreshold=%v, GatewayUpdownThreshold=%v, Id=%v, Iotproxy=%v, JuniperSrx=%v, Led=%v, Marvis=%v, MistNac=%v, MnhaConfig=%v, ModifiedTime=%v, Mxedge=%v, MxedgeMgmt=%v, Mxtunnel=%v, Networks=%v, NtpServers=%v, Occupancy=%v, OrgId=%v, OspfAreas=%v, PaloaltoNetworks=%v, PersistConfigOnDevice=%v, PortMirroring=%v, PortUsages=%v, Proxy=%v, RadioConfig=%v, RadiusConfig=%v, RemoteSyslog=%v, RemoveExistingConfigs=%v, ReportGatt=%v, Rogue=%v, RoutingPolicies=%v, Rtsa=%v, SimpleAlert=%v, SiteId=%v, Skyatp=%v, SleThresholds=%v, SnmpConfig=%v, SrxApp=%v, SshKeys=%v, Ssr=%v, StatusPortal=%v, Switch=%v, SwitchMatching=%v, SwitchMgmt=%v, SwitchUpdownThreshold=%v, SyntheticTest=%v, TrackAnonymousDevices=%v, TuntermMonitoring=%v, TuntermMonitoringDisabled=%v, TuntermMulticastConfig=%v, UplinkPortConfig=%v, UsesDescriptionFromPortUsage=%v, UwbConfig=%v, Vars=%v, VarsAnnotations=%v, Vna=%v, VpnPathUpdownThreshold=%v, VpnPeerUpdownThreshold=%v, VrfConfig=%v, VrfInstances=%v, VrrpGroups=%v, VsInstance=%v, WanVna=%v, WatchedStationUrl=%v, WhitelistUrl=%v, Wids=%v, Wifi=%v, WiredVna=%v, ZoneOccupancyAlert=%v, AccountId=%v, AutoProbeSubnet=%v, ClientId=%v, CloudName=%v, Company=%v, CspId=%v, EnableProbe=%v, Error=%v, Errors=%v, ExpiresAt=%v, InfobloxAccountId=%v, InstanceUrl=%v, KeyId=%v, LastStatus=%v, LastSync=%v, LinkedBy=%v, LinkedTimestamp=%v, MaxDailyApiRequests=%v, Name=%v, Password=%v, Region=%v, Regions=%v, ServiceAccountName=%v, ServiceConnections=%v, SmartgroupName=%v, TsgId=%v, Username=%v, WebhookAuthType=%v, WebhookEnabled=%v, WebhookPassword=%v, WebhookSecret=%v, WebhookToken=%v, WebhookUrl=%v, WebhookUsername=%v, ZdxOrgId=%v, AdditionalProperties=%v]",
+		s.AclPolicies, s.AclTags, s.AdditionalConfigCmds, s.AllowMist, s.Analytic, s.ApMatching, s.ApPortConfig, s.ApSyntheticTest, s.ApUpdownThreshold, s.AutoPlacement, s.AutoUpgrade, s.AutoUpgradeEsl, s.AutoUpgradeLinecard, s.BgpNeighborUpdownThreshold, s.BlacklistUrl, s.BleConfig, s.ConfigAutoRevert, s.ConfigPushPolicy, s.CreatedTime, s.CriticalUrlMonitoring, s.DeviceUpdownThreshold, s.DhcpSnooping, s.DisabledSystemDefinedPortUsages, s.DnsServers, s.DnsSuffix, s.EnableUnii4, s.Engagement, s.EvpnOptions, s.ExtraRoutes, s.ExtraRoutes6, s.Flags, s.ForSite, s.Gateway, s.GatewayAdditionalConfigCmds, s.GatewayMgmt, s.GatewayTunnelUpdownThreshold, s.GatewayUpdownThreshold, s.Id, s.Iotproxy, s.JuniperSrx, s.Led, s.Marvis, s.MistNac, s.MnhaConfig, s.ModifiedTime, s.Mxedge, s.MxedgeMgmt, s.Mxtunnel, s.Networks, s.NtpServers, s.Occupancy, s.OrgId, s.OspfAreas, s.PaloaltoNetworks, s.PersistConfigOnDevice, s.PortMirroring, s.PortUsages, s.Proxy, s.RadioConfig, s.RadiusConfig, s.RemoteSyslog, s.RemoveExistingConfigs, s.ReportGatt, s.Rogue, s.RoutingPolicies, s.Rtsa, s.SimpleAlert, s.SiteId, s.Skyatp, s.SleThresholds, s.SnmpConfig, s.SrxApp, s.SshKeys, s.Ssr, s.StatusPortal, s.Switch, s.SwitchMatching, s.SwitchMgmt, s.SwitchUpdownThreshold, s.SyntheticTest, s.TrackAnonymousDevices, s.TuntermMonitoring, s.TuntermMonitoringDisabled, s.TuntermMulticastConfig, s.UplinkPortConfig, s.UsesDescriptionFromPortUsage, s.UwbConfig, s.Vars, s.VarsAnnotations, s.Vna, s.VpnPathUpdownThreshold, s.VpnPeerUpdownThreshold, s.VrfConfig, s.VrfInstances, s.VrrpGroups, s.VsInstance, s.WanVna, s.WatchedStationUrl, s.WhitelistUrl, s.Wids, s.Wifi, s.WiredVna, s.ZoneOccupancyAlert, s.AccountId, s.AutoProbeSubnet, s.ClientId, s.CloudName, s.Company, s.CspId, s.EnableProbe, s.Error, s.Errors, s.ExpiresAt, s.InfobloxAccountId, s.InstanceUrl, s.KeyId, s.LastStatus, s.LastSync, s.LinkedBy, s.LinkedTimestamp, s.MaxDailyApiRequests, s.Name, s.Password, s.Region, s.Regions, s.ServiceAccountName, s.ServiceConnections, s.SmartgroupName, s.TsgId, s.Username, s.WebhookAuthType, s.WebhookEnabled, s.WebhookPassword, s.WebhookSecret, s.WebhookToken, s.WebhookUrl, s.WebhookUsername, s.ZdxOrgId, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for SiteSettingDerived.
@@ -296,7 +304,7 @@ func (s SiteSettingDerived) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"acl_policies", "acl_tags", "additional_config_cmds", "allow_mist", "analytic", "ap_matching", "ap_port_config", "ap_synthetic_test", "ap_updown_threshold", "auto_placement", "auto_upgrade", "auto_upgrade_esl", "auto_upgrade_linecard", "bgp_neighbor_updown_threshold", "blacklist_url", "ble_config", "config_auto_revert", "config_push_policy", "created_time", "critical_url_monitoring", "device_updown_threshold", "dhcp_snooping", "disabled_system_defined_port_usages", "dns_servers", "dns_suffix", "enable_unii_4", "engagement", "evpn_options", "extra_routes", "extra_routes6", "flags", "for_site", "gateway", "gateway_additional_config_cmds", "gateway_mgmt", "gateway_tunnel_updown_threshold", "gateway_updown_threshold", "id", "iotproxy", "juniper_srx", "led", "marvis", "mist_nac", "modified_time", "mxedge", "mxedge_mgmt", "mxtunnel", "networks", "ntp_servers", "occupancy", "org_id", "ospf_areas", "paloalto_networks", "persist_config_on_device", "port_mirroring", "port_usages", "proxy", "radio_config", "radius_config", "remote_syslog", "remove_existing_configs", "report_gatt", "rogue", "routing_policies", "rtsa", "simple_alert", "site_id", "skyatp", "sle_thresholds", "snmp_config", "srx_app", "ssh_keys", "ssr", "status_portal", "switch", "switch_matching", "switch_mgmt", "switch_updown_threshold", "synthetic_test", "track_anonymous_devices", "tunterm_monitoring", "tunterm_monitoring_disabled", "tunterm_multicast_config", "uplink_port_config", "uses_description_from_port_usage", "uwb_config", "vars", "vars_annotations", "vna", "vpn_path_updown_threshold", "vpn_peer_updown_threshold", "vrf_config", "vrf_instances", "vrrp_groups", "vs_instance", "wan_vna", "watched_station_url", "whitelist_url", "wids", "wifi", "wired_vna", "zone_occupancy_alert", "account_id", "auto_probe_subnet", "client_id", "cloud_name", "company", "enable_probe", "error", "errors", "instance_url", "key_id", "last_status", "last_sync", "linked_by", "linked_timestamp", "max_daily_api_requests", "name", "password", "region", "regions", "service_account_name", "service_connections", "smartgroup_name", "tsg_id", "username", "webhook_auth_type", "webhook_enabled", "webhook_password", "webhook_secret", "webhook_token", "webhook_url", "webhook_username", "zdx_org_id"); err != nil {
+		"acl_policies", "acl_tags", "additional_config_cmds", "allow_mist", "analytic", "ap_matching", "ap_port_config", "ap_synthetic_test", "ap_updown_threshold", "auto_placement", "auto_upgrade", "auto_upgrade_esl", "auto_upgrade_linecard", "bgp_neighbor_updown_threshold", "blacklist_url", "ble_config", "config_auto_revert", "config_push_policy", "created_time", "critical_url_monitoring", "device_updown_threshold", "dhcp_snooping", "disabled_system_defined_port_usages", "dns_servers", "dns_suffix", "enable_unii_4", "engagement", "evpn_options", "extra_routes", "extra_routes6", "flags", "for_site", "gateway", "gateway_additional_config_cmds", "gateway_mgmt", "gateway_tunnel_updown_threshold", "gateway_updown_threshold", "id", "iotproxy", "juniper_srx", "led", "marvis", "mist_nac", "mnha_config", "modified_time", "mxedge", "mxedge_mgmt", "mxtunnel", "networks", "ntp_servers", "occupancy", "org_id", "ospf_areas", "paloalto_networks", "persist_config_on_device", "port_mirroring", "port_usages", "proxy", "radio_config", "radius_config", "remote_syslog", "remove_existing_configs", "report_gatt", "rogue", "routing_policies", "rtsa", "simple_alert", "site_id", "skyatp", "sle_thresholds", "snmp_config", "srx_app", "ssh_keys", "ssr", "status_portal", "switch", "switch_matching", "switch_mgmt", "switch_updown_threshold", "synthetic_test", "track_anonymous_devices", "tunterm_monitoring", "tunterm_monitoring_disabled", "tunterm_multicast_config", "uplink_port_config", "uses_description_from_port_usage", "uwb_config", "vars", "vars_annotations", "vna", "vpn_path_updown_threshold", "vpn_peer_updown_threshold", "vrf_config", "vrf_instances", "vrrp_groups", "vs_instance", "wan_vna", "watched_station_url", "whitelist_url", "wids", "wifi", "wired_vna", "zone_occupancy_alert", "account_id", "auto_probe_subnet", "client_id", "cloud_name", "company", "csp_id", "enable_probe", "error", "errors", "expires_at", "infoblox_account_id", "instance_url", "key_id", "last_status", "last_sync", "linked_by", "linked_timestamp", "max_daily_api_requests", "name", "password", "region", "regions", "service_account_name", "service_connections", "smartgroup_name", "tsg_id", "username", "webhook_auth_type", "webhook_enabled", "webhook_password", "webhook_secret", "webhook_token", "webhook_url", "webhook_username", "zdx_org_id"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -454,6 +462,9 @@ func (s SiteSettingDerived) toMap() map[string]any {
 	}
 	if s.MistNac != nil {
 		structMap["mist_nac"] = s.MistNac.toMap()
+	}
+	if s.MnhaConfig != nil {
+		structMap["mnha_config"] = s.MnhaConfig.toMap()
 	}
 	if s.ModifiedTime != nil {
 		structMap["modified_time"] = s.ModifiedTime
@@ -659,6 +670,13 @@ func (s SiteSettingDerived) toMap() map[string]any {
 	if s.Company != nil {
 		structMap["company"] = s.Company
 	}
+	if s.CspId.IsValueSet() {
+		if s.CspId.Value() != nil {
+			structMap["csp_id"] = s.CspId.Value()
+		} else {
+			structMap["csp_id"] = nil
+		}
+	}
 	if s.EnableProbe != nil {
 		structMap["enable_probe"] = s.EnableProbe
 	}
@@ -667,6 +685,12 @@ func (s SiteSettingDerived) toMap() map[string]any {
 	}
 	if s.Errors != nil {
 		structMap["errors"] = s.Errors
+	}
+	if s.ExpiresAt != nil {
+		structMap["expires_at"] = s.ExpiresAt
+	}
+	if s.InfobloxAccountId != nil {
+		structMap["infoblox_account_id"] = s.InfobloxAccountId
 	}
 	if s.InstanceUrl != nil {
 		structMap["instance_url"] = s.InstanceUrl
@@ -751,7 +775,7 @@ func (s *SiteSettingDerived) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[AccountOauthInfoAccount](input, "acl_policies", "acl_tags", "additional_config_cmds", "allow_mist", "analytic", "ap_matching", "ap_port_config", "ap_synthetic_test", "ap_updown_threshold", "auto_placement", "auto_upgrade", "auto_upgrade_esl", "auto_upgrade_linecard", "bgp_neighbor_updown_threshold", "blacklist_url", "ble_config", "config_auto_revert", "config_push_policy", "created_time", "critical_url_monitoring", "device_updown_threshold", "dhcp_snooping", "disabled_system_defined_port_usages", "dns_servers", "dns_suffix", "enable_unii_4", "engagement", "evpn_options", "extra_routes", "extra_routes6", "flags", "for_site", "gateway", "gateway_additional_config_cmds", "gateway_mgmt", "gateway_tunnel_updown_threshold", "gateway_updown_threshold", "id", "iotproxy", "juniper_srx", "led", "marvis", "mist_nac", "modified_time", "mxedge", "mxedge_mgmt", "mxtunnel", "networks", "ntp_servers", "occupancy", "org_id", "ospf_areas", "paloalto_networks", "persist_config_on_device", "port_mirroring", "port_usages", "proxy", "radio_config", "radius_config", "remote_syslog", "remove_existing_configs", "report_gatt", "rogue", "routing_policies", "rtsa", "simple_alert", "site_id", "skyatp", "sle_thresholds", "snmp_config", "srx_app", "ssh_keys", "ssr", "status_portal", "switch", "switch_matching", "switch_mgmt", "switch_updown_threshold", "synthetic_test", "track_anonymous_devices", "tunterm_monitoring", "tunterm_monitoring_disabled", "tunterm_multicast_config", "uplink_port_config", "uses_description_from_port_usage", "uwb_config", "vars", "vars_annotations", "vna", "vpn_path_updown_threshold", "vpn_peer_updown_threshold", "vrf_config", "vrf_instances", "vrrp_groups", "vs_instance", "wan_vna", "watched_station_url", "whitelist_url", "wids", "wifi", "wired_vna", "zone_occupancy_alert", "account_id", "auto_probe_subnet", "client_id", "cloud_name", "company", "enable_probe", "error", "errors", "instance_url", "key_id", "last_status", "last_sync", "linked_by", "linked_timestamp", "max_daily_api_requests", "name", "password", "region", "regions", "service_account_name", "service_connections", "smartgroup_name", "tsg_id", "username", "webhook_auth_type", "webhook_enabled", "webhook_password", "webhook_secret", "webhook_token", "webhook_url", "webhook_username", "zdx_org_id")
+	additionalProperties, err := ExtractAdditionalProperties[AccountOauthInfoAccount](input, "acl_policies", "acl_tags", "additional_config_cmds", "allow_mist", "analytic", "ap_matching", "ap_port_config", "ap_synthetic_test", "ap_updown_threshold", "auto_placement", "auto_upgrade", "auto_upgrade_esl", "auto_upgrade_linecard", "bgp_neighbor_updown_threshold", "blacklist_url", "ble_config", "config_auto_revert", "config_push_policy", "created_time", "critical_url_monitoring", "device_updown_threshold", "dhcp_snooping", "disabled_system_defined_port_usages", "dns_servers", "dns_suffix", "enable_unii_4", "engagement", "evpn_options", "extra_routes", "extra_routes6", "flags", "for_site", "gateway", "gateway_additional_config_cmds", "gateway_mgmt", "gateway_tunnel_updown_threshold", "gateway_updown_threshold", "id", "iotproxy", "juniper_srx", "led", "marvis", "mist_nac", "mnha_config", "modified_time", "mxedge", "mxedge_mgmt", "mxtunnel", "networks", "ntp_servers", "occupancy", "org_id", "ospf_areas", "paloalto_networks", "persist_config_on_device", "port_mirroring", "port_usages", "proxy", "radio_config", "radius_config", "remote_syslog", "remove_existing_configs", "report_gatt", "rogue", "routing_policies", "rtsa", "simple_alert", "site_id", "skyatp", "sle_thresholds", "snmp_config", "srx_app", "ssh_keys", "ssr", "status_portal", "switch", "switch_matching", "switch_mgmt", "switch_updown_threshold", "synthetic_test", "track_anonymous_devices", "tunterm_monitoring", "tunterm_monitoring_disabled", "tunterm_multicast_config", "uplink_port_config", "uses_description_from_port_usage", "uwb_config", "vars", "vars_annotations", "vna", "vpn_path_updown_threshold", "vpn_peer_updown_threshold", "vrf_config", "vrf_instances", "vrrp_groups", "vs_instance", "wan_vna", "watched_station_url", "whitelist_url", "wids", "wifi", "wired_vna", "zone_occupancy_alert", "account_id", "auto_probe_subnet", "client_id", "cloud_name", "company", "csp_id", "enable_probe", "error", "errors", "expires_at", "infoblox_account_id", "instance_url", "key_id", "last_status", "last_sync", "linked_by", "linked_timestamp", "max_daily_api_requests", "name", "password", "region", "regions", "service_account_name", "service_connections", "smartgroup_name", "tsg_id", "username", "webhook_auth_type", "webhook_enabled", "webhook_password", "webhook_secret", "webhook_token", "webhook_url", "webhook_username", "zdx_org_id")
 	if err != nil {
 		return err
 	}
@@ -800,6 +824,7 @@ func (s *SiteSettingDerived) UnmarshalJSON(input []byte) error {
 	s.Led = temp.Led
 	s.Marvis = temp.Marvis
 	s.MistNac = temp.MistNac
+	s.MnhaConfig = temp.MnhaConfig
 	s.ModifiedTime = temp.ModifiedTime
 	s.Mxedge = temp.Mxedge
 	s.MxedgeMgmt = temp.MxedgeMgmt
@@ -864,9 +889,12 @@ func (s *SiteSettingDerived) UnmarshalJSON(input []byte) error {
 	s.ClientId = temp.ClientId
 	s.CloudName = temp.CloudName
 	s.Company = temp.Company
+	s.CspId = temp.CspId
 	s.EnableProbe = temp.EnableProbe
 	s.Error = temp.Error
 	s.Errors = temp.Errors
+	s.ExpiresAt = temp.ExpiresAt
+	s.InfobloxAccountId = temp.InfobloxAccountId
 	s.InstanceUrl = temp.InstanceUrl
 	s.KeyId = temp.KeyId
 	s.LastStatus = temp.LastStatus
@@ -939,6 +967,7 @@ type tempSiteSettingDerived struct {
 	Led                             *ApLed                                              `json:"led,omitempty"`
 	Marvis                          *Marvis                                             `json:"marvis,omitempty"`
 	MistNac                         *SwitchMistNac                                      `json:"mist_nac,omitempty"`
+	MnhaConfig                      *GatewayMnhaConfig                                  `json:"mnha_config,omitempty"`
 	ModifiedTime                    *float64                                            `json:"modified_time,omitempty"`
 	Mxedge                          *SiteSettingMxedge                                  `json:"mxedge,omitempty"`
 	MxedgeMgmt                      *MxedgeMgmt                                         `json:"mxedge_mgmt,omitempty"`
@@ -1003,9 +1032,12 @@ type tempSiteSettingDerived struct {
 	ClientId                        *string                                             `json:"client_id,omitempty"`
 	CloudName                       *string                                             `json:"cloud_name,omitempty"`
 	Company                         *string                                             `json:"company,omitempty"`
+	CspId                           Optional[string]                                    `json:"csp_id"`
 	EnableProbe                     *bool                                               `json:"enable_probe,omitempty"`
 	Error                           *string                                             `json:"error,omitempty"`
 	Errors                          []string                                            `json:"errors,omitempty"`
+	ExpiresAt                       *int                                                `json:"expires_at,omitempty"`
+	InfobloxAccountId               *string                                             `json:"infoblox_account_id,omitempty"`
 	InstanceUrl                     *string                                             `json:"instance_url,omitempty"`
 	KeyId                           *string                                             `json:"key_id,omitempty"`
 	LastStatus                      *string                                             `json:"last_status,omitempty"`

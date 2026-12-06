@@ -22,6 +22,7 @@ Switch RADIUS authentication and accounting configuration
 | `CoaPort` | [`*models.RadiusCoaPort`](../../doc/models/containers/radius-coa-port.md) | Optional | RADIUS CoA Port, value from 1 to 65535, default is 3799 |
 | `FastDot1xTimers` | `*bool` | Optional | Whether fast 802.1X timers are enabled for RADIUS authentication<br><br>**Default**: `false` |
 | `Network` | `*string` | Optional | Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip |
+| `NoResolveRadiusHostname` | `*bool` | Optional | By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname<br><br>**Default**: `false` |
 | `SourceIp` | `*string` | Optional | Use `network` or `source_ip`. Explicit source IP address for RADIUS traffic |
 
 ## Example
@@ -35,9 +36,9 @@ import (
 
 func main() {
     switchRadiusConfig := models.SwitchRadiusConfig{
-        AcctImmediateUpdate:  models.ToPointer(false),
-        AcctInterimInterval:  models.ToPointer(0),
-        AcctServers:          []models.RadiusAcctServer{
+        AcctImmediateUpdate:     models.ToPointer(false),
+        AcctInterimInterval:     models.ToPointer(0),
+        AcctServers:             []models.RadiusAcctServer{
             models.RadiusAcctServer{
                 Host:                 "host4",
                 KeywrapEnabled:       models.ToPointer(false),
@@ -66,8 +67,8 @@ func main() {
                 Secret:               "secret0",
             },
         },
-        AuthServerSelection:  models.ToPointer(models.SwitchRadiusConfigAuthServerSelectionEnum_ORDERED),
-        AuthServers:          []models.RadiusAuthServer{
+        AuthServerSelection:     models.ToPointer(models.SwitchRadiusConfigAuthServerSelectionEnum_ORDERED),
+        AuthServers:             []models.RadiusAuthServer{
             models.RadiusAuthServer{
                 Host:                        "host0",
                 KeywrapEnabled:              models.ToPointer(false),
@@ -96,10 +97,11 @@ func main() {
                 Secret:                      "secret4",
             },
         },
-        AuthServersRetries:   models.ToPointer(3),
-        AuthServersTimeout:   models.ToPointer(5),
-        CoaEnabled:           models.ToPointer(false),
-        FastDot1xTimers:      models.ToPointer(false),
+        AuthServersRetries:      models.ToPointer(3),
+        AuthServersTimeout:      models.ToPointer(5),
+        CoaEnabled:              models.ToPointer(false),
+        FastDot1xTimers:         models.ToPointer(false),
+        NoResolveRadiusHostname: models.ToPointer(false),
     }
 
 }

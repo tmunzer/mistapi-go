@@ -19,8 +19,10 @@ orgsSiteTemplates := client.OrgsSiteTemplates()
 
 # Create Org Site Template
 
-Create a site template with automatic upgrade settings and template
-variables available to WLAN configuration.
+Create a site template with automatic upgrade settings, template
+variables available to WLAN configuration, and optionally a collection of device-type template ids and sitegroups.
+
+When a site references a site template via its `sitetemplate_id`, each template id the site has not set itself is backfilled from the site template (the site's own assignment always wins), and the template `sitegroup_ids` are added to the site's sitegroup membership.
 
 To assign a Site template to a site, use the [Update Site](../../doc/controllers/sites.md#update-site-info) endpoint and specify the Site template ID in the `sitetemplate_id` field of the request body.'
 
@@ -35,7 +37,7 @@ CreateOrgSiteTemplate(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -58,6 +60,13 @@ ctx := context.Background()
 orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
 body := models.SiteTemplate{
+    AlarmtemplateId:      models.NewOptional(models.ToPointer(uuid.MustParse("684dfc5c-fe77-2290-eb1d-ef3d677fe168"))),
+    AptemplateId:         models.NewOptional(models.ToPointer(uuid.MustParse("16bdf952-ade2-4491-80b0-85ce506c760b"))),
+    GatewaytemplateId:    models.NewOptional(models.ToPointer(uuid.MustParse("6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f"))),
+    NetworktemplateId:    models.NewOptional(models.ToPointer(uuid.MustParse("12ae9bd2-e0ab-107b-72e8-a7a005565ec2"))),
+    RftemplateId:         models.NewOptional(models.ToPointer(uuid.MustParse("bb8a9017-1e36-5d6c-6f2b-551abe8a76a2"))),
+    RoutertemplateId:     models.NewOptional(models.ToPointer(uuid.MustParse("1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11"))),
+    SecpolicyId:          models.NewOptional(models.ToPointer(uuid.MustParse("3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef"))),
     Vars:                 map[string]string{
         "RADIUS_IP1": "172.31.2.5",
         "RADIUS_SECRET": "11s64632d",
@@ -91,13 +100,24 @@ if err != nil {
 
 ```json
 {
+  "alarmtemplate_id": "684dfc5c-fe77-2290-eb1d-ef3d677fe168",
+  "aptemplate_id": "16bdf952-ade2-4491-80b0-85ce506c760b",
   "auto_upgrade": {
     "day_of_week": "mon",
     "enabled": true,
     "time_of_day": "string",
     "version": "string"
   },
+  "gatewaytemplate_id": "6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f",
   "name": "string",
+  "networktemplate_id": "12ae9bd2-e0ab-107b-72e8-a7a005565ec2",
+  "rftemplate_id": "bb8a9017-1e36-5d6c-6f2b-551abe8a76a2",
+  "routertemplate_id": "1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11",
+  "secpolicy_id": "3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef",
+  "sitegroup_ids": [
+    "581328b6-e382-f54e-c9dc-999983183a34",
+    "f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"
+  ],
   "vars": {
     "SSID_STR": "string",
     "VLAN_ID": "string"
@@ -131,7 +151,7 @@ DeleteOrgSiteTemplate(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -202,7 +222,7 @@ GetOrgSiteTemplate(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -253,13 +273,24 @@ if err != nil {
 
 ```json
 {
+  "alarmtemplate_id": "684dfc5c-fe77-2290-eb1d-ef3d677fe168",
+  "aptemplate_id": "16bdf952-ade2-4491-80b0-85ce506c760b",
   "auto_upgrade": {
     "day_of_week": "mon",
     "enabled": true,
     "time_of_day": "string",
     "version": "string"
   },
+  "gatewaytemplate_id": "6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f",
   "name": "string",
+  "networktemplate_id": "12ae9bd2-e0ab-107b-72e8-a7a005565ec2",
+  "rftemplate_id": "bb8a9017-1e36-5d6c-6f2b-551abe8a76a2",
+  "routertemplate_id": "1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11",
+  "secpolicy_id": "3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef",
+  "sitegroup_ids": [
+    "581328b6-e382-f54e-c9dc-999983183a34",
+    "f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"
+  ],
   "vars": {
     "SSID_STR": "string",
     "VLAN_ID": "string"
@@ -294,7 +325,7 @@ ListOrgSiteTemplates(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -377,7 +408,7 @@ if err != nil {
 
 # Update Org Site Template
 
-Update a site template's automatic upgrade settings and template variables available to WLAN configuration.
+Update a site template's automatic upgrade settings, template variables available to WLAN configuration, device-type template ids and sitegroups.
 
 ```go
 UpdateOrgSiteTemplate(
@@ -391,7 +422,7 @@ UpdateOrgSiteTemplate(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -417,6 +448,13 @@ orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 sitetemplateId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
 body := models.SiteTemplate{
+    AlarmtemplateId:      models.NewOptional(models.ToPointer(uuid.MustParse("684dfc5c-fe77-2290-eb1d-ef3d677fe168"))),
+    AptemplateId:         models.NewOptional(models.ToPointer(uuid.MustParse("16bdf952-ade2-4491-80b0-85ce506c760b"))),
+    GatewaytemplateId:    models.NewOptional(models.ToPointer(uuid.MustParse("6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f"))),
+    NetworktemplateId:    models.NewOptional(models.ToPointer(uuid.MustParse("12ae9bd2-e0ab-107b-72e8-a7a005565ec2"))),
+    RftemplateId:         models.NewOptional(models.ToPointer(uuid.MustParse("bb8a9017-1e36-5d6c-6f2b-551abe8a76a2"))),
+    RoutertemplateId:     models.NewOptional(models.ToPointer(uuid.MustParse("1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11"))),
+    SecpolicyId:          models.NewOptional(models.ToPointer(uuid.MustParse("3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef"))),
     Vars:                 map[string]string{
         "RADIUS_IP1": "172.31.2.5",
         "RADIUS_SECRET": "11s64632d",
@@ -450,13 +488,24 @@ if err != nil {
 
 ```json
 {
+  "alarmtemplate_id": "684dfc5c-fe77-2290-eb1d-ef3d677fe168",
+  "aptemplate_id": "16bdf952-ade2-4491-80b0-85ce506c760b",
   "auto_upgrade": {
     "day_of_week": "mon",
     "enabled": true,
     "time_of_day": "string",
     "version": "string"
   },
+  "gatewaytemplate_id": "6f9b2e75-9b2f-b5ae-81e3-e14c76f1a90f",
   "name": "string",
+  "networktemplate_id": "12ae9bd2-e0ab-107b-72e8-a7a005565ec2",
+  "rftemplate_id": "bb8a9017-1e36-5d6c-6f2b-551abe8a76a2",
+  "routertemplate_id": "1e214f6a-9e33-4e2b-8f1a-4b7c0d9a2c11",
+  "secpolicy_id": "3bcd0beb-5d0a-4cbd-92c1-14aea91e98ef",
+  "sitegroup_ids": [
+    "581328b6-e382-f54e-c9dc-999983183a34",
+    "f57096b9-0c2f-4df6-c77b-ae6ae87a3d43"
+  ],
   "vars": {
     "SSID_STR": "string",
     "VLAN_ID": "string"

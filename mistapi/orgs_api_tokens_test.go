@@ -4,8 +4,10 @@ package mistapi
 
 import (
 	"context"
+	"encoding/json"
 	"github.com/apimatic/go-core-runtime/testHelper"
 	"github.com/google/uuid"
+	"github.com/tmunzer/mistapi-go/mistapi/models"
 	"testing"
 )
 
@@ -56,8 +58,12 @@ func TestOrgsAPITokensTestCreateOrgApiToken(t *testing.T) {
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-
-	apiResponse, err := orgsApiTokens.CreateOrgApiToken(ctx, orgId, nil)
+	var body models.OrgApitoken
+	errBody := json.Unmarshal([]byte(`{"name":"org_token_xyz","privileges":[{"role":"admin","scope":"org"}],"src_ips":["63.3.56.0/24","63.3.55.4"]}`), &body)
+	if errBody != nil {
+		t.Errorf("Cannot parse the model object.")
+	}
+	apiResponse, err := orgsApiTokens.CreateOrgApiToken(ctx, orgId, &body)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -66,7 +72,7 @@ func TestOrgsAPITokensTestCreateOrgApiToken(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"created_by":"user@mycorp.com","created_time":1626875902,"id":"497f6eca-6276-4993-bfeb-53efbbba6f08","key":"1qkb...QQCL","last_used":1690115110,"name":"org_token_xyz","org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","privileges":[{"org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","role":"admin","scope":"org"}]}`
+	expected := `{"created_by":"user@mycorp.com","created_time":1626875902,"id":"497f6eca-6276-4993-bfeb-53efbbba6f08","key":"1qkb...QQCL","last_used":1690115110,"name":"org_token_xyz","org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","privileges":[{"org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","role":"admin","scope":"org"}],"src_ips":["63.3.56.0/24","63.3.55.4"]}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -77,8 +83,12 @@ func TestOrgsAPITokensTestCreateOrgApiToken1(t *testing.T) {
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-
-	apiResponse, err := orgsApiTokens.CreateOrgApiToken(ctx, orgId, nil)
+	var body models.OrgApitoken
+	errBody := json.Unmarshal([]byte(`{"name":"org_token_xyz","privileges":[{"role":"admin","scope":"org"}],"src_ips":["63.3.56.0/24","63.3.55.4"]}`), &body)
+	if errBody != nil {
+		t.Errorf("Cannot parse the model object.")
+	}
+	apiResponse, err := orgsApiTokens.CreateOrgApiToken(ctx, orgId, &body)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -87,7 +97,7 @@ func TestOrgsAPITokensTestCreateOrgApiToken1(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"created_by":"user@mycorp.com","created_time":1626875902,"id":"497f6eca-6276-4993-bfeb-53efbbba6f08","key":"1qkb...QQCL","last_used":1690115110,"name":"org_token_xyz","org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","privileges":[{"org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","role":"admin","scope":"org"}]}`
+	expected := `{"created_by":"user@mycorp.com","created_time":1626875902,"id":"497f6eca-6276-4993-bfeb-53efbbba6f08","key":"1qkb...QQCL","last_used":1690115110,"name":"org_token_xyz","org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","privileges":[{"org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","role":"admin","scope":"org"}],"src_ips":["63.3.56.0/24","63.3.55.4"]}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -129,7 +139,7 @@ func TestOrgsAPITokensTestGetOrgApiToken(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"created_by":"user@mycorp.com","created_time":1626875902,"id":"497f6eca-6276-4993-bfeb-53efbbba6f08","key":"1qkb...QQCL","last_used":1690115110,"name":"org_token_xyz","org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","privileges":[{"org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","role":"admin","scope":"org"}]}`
+	expected := `{"created_by":"user@mycorp.com","created_time":1626875902,"id":"497f6eca-6276-4993-bfeb-53efbbba6f08","key":"1qkb...QQCL","last_used":1690115110,"name":"org_token_xyz","org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","privileges":[{"org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","role":"admin","scope":"org"}],"src_ips":["63.3.56.0/24","63.3.55.4"]}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -153,7 +163,7 @@ func TestOrgsAPITokensTestGetOrgApiToken1(t *testing.T) {
 		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"created_by":"user@mycorp.com","created_time":1626875902,"id":"497f6eca-6276-4993-bfeb-53efbbba6f08","key":"1qkb...QQCL","last_used":1690115110,"name":"org_token_xyz","org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","privileges":[{"org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","role":"admin","scope":"org"}]}`
+	expected := `{"created_by":"user@mycorp.com","created_time":1626875902,"id":"497f6eca-6276-4993-bfeb-53efbbba6f08","key":"1qkb...QQCL","last_used":1690115110,"name":"org_token_xyz","org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","privileges":[{"org_id":"a40f5d1f-d889-42e9-94ea-b9b33585fc6b","role":"admin","scope":"org"}],"src_ips":["63.3.56.0/24","63.3.55.4"]}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 

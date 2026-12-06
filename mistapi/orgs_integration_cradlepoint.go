@@ -43,6 +43,7 @@ func (o *OrgsIntegrationCradlepoint) DeleteOrgCradlepointConnection(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -75,6 +76,7 @@ func (o *OrgsIntegrationCradlepoint) TestOrgCradlepointConnection(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -111,6 +113,7 @@ func (o *OrgsIntegrationCradlepoint) SetupOrgCradlepointConnectionToMist(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -148,6 +151,7 @@ func (o *OrgsIntegrationCradlepoint) UpdateOrgCradlepointConnectionToMist(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -184,6 +188,7 @@ func (o *OrgsIntegrationCradlepoint) SyncOrgCradlepointRouters(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

@@ -3,9 +3,9 @@
 
 ## Introduction
 
-> Version: **2610.1.0**
+> Version: **2611.1.1**
 > 
-> Date: **October 1, 2026**
+> Date: **November 27, 2026**
 
 <div class="notification"> NOTE:<br>Some important API changes will be introduced. Please make sure to read the <a href="https://www.juniper.net/documentation/us/en/software/mist/api/http/guides/important-api-changes">announcements</a> </div>
 
@@ -21,16 +21,16 @@
 
 ### Helpful Resources
 
-* [API Sandbox and Exercises](https://api-class.mist.com/)
 * [Postman Collection, Runners and Webhook Samples](https://www.postman.com/juniper-mist/workspace/mist-systems-s-public-workspace)
 * [Python Script Examples](https://github.com/tmunzer/mist_library)
 * [API Demo Apps](https://apps.mist-lab.fr/)
-* [Juniper Blog](https://blogs.juniper.net/)
+* [HPE Community](https://community.hpe.com/)
 
 ### Mist Web Browser Extension:
 
 * Google Chrome, Microsoft Edge and other Chromium-based browser: [Chrome Web Store](https://chromewebstore.google.com/detail/mist-extension/ejhpdcljeamillfhdihkkmoakanpbplh)
 * Firefox: [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/mist-extension/)
+* Safari: [App Store](https://apps.apple.com/us/app/mist-extension/id6782687846)
 
 ---
 
@@ -83,6 +83,7 @@ The following parameters are configurable for the API Client:
 | loggerConfiguration | [`LoggerConfiguration`](doc/logger-configuration.md) | Represents the logger configurations for API calls |
 | apiTokenCredentials | [`ApiTokenCredentials`](doc/auth/custom-header-signature.md) | The Credentials Setter for Custom Header Signature |
 | csrfTokenCredentials | [`CsrfTokenCredentials`](doc/auth/custom-header-signature-1.md) | The Credentials Setter for Custom Header Signature |
+| oauth2Credentials | [`Oauth2Credentials`](doc/auth/oauth-2-authorization-code-grant.md) | The Credentials Setter for OAuth 2 Authorization Code Grant |
 
 The API client can be initialized as follows:
 
@@ -107,6 +108,13 @@ func main() {
             ),
             mistapi.WithCsrfTokenCredentials(
                 mistapi.NewCsrfTokenCredentials("X-CSRFToken"),
+            ),
+            mistapi.WithOauth2Credentials(
+                mistapi.NewOauth2Credentials(
+                    "OAuthClientId",
+                    "OAuthClientSecret",
+                    "OAuthRedirectUri",
+                ),
             ),
             mistapi.WithAccept("application/json, application/vnd.api+json"),
             mistapi.WithLoggerConfiguration(
@@ -150,6 +158,7 @@ This API uses the following authentication schemes.
 
 * [`apiToken (Custom Header Signature)`](doc/auth/custom-header-signature.md)
 * [`csrfToken (Custom Header Signature)`](doc/auth/custom-header-signature-1.md)
+* [`oauth2 (OAuth 2 Authorization Code Grant)`](doc/auth/oauth-2-authorization-code-grant.md)
 
 ## List of APIs
 
@@ -229,6 +238,7 @@ This API uses the following authentication schemes.
 * [Orgs NAC Tags](doc/controllers/orgs-nac-tags.md)
 * [Orgs Networks](doc/controllers/orgs-networks.md)
 * [Orgs Network Templates](doc/controllers/orgs-network-templates.md)
+* [Orgs O Auth 2](doc/controllers/orgs-o-auth-2.md)
 * [Orgs Premium Analytics](doc/controllers/orgs-premium-analytics.md)
 * [Orgs Psk Portals](doc/controllers/orgs-psk-portals.md)
 * [Orgs Psks](doc/controllers/orgs-psks.md)
@@ -261,6 +271,7 @@ This API uses the following authentication schemes.
 * [Orgs Stats-Sites](doc/controllers/orgs-stats-sites.md)
 * [Orgs Stats-Tunnels](doc/controllers/orgs-stats-tunnels.md)
 * [Orgs Stats-VPN Peers](doc/controllers/orgs-stats-vpn-peers.md)
+* [Orgs Stats-VTEP Peers](doc/controllers/orgs-stats-vtep-peers.md)
 * [Orgs Tickets](doc/controllers/orgs-tickets.md)
 * [Orgs UI Settings](doc/controllers/orgs-ui-settings.md)
 * [Orgs User MA Cs](doc/controllers/orgs-user-ma-cs.md)
@@ -272,6 +283,7 @@ This API uses the following authentication schemes.
 * [Orgs Wx Rules](doc/controllers/orgs-wx-rules.md)
 * [Orgs Wx Tags](doc/controllers/orgs-wx-tags.md)
 * [Orgs Wx Tunnels](doc/controllers/orgs-wx-tunnels.md)
+* [Orgs Zone Policies](doc/controllers/orgs-zone-policies.md)
 * [Self Account](doc/controllers/self-account.md)
 * [Self Alarms](doc/controllers/self-alarms.md)
 * [Self API Token](doc/controllers/self-api-token.md)
@@ -324,6 +336,7 @@ This API uses the following authentication schemes.
 * [Sites RRM](doc/controllers/sites-rrm.md)
 * [Sites RSSI Zones](doc/controllers/sites-rssi-zones.md)
 * [Sites Sec Intel Profiles](doc/controllers/sites-sec-intel-profiles.md)
+* [Sites Security Zones](doc/controllers/sites-security-zones.md)
 * [Sites Service Policies](doc/controllers/sites-service-policies.md)
 * [Sites Services](doc/controllers/sites-services.md)
 * [Sites Setting](doc/controllers/sites-setting.md)
@@ -345,6 +358,7 @@ This API uses the following authentication schemes.
 * [Sites Stats-Mx Edges](doc/controllers/sites-stats-mx-edges.md)
 * [Sites Stats-Ospf](doc/controllers/sites-stats-ospf.md)
 * [Sites Stats-Ports](doc/controllers/sites-stats-ports.md)
+* [Sites Stats-VTEP Peers](doc/controllers/sites-stats-vtep-peers.md)
 * [Sites Stats-Wx Rules](doc/controllers/sites-stats-wx-rules.md)
 * [Sites Stats-Zones](doc/controllers/sites-stats-zones.md)
 * [Sites Synthetic Tests](doc/controllers/sites-synthetic-tests.md)
@@ -357,6 +371,7 @@ This API uses the following authentication schemes.
 * [Sites Wx Rules](doc/controllers/sites-wx-rules.md)
 * [Sites Wx Tags](doc/controllers/sites-wx-tags.md)
 * [Sites Wx Tunnels](doc/controllers/sites-wx-tunnels.md)
+* [Sites Zone Policies](doc/controllers/sites-zone-policies.md)
 * [Sites Zones](doc/controllers/sites-zones.md)
 * [Utilities Common](doc/controllers/utilities-common.md)
 * [Utilities LAN](doc/controllers/utilities-lan.md)

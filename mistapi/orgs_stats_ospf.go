@@ -23,7 +23,7 @@ func NewOrgsStatsOspf(baseController baseController) *OrgsStatsOspf {
 	return &orgsStatsOspf
 }
 
-// CountOrgOspfStats takes context, orgId, distinct, start, end, limit, sort, searchAfter as parameters and
+// CountOrgOspfStats takes context, orgId, distinct, state, start, end, limit, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseCount data and
 // an error if there was an issue with the request or response.
 // Count OSPF peer stats by distinct attribute name
@@ -31,6 +31,7 @@ func (o *OrgsStatsOspf) CountOrgOspfStats(
 	ctx context.Context,
 	orgId uuid.UUID,
 	distinct *models.OspfPeerStatsCountDistinctEnum,
+	state *string,
 	start *string,
 	end *string,
 	limit *int,
@@ -44,6 +45,7 @@ func (o *OrgsStatsOspf) CountOrgOspfStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -55,6 +57,9 @@ func (o *OrgsStatsOspf) CountOrgOspfStats(
 	})
 	if distinct != nil {
 		req.QueryParam("distinct", *distinct)
+	}
+	if state != nil {
+		req.QueryParam("state", *state)
 	}
 	if start != nil {
 		req.QueryParam("start", *start)
@@ -106,6 +111,7 @@ func (o *OrgsStatsOspf) SearchOrgOspfStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

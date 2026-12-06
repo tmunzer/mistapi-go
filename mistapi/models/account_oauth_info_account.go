@@ -16,16 +16,22 @@ type AccountOauthInfoAccount struct {
 	AutoProbeSubnet *string `json:"auto_probe_subnet,omitempty"`
 	// Customer account Client ID
 	ClientId *string `json:"client_id,omitempty"`
-	// Name of the company whose account mist has subscribed to
+	// Cloud/datacenter the linked account authenticates against. For VMware accounts, the Workspace ONE UEM datacenter (`na`, `emea`, `apac`, `uat`) and for Infoblox accounts, the CSP console region (`us`, `eu`); may be absent or `null` for accounts linked before it was supported
 	CloudName *string `json:"cloud_name,omitempty"`
 	// Name of the company whose account mist has subscribed to
 	Company *string `json:"company,omitempty"`
+	// For Infoblox accounts only, numeric CSP ID associated with the linked account
+	CspId Optional[string] `json:"csp_id"`
 	// For Prisma accounts only, tunnel probe enable/disable
 	EnableProbe *bool `json:"enable_probe,omitempty"`
 	// This error is provided when the account fails to fetch token/data
 	Error *string `json:"error,omitempty"`
 	// Read-only OAuth account error messages
 	Errors []string `json:"errors,omitempty"`
+	// For Infoblox accounts only, epoch timestamp when the API key will expire
+	ExpiresAt *int `json:"expires_at,omitempty"`
+	// For Infoblox accounts only, Infoblox's own account UUID. A link is rejected if this account is already linked
+	InfobloxAccountId *string `json:"infoblox_account_id,omitempty"`
 	// Customer account instance URL
 	InstanceUrl *string `json:"instance_url,omitempty"`
 	// For ZDX Account only, Customer account API key ID
@@ -44,7 +50,7 @@ type AccountOauthInfoAccount struct {
 	Name *string `json:"name,omitempty"`
 	// Customer account password instance URL
 	Password *string `json:"password,omitempty"`
-	// For Prisma accounts only
+	// For Prisma accounts, the Prisma region. For CrowdStrike accounts, the CrowdStrike cloud region the account is hosted in
 	Region *string `json:"region,omitempty"`
 	// For Prisma accounts only, property key is the region name. Regions with allocated bandwidth
 	Regions map[string]AccountOauthInfoAccountRegion `json:"regions,omitempty"`
@@ -81,8 +87,8 @@ type AccountOauthInfoAccount struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (a AccountOauthInfoAccount) String() string {
 	return fmt.Sprintf(
-		"AccountOauthInfoAccount[AccountId=%v, AutoProbeSubnet=%v, ClientId=%v, CloudName=%v, Company=%v, EnableProbe=%v, Error=%v, Errors=%v, InstanceUrl=%v, KeyId=%v, LastStatus=%v, LastSync=%v, LinkedBy=%v, LinkedTimestamp=%v, MaxDailyApiRequests=%v, Name=%v, Password=%v, Region=%v, Regions=%v, ServiceAccountName=%v, ServiceConnections=%v, SmartgroupName=%v, TsgId=%v, Username=%v, WebhookAuthType=%v, WebhookEnabled=%v, WebhookPassword=%v, WebhookSecret=%v, WebhookToken=%v, WebhookUrl=%v, WebhookUsername=%v, ZdxOrgId=%v, AdditionalProperties=%v]",
-		a.AccountId, a.AutoProbeSubnet, a.ClientId, a.CloudName, a.Company, a.EnableProbe, a.Error, a.Errors, a.InstanceUrl, a.KeyId, a.LastStatus, a.LastSync, a.LinkedBy, a.LinkedTimestamp, a.MaxDailyApiRequests, a.Name, a.Password, a.Region, a.Regions, a.ServiceAccountName, a.ServiceConnections, a.SmartgroupName, a.TsgId, a.Username, a.WebhookAuthType, a.WebhookEnabled, a.WebhookPassword, a.WebhookSecret, a.WebhookToken, a.WebhookUrl, a.WebhookUsername, a.ZdxOrgId, a.AdditionalProperties)
+		"AccountOauthInfoAccount[AccountId=%v, AutoProbeSubnet=%v, ClientId=%v, CloudName=%v, Company=%v, CspId=%v, EnableProbe=%v, Error=%v, Errors=%v, ExpiresAt=%v, InfobloxAccountId=%v, InstanceUrl=%v, KeyId=%v, LastStatus=%v, LastSync=%v, LinkedBy=%v, LinkedTimestamp=%v, MaxDailyApiRequests=%v, Name=%v, Password=%v, Region=%v, Regions=%v, ServiceAccountName=%v, ServiceConnections=%v, SmartgroupName=%v, TsgId=%v, Username=%v, WebhookAuthType=%v, WebhookEnabled=%v, WebhookPassword=%v, WebhookSecret=%v, WebhookToken=%v, WebhookUrl=%v, WebhookUsername=%v, ZdxOrgId=%v, AdditionalProperties=%v]",
+		a.AccountId, a.AutoProbeSubnet, a.ClientId, a.CloudName, a.Company, a.CspId, a.EnableProbe, a.Error, a.Errors, a.ExpiresAt, a.InfobloxAccountId, a.InstanceUrl, a.KeyId, a.LastStatus, a.LastSync, a.LinkedBy, a.LinkedTimestamp, a.MaxDailyApiRequests, a.Name, a.Password, a.Region, a.Regions, a.ServiceAccountName, a.ServiceConnections, a.SmartgroupName, a.TsgId, a.Username, a.WebhookAuthType, a.WebhookEnabled, a.WebhookPassword, a.WebhookSecret, a.WebhookToken, a.WebhookUrl, a.WebhookUsername, a.ZdxOrgId, a.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for AccountOauthInfoAccount.
@@ -91,7 +97,7 @@ func (a AccountOauthInfoAccount) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(a.AdditionalProperties,
-		"account_id", "auto_probe_subnet", "client_id", "cloud_name", "company", "enable_probe", "error", "errors", "instance_url", "key_id", "last_status", "last_sync", "linked_by", "linked_timestamp", "max_daily_api_requests", "name", "password", "region", "regions", "service_account_name", "service_connections", "smartgroup_name", "tsg_id", "username", "webhook_auth_type", "webhook_enabled", "webhook_password", "webhook_secret", "webhook_token", "webhook_url", "webhook_username", "zdx_org_id"); err != nil {
+		"account_id", "auto_probe_subnet", "client_id", "cloud_name", "company", "csp_id", "enable_probe", "error", "errors", "expires_at", "infoblox_account_id", "instance_url", "key_id", "last_status", "last_sync", "linked_by", "linked_timestamp", "max_daily_api_requests", "name", "password", "region", "regions", "service_account_name", "service_connections", "smartgroup_name", "tsg_id", "username", "webhook_auth_type", "webhook_enabled", "webhook_password", "webhook_secret", "webhook_token", "webhook_url", "webhook_username", "zdx_org_id"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(a.toMap())
@@ -116,6 +122,13 @@ func (a AccountOauthInfoAccount) toMap() map[string]any {
 	if a.Company != nil {
 		structMap["company"] = a.Company
 	}
+	if a.CspId.IsValueSet() {
+		if a.CspId.Value() != nil {
+			structMap["csp_id"] = a.CspId.Value()
+		} else {
+			structMap["csp_id"] = nil
+		}
+	}
 	if a.EnableProbe != nil {
 		structMap["enable_probe"] = a.EnableProbe
 	}
@@ -124,6 +137,12 @@ func (a AccountOauthInfoAccount) toMap() map[string]any {
 	}
 	if a.Errors != nil {
 		structMap["errors"] = a.Errors
+	}
+	if a.ExpiresAt != nil {
+		structMap["expires_at"] = a.ExpiresAt
+	}
+	if a.InfobloxAccountId != nil {
+		structMap["infoblox_account_id"] = a.InfobloxAccountId
 	}
 	if a.InstanceUrl != nil {
 		structMap["instance_url"] = a.InstanceUrl
@@ -208,7 +227,7 @@ func (a *AccountOauthInfoAccount) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "account_id", "auto_probe_subnet", "client_id", "cloud_name", "company", "enable_probe", "error", "errors", "instance_url", "key_id", "last_status", "last_sync", "linked_by", "linked_timestamp", "max_daily_api_requests", "name", "password", "region", "regions", "service_account_name", "service_connections", "smartgroup_name", "tsg_id", "username", "webhook_auth_type", "webhook_enabled", "webhook_password", "webhook_secret", "webhook_token", "webhook_url", "webhook_username", "zdx_org_id")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "account_id", "auto_probe_subnet", "client_id", "cloud_name", "company", "csp_id", "enable_probe", "error", "errors", "expires_at", "infoblox_account_id", "instance_url", "key_id", "last_status", "last_sync", "linked_by", "linked_timestamp", "max_daily_api_requests", "name", "password", "region", "regions", "service_account_name", "service_connections", "smartgroup_name", "tsg_id", "username", "webhook_auth_type", "webhook_enabled", "webhook_password", "webhook_secret", "webhook_token", "webhook_url", "webhook_username", "zdx_org_id")
 	if err != nil {
 		return err
 	}
@@ -219,9 +238,12 @@ func (a *AccountOauthInfoAccount) UnmarshalJSON(input []byte) error {
 	a.ClientId = temp.ClientId
 	a.CloudName = temp.CloudName
 	a.Company = temp.Company
+	a.CspId = temp.CspId
 	a.EnableProbe = temp.EnableProbe
 	a.Error = temp.Error
 	a.Errors = temp.Errors
+	a.ExpiresAt = temp.ExpiresAt
+	a.InfobloxAccountId = temp.InfobloxAccountId
 	a.InstanceUrl = temp.InstanceUrl
 	a.KeyId = temp.KeyId
 	a.LastStatus = temp.LastStatus
@@ -256,9 +278,12 @@ type tempAccountOauthInfoAccount struct {
 	ClientId            *string                                             `json:"client_id,omitempty"`
 	CloudName           *string                                             `json:"cloud_name,omitempty"`
 	Company             *string                                             `json:"company,omitempty"`
+	CspId               Optional[string]                                    `json:"csp_id"`
 	EnableProbe         *bool                                               `json:"enable_probe,omitempty"`
 	Error               *string                                             `json:"error,omitempty"`
 	Errors              []string                                            `json:"errors,omitempty"`
+	ExpiresAt           *int                                                `json:"expires_at,omitempty"`
+	InfobloxAccountId   *string                                             `json:"infoblox_account_id,omitempty"`
 	InstanceUrl         *string                                             `json:"instance_url,omitempty"`
 	KeyId               *string                                             `json:"key_id,omitempty"`
 	LastStatus          *string                                             `json:"last_status,omitempty"`

@@ -15,6 +15,12 @@ import (
 type StatsAsset struct {
 	// Time-to-live in seconds; how long this asset data is valid in cache
 	Ttl *int `json:"_ttl,omitempty"`
+	// AltBeacon major value advertised by the asset
+	AltbeaconMajor *int `json:"altbeacon_major,omitempty"`
+	// AltBeacon minor value advertised by the asset
+	AltbeaconMinor *int `json:"altbeacon_minor,omitempty"`
+	// AltBeacon 16-byte beacon id (UUID) advertised by the asset
+	AltbeaconUuid *string `json:"altbeacon_uuid,omitempty"`
 	// Estimated battery level (1–100%); currently supported for Aruba/HPE asset tags
 	BatteryPercent *int `json:"battery_percent,omitempty"`
 	// Battery voltage, in mV
@@ -78,8 +84,8 @@ type StatsAsset struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s StatsAsset) String() string {
 	return fmt.Sprintf(
-		"StatsAsset[Ttl=%v, BatteryPercent=%v, BatteryVoltage=%v, Beam=%v, By=%v, DeviceId=%v, DeviceName=%v, Duration=%v, EddystoneUidInstance=%v, EddystoneUidNamespace=%v, EddystoneUrlUrl=%v, IbeaconMajor=%v, IbeaconMinor=%v, IbeaconUuid=%v, Id=%v, LastSeen=%v, Mac=%v, Manufacture=%v, MapId=%v, MfgCompanyId=%v, MfgData=%v, Name=%v, Rssi=%v, Rssizones=%v, ServicePackets=%v, Temperature=%v, X=%v, Y=%v, Zones=%v, AdditionalProperties=%v]",
-		s.Ttl, s.BatteryPercent, s.BatteryVoltage, s.Beam, s.By, s.DeviceId, s.DeviceName, s.Duration, s.EddystoneUidInstance, s.EddystoneUidNamespace, s.EddystoneUrlUrl, s.IbeaconMajor, s.IbeaconMinor, s.IbeaconUuid, s.Id, s.LastSeen, s.Mac, s.Manufacture, s.MapId, s.MfgCompanyId, s.MfgData, s.Name, s.Rssi, s.Rssizones, s.ServicePackets, s.Temperature, s.X, s.Y, s.Zones, s.AdditionalProperties)
+		"StatsAsset[Ttl=%v, AltbeaconMajor=%v, AltbeaconMinor=%v, AltbeaconUuid=%v, BatteryPercent=%v, BatteryVoltage=%v, Beam=%v, By=%v, DeviceId=%v, DeviceName=%v, Duration=%v, EddystoneUidInstance=%v, EddystoneUidNamespace=%v, EddystoneUrlUrl=%v, IbeaconMajor=%v, IbeaconMinor=%v, IbeaconUuid=%v, Id=%v, LastSeen=%v, Mac=%v, Manufacture=%v, MapId=%v, MfgCompanyId=%v, MfgData=%v, Name=%v, Rssi=%v, Rssizones=%v, ServicePackets=%v, Temperature=%v, X=%v, Y=%v, Zones=%v, AdditionalProperties=%v]",
+		s.Ttl, s.AltbeaconMajor, s.AltbeaconMinor, s.AltbeaconUuid, s.BatteryPercent, s.BatteryVoltage, s.Beam, s.By, s.DeviceId, s.DeviceName, s.Duration, s.EddystoneUidInstance, s.EddystoneUidNamespace, s.EddystoneUrlUrl, s.IbeaconMajor, s.IbeaconMinor, s.IbeaconUuid, s.Id, s.LastSeen, s.Mac, s.Manufacture, s.MapId, s.MfgCompanyId, s.MfgData, s.Name, s.Rssi, s.Rssizones, s.ServicePackets, s.Temperature, s.X, s.Y, s.Zones, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for StatsAsset.
@@ -88,7 +94,7 @@ func (s StatsAsset) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"_ttl", "battery_percent", "battery_voltage", "beam", "by", "device_id", "device_name", "duration", "eddystone_uid_instance", "eddystone_uid_namespace", "eddystone_url_url", "ibeacon_major", "ibeacon_minor", "ibeacon_uuid", "id", "last_seen", "mac", "manufacture", "map_id", "mfg_company_id", "mfg_data", "name", "rssi", "rssizones", "service_packets", "temperature", "x", "y", "zones"); err != nil {
+		"_ttl", "altbeacon_major", "altbeacon_minor", "altbeacon_uuid", "battery_percent", "battery_voltage", "beam", "by", "device_id", "device_name", "duration", "eddystone_uid_instance", "eddystone_uid_namespace", "eddystone_url_url", "ibeacon_major", "ibeacon_minor", "ibeacon_uuid", "id", "last_seen", "mac", "manufacture", "map_id", "mfg_company_id", "mfg_data", "name", "rssi", "rssizones", "service_packets", "temperature", "x", "y", "zones"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -100,6 +106,15 @@ func (s StatsAsset) toMap() map[string]any {
 	MergeAdditionalProperties(structMap, s.AdditionalProperties)
 	if s.Ttl != nil {
 		structMap["_ttl"] = s.Ttl
+	}
+	if s.AltbeaconMajor != nil {
+		structMap["altbeacon_major"] = s.AltbeaconMajor
+	}
+	if s.AltbeaconMinor != nil {
+		structMap["altbeacon_minor"] = s.AltbeaconMinor
+	}
+	if s.AltbeaconUuid != nil {
+		structMap["altbeacon_uuid"] = s.AltbeaconUuid
 	}
 	if s.BatteryPercent != nil {
 		structMap["battery_percent"] = s.BatteryPercent
@@ -214,13 +229,16 @@ func (s *StatsAsset) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "_ttl", "battery_percent", "battery_voltage", "beam", "by", "device_id", "device_name", "duration", "eddystone_uid_instance", "eddystone_uid_namespace", "eddystone_url_url", "ibeacon_major", "ibeacon_minor", "ibeacon_uuid", "id", "last_seen", "mac", "manufacture", "map_id", "mfg_company_id", "mfg_data", "name", "rssi", "rssizones", "service_packets", "temperature", "x", "y", "zones")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "_ttl", "altbeacon_major", "altbeacon_minor", "altbeacon_uuid", "battery_percent", "battery_voltage", "beam", "by", "device_id", "device_name", "duration", "eddystone_uid_instance", "eddystone_uid_namespace", "eddystone_url_url", "ibeacon_major", "ibeacon_minor", "ibeacon_uuid", "id", "last_seen", "mac", "manufacture", "map_id", "mfg_company_id", "mfg_data", "name", "rssi", "rssizones", "service_packets", "temperature", "x", "y", "zones")
 	if err != nil {
 		return err
 	}
 	s.AdditionalProperties = additionalProperties
 
 	s.Ttl = temp.Ttl
+	s.AltbeaconMajor = temp.AltbeaconMajor
+	s.AltbeaconMinor = temp.AltbeaconMinor
+	s.AltbeaconUuid = temp.AltbeaconUuid
 	s.BatteryPercent = temp.BatteryPercent
 	s.BatteryVoltage = temp.BatteryVoltage
 	s.Beam = temp.Beam
@@ -255,6 +273,9 @@ func (s *StatsAsset) UnmarshalJSON(input []byte) error {
 // tempStatsAsset is a temporary struct used for validating the fields of StatsAsset.
 type tempStatsAsset struct {
 	Ttl                   *int                      `json:"_ttl,omitempty"`
+	AltbeaconMajor        *int                      `json:"altbeacon_major,omitempty"`
+	AltbeaconMinor        *int                      `json:"altbeacon_minor,omitempty"`
+	AltbeaconUuid         *string                   `json:"altbeacon_uuid,omitempty"`
 	BatteryPercent        *int                      `json:"battery_percent,omitempty"`
 	BatteryVoltage        *float64                  `json:"battery_voltage,omitempty"`
 	Beam                  *int                      `json:"beam,omitempty"`

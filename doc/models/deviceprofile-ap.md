@@ -63,6 +63,7 @@ func main() {
         Aeroscout:            models.ToPointer(models.ApAeroscout{
             Enabled:              models.ToPointer(false),
             Host:                 models.NewOptional(models.ToPointer("host6")),
+            LocateBle:            models.ToPointer(false),
             LocateConnected:      models.ToPointer(false),
             Port:                 models.NewOptional(models.ToPointer(86)),
         }),

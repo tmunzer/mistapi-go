@@ -44,6 +44,7 @@ Statistics for a Mist Edge appliance returned by stats endpoints
 | `SiteId` | `*uuid.UUID` | Optional, Read-only | Unique identifier of a Mist site |
 | `Status` | `*string` | Optional | Connection status reported for the Mist Edge, such as connected |
 | `TuntermIpConfig` | [`*models.StatsMxedgeTuntermIpConfig`](../../doc/models/stats-mxedge-tunterm-ip-config.md) | Optional | Tunnel termination IP configuration reported by a Mist Edge |
+| `TuntermMac` | `*string` | Optional, Read-only | MAC of the tunterm datapath's host-side bridge (`kni0` virtual interface) |
 | `TuntermPortConfig` | [`*models.StatsMxedgeTuntermPortConfig`](../../doc/models/stats-mxedge-tunterm-port-config.md) | Optional | Tunnel termination port role configuration reported by a Mist Edge |
 | `TuntermRegistered` | `*bool` | Optional | Whether the tunnel termination service is registered with Mist |
 | `TuntermStat` | [`*models.StatsMxedgeTuntermStat`](../../doc/models/stats-mxedge-tunterm-stat.md) | Optional | Tunnel termination monitoring status reported by a Mist Edge |
@@ -180,6 +181,7 @@ func main() {
         },
         SiteId:               models.ToPointer(uuid.MustParse("441a1214-6928-442a-8e92-e1d34b8ec6a6")),
         Status:               models.ToPointer("connected"),
+        TuntermMac:           models.ToPointer("b8cb29d659a5"),
         TuntermRegistered:    models.ToPointer(true),
         Uptime:               models.ToPointer(76281),
         VirtualizationType:   models.ToPointer("KVM"),

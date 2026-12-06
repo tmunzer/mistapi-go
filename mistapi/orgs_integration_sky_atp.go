@@ -44,6 +44,7 @@ func (o *OrgsIntegrationSkyATP) UdpateOrgAtpAllowedList(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -88,6 +89,7 @@ func (o *OrgsIntegrationSkyATP) UdpateOrgAtpBlockedList(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -127,6 +129,7 @@ func (o *OrgsIntegrationSkyATP) DeleteOrgSkyAtpIntegration(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -159,6 +162,7 @@ func (o *OrgsIntegrationSkyATP) GetOrgSkyAtpIntegration(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -195,6 +199,7 @@ func (o *OrgsIntegrationSkyATP) SetupOrgAtpIntegration(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -235,6 +240,7 @@ func (o *OrgsIntegrationSkyATP) UdpateOrgAtpIntegration(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

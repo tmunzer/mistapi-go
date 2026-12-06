@@ -30,7 +30,7 @@ Webhook configuration for delivering selected Mist events to an external destina
 | `Oauth2TokenUrl` | `*string` | Optional | Required when `type`==`oauth2`; token endpoint URL used to obtain the OAuth2 access token |
 | `Oauth2Username` | `*string` | Optional | Required when `oauth2_grant_type`==`password`; username used for the OAuth2 token request |
 | `OrgId` | `*uuid.UUID` | Optional, Read-only | Unique identifier of a Mist organization |
-| `Rules` | [`[]models.WebhookRule`](../../doc/models/webhook-rule.md) | Optional | Optional filtering rules to override `topics` |
+| `Rules` | [`map[string][]models.WebhookRule`](../../doc/models/webhook-rule.md) | Optional | Optional per-topic filtering rules, `map<topic, list<rule>>` keyed by topic name. Useful when the webhook should not receive all messages from a given topic. The rules are executed after the check that the message topic is included in `topics`. The first matching rule's `action` is applied, if no rule matches, the message is accepted by default.<br><br>* **Opt-in**: receive only a subset of a topic's messages, define one or more `accept` rules matching the desired messages, followed by a final catch-all `drop` rule (a rule with no `matching`)<br>* **Opt-out**: receive a topic's messages except some, define one or more `drop` rules matching the messages to exclude<br><br>Notes:<br><br>* An `accept` rule has effect only if a `drop` rule later in the list would otherwise have matched the same message<br>* A rule list with no `drop` rule is a no-op, equivalent to leaving `rules` unset for that topic<br>* An `accept` rule placed after the last `drop` rule is also a no-op<br>* If a topic is in `topics` but has no entry in `rules`, all of its messages are accepted<br>* A topic used as `rules` key is not required to be in `topics`, so that removing a topic from `topics` does not require removing it from `rules` |
 | `Secret` | `models.Optional[string]` | Optional | Only if `type`=`http-post`<br><br>when `secret` is provided, two HTTP headers will be added:<br><br>* X-Mist-Signature-v2: HMAC_SHA256(secret, body)<br>* X-Mist-Signature: HMAC_SHA1(secret, body) |
 | `SingleEventPerMessage` | `*bool` | Optional | Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see [List Webhook Topics](../../doc/controllers/constants-definitions.md#list-webhook-topics))<br><br>**Default**: `false` |
 | `SiteId` | `*uuid.UUID` | Optional, Read-only | Unique identifier of a Mist site |
@@ -65,6 +65,12 @@ func main() {
         })),
         Id:                    models.ToPointer(uuid.MustParse("53f10664-3ce8-4c27-b382-0ef66432349f")),
         OrgId:                 models.ToPointer(uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61")),
+        Rules:                 map[string][]models.WebhookRule{
+            "device-events": map[string][]models.WebhookRule{
+                "": nil,
+                "": nil,
+            },
+        },
         SingleEventPerMessage: models.ToPointer(false),
         SiteId:                models.ToPointer(uuid.MustParse("441a1214-6928-442a-8e92-e1d34b8ec6a6")),
         Type:                  models.ToPointer(models.WebhookTypeEnum_HTTPPOST),

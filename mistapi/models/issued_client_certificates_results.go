@@ -10,21 +10,27 @@ import (
 // IssuedClientCertificatesResults represents a IssuedClientCertificatesResults struct.
 // Issued client certificate search results wrapper
 type IssuedClientCertificatesResults struct {
+	// End of the query time range, in epoch seconds
+	End *int `json:"end,omitempty"`
 	// Maximum number of results requested
 	Limit *int `json:"limit,omitempty"`
 	// Current page number
 	Page *int `json:"page,omitempty"`
 	// Issued client certificates returned by a SCEP certificate query
-	Results              []IssuedClientCertificate `json:"results,omitempty"`
-	AdditionalProperties map[string]interface{}    `json:"_"`
+	Results []IssuedClientCertificate `json:"results,omitempty"`
+	// Start of the query time range, in epoch seconds
+	Start *int `json:"start,omitempty"`
+	// Number of issued client certificates matching the query
+	Total                *int                   `json:"total,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"_"`
 }
 
 // String implements the fmt.Stringer interface for IssuedClientCertificatesResults,
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (i IssuedClientCertificatesResults) String() string {
 	return fmt.Sprintf(
-		"IssuedClientCertificatesResults[Limit=%v, Page=%v, Results=%v, AdditionalProperties=%v]",
-		i.Limit, i.Page, i.Results, i.AdditionalProperties)
+		"IssuedClientCertificatesResults[End=%v, Limit=%v, Page=%v, Results=%v, Start=%v, Total=%v, AdditionalProperties=%v]",
+		i.End, i.Limit, i.Page, i.Results, i.Start, i.Total, i.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for IssuedClientCertificatesResults.
@@ -33,7 +39,7 @@ func (i IssuedClientCertificatesResults) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(i.AdditionalProperties,
-		"limit", "page", "results"); err != nil {
+		"end", "limit", "page", "results", "start", "total"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(i.toMap())
@@ -43,6 +49,9 @@ func (i IssuedClientCertificatesResults) MarshalJSON() (
 func (i IssuedClientCertificatesResults) toMap() map[string]any {
 	structMap := make(map[string]any)
 	MergeAdditionalProperties(structMap, i.AdditionalProperties)
+	if i.End != nil {
+		structMap["end"] = i.End
+	}
 	if i.Limit != nil {
 		structMap["limit"] = i.Limit
 	}
@@ -51,6 +60,12 @@ func (i IssuedClientCertificatesResults) toMap() map[string]any {
 	}
 	if i.Results != nil {
 		structMap["results"] = i.Results
+	}
+	if i.Start != nil {
+		structMap["start"] = i.Start
+	}
+	if i.Total != nil {
+		structMap["total"] = i.Total
 	}
 	return structMap
 }
@@ -63,21 +78,27 @@ func (i *IssuedClientCertificatesResults) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "limit", "page", "results")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "end", "limit", "page", "results", "start", "total")
 	if err != nil {
 		return err
 	}
 	i.AdditionalProperties = additionalProperties
 
+	i.End = temp.End
 	i.Limit = temp.Limit
 	i.Page = temp.Page
 	i.Results = temp.Results
+	i.Start = temp.Start
+	i.Total = temp.Total
 	return nil
 }
 
 // tempIssuedClientCertificatesResults is a temporary struct used for validating the fields of IssuedClientCertificatesResults.
 type tempIssuedClientCertificatesResults struct {
+	End     *int                      `json:"end,omitempty"`
 	Limit   *int                      `json:"limit,omitempty"`
 	Page    *int                      `json:"page,omitempty"`
 	Results []IssuedClientCertificate `json:"results,omitempty"`
+	Start   *int                      `json:"start,omitempty"`
+	Total   *int                      `json:"total,omitempty"`
 }

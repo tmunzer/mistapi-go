@@ -10,6 +10,7 @@ utilitiesLAN := client.UtilitiesLAN()
 
 ## Methods
 
+* [Add Site Device Gbp Tag](../../doc/controllers/utilities-lan.md#add-site-device-gbp-tag)
 * [Cable Test from Switch](../../doc/controllers/utilities-lan.md#cable-test-from-switch)
 * [Clear All Learned Macs from Port on Switch](../../doc/controllers/utilities-lan.md#clear-all-learned-macs-from-port-on-switch)
 * [Clear Bpdu Errors from Ports on Switch](../../doc/controllers/utilities-lan.md#clear-bpdu-errors-from-ports-on-switch)
@@ -20,15 +21,117 @@ utilitiesLAN := client.UtilitiesLAN()
 * [Poll Site Switch Stats](../../doc/controllers/utilities-lan.md#poll-site-switch-stats)
 * [Reauth Org Dot 1 X Wired Client](../../doc/controllers/utilities-lan.md#reauth-org-dot-1-x-wired-client)
 * [Reauth Site Dot 1 X Wired Client](../../doc/controllers/utilities-lan.md#reauth-site-dot-1-x-wired-client)
+* [Remove Site Device Gbp Tag](../../doc/controllers/utilities-lan.md#remove-site-device-gbp-tag)
 * [Restore Site Device Backup Version](../../doc/controllers/utilities-lan.md#restore-site-device-backup-version)
 * [Restore Site Multiple Device Backup Version](../../doc/controllers/utilities-lan.md#restore-site-multiple-device-backup-version)
-* [Search Site Device Flow Records](../../doc/controllers/utilities-lan.md#search-site-device-flow-records)
+* [Search Site Device Flows](../../doc/controllers/utilities-lan.md#search-site-device-flows)
+* [Search Site Flows](../../doc/controllers/utilities-lan.md#search-site-flows)
 * [Show Site Device Arp Table](../../doc/controllers/utilities-lan.md#show-site-device-arp-table)
 * [Toogle Site Device Vc Routing Engines Role](../../doc/controllers/utilities-lan.md#toogle-site-device-vc-routing-engines-role)
 * [Upgrade Device Bios](../../doc/controllers/utilities-lan.md#upgrade-device-bios)
 * [Upgrade Device FPGA](../../doc/controllers/utilities-lan.md#upgrade-device-fpga)
 * [Upgrade Site Devices Bios](../../doc/controllers/utilities-lan.md#upgrade-site-devices-bios)
 * [Upgrade Site Devices Fpga](../../doc/controllers/utilities-lan.md#upgrade-site-devices-fpga)
+
+
+# Add Site Device Gbp Tag
+
+Incrementally add GBP (Group Based Policy) tags for wired-client MACs on a specific switch. The request is a `{mac: gbp_tag}` map, so many MACs can be batched in one call and each MAC carries exactly one tag. The switch resolves each MAC to its port from live state and owns the lifecycle/cleanup (e.g. removal when the client leaves). This is an incremental operation, send only the MACs to add, not the full desired list.
+
+The batch is all-or-nothing: if any entry is invalid, nothing is sent to the switch and the response lists every invalid entry.
+
+**Validation**
+
+* MACs must be valid, any common format is accepted (e.g. `b0:c4:e7:00:15:43`) and normalized to lowercase hex
+* The GBP tag must be an integer in `[1, 65535]`
+* Two keys normalizing to the same MAC with different tags are rejected
+* At most 8000 MACs per request
+
+The response is the normalized map forwarded to the switch as the `add-gbp-tag` device command.
+
+```go
+AddSiteDeviceGbpTag(
+    ctx context.Context,
+    siteId uuid.UUID,
+    deviceId uuid.UUID,
+    body map[string]int) (
+    models.ApiResponse[map[string]int],
+    error)
+```
+
+## Authentication
+
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
+
+## Parameters
+
+| Parameter | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `siteId` | `uuid.UUID` | Template, Required | - |
+| `deviceId` | `uuid.UUID` | Template, Required | - |
+| `body` | `map[string]int` | Body, Optional | Request Body |
+
+## Response Type
+
+**200**: OK, the normalized map forwarded to the switch
+
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `Data` property of this instance returns the response data which is of type map[string]int.
+
+## Example Usage
+
+```go
+ctx := context.Background()
+
+siteId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
+
+deviceId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
+
+body := map[string]int{
+    "a0c4e7001543": 300,
+    "b0c4e7001543": 100,
+}
+
+apiResponse, err := utilitiesLAN.AddSiteDeviceGbpTag(ctx, siteId, deviceId, body)
+if err != nil {
+    switch typedErr := err.(type) {
+        case *errors.ResponseDeviceGbpTagInvalid:
+            log.Fatalln("ResponseDeviceGbpTagInvalidException: ", typedErr)
+        case *errors.ResponseHttp401:
+            log.Fatalln("ResponseHttp401Exception: ", typedErr)
+        case *errors.ResponseHttp403:
+            log.Fatalln("ResponseHttp403Exception: ", typedErr)
+        case *errors.ResponseHttp404:
+            log.Fatalln("ResponseHttp404Exception: ", typedErr)
+        case *errors.ResponseHttp429:
+            log.Fatalln("ResponseHttp429Exception: ", typedErr)
+        default:
+            log.Fatalln(err)
+    }
+} else {
+    // Printing the result and response
+    fmt.Println(apiResponse.Data)
+    fmt.Println(apiResponse.Response.StatusCode)
+}
+```
+
+## Example Response
+
+```
+{
+  "a0c4e7001543": 300,
+  "b0c4e7001543": 100
+}
+```
+
+## Errors
+
+| HTTP Status Code | Error Description | Exception Class |
+|  --- | --- | --- |
+| 400 | Bad Request, the batch contains invalid entries | [`ResponseDeviceGbpTagInvalidException`](../../doc/models/response-device-gbp-tag-invalid-exception.md) |
+| 401 | Unauthorized | [`ResponseHttp401Exception`](../../doc/models/response-http-401-exception.md) |
+| 403 | Permission Denied | [`ResponseHttp403Exception`](../../doc/models/response-http-403-exception.md) |
+| 404 | Not found. The API endpoint doesn’t exist or resource doesn’ t exist | [`ResponseHttp404Exception`](../../doc/models/response-http-404-exception.md) |
+| 429 | Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold | [`ResponseHttp429Exception`](../../doc/models/response-http-429-exception.md) |
 
 
 # Cable Test from Switch
@@ -70,7 +173,7 @@ CableTestFromSwitch(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -149,7 +252,7 @@ ClearAllLearnedMacsFromPortOnSwitch(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -228,7 +331,7 @@ ClearBpduErrorsFromPortsOnSwitch(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -299,7 +402,7 @@ ClearSiteDeviceDot1xSession(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -379,7 +482,7 @@ ClearSiteDevicePendingVersion(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -448,7 +551,7 @@ ClearSiteMultipleDevicePendingVersion(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -522,7 +625,7 @@ CreateSiteDeviceSnapshot(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -591,7 +694,7 @@ PollSiteSwitchStats(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -662,7 +765,7 @@ ReauthOrgDot1xWiredClient(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -745,7 +848,7 @@ ReauthSiteDot1xWiredClient(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -813,6 +916,104 @@ if err != nil {
 | 429 | Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold | [`ResponseHttp429Exception`](../../doc/models/response-http-429-exception.md) |
 
 
+# Remove Site Device Gbp Tag
+
+Incrementally remove GBP (Group Based Policy) tags for wired-client MACs on a specific switch. The request is a map of MAC to `null` (the tag is not needed to remove, any value is ignored), so many MACs can be batched in one call. The switch resolves each MAC to its port from live state and owns the lifecycle/cleanup. This is an incremental operation, send only the MACs to remove, not the full desired list.
+
+The batch is all-or-nothing: if any entry is invalid, nothing is sent to the switch and the response lists every invalid entry.
+
+**Validation**
+
+* MACs must be valid, any common format is accepted (e.g. `b0:c4:e7:00:15:43`) and normalized to lowercase hex
+* At most 8000 MACs per request
+
+The response is the normalized map forwarded to the switch as the `remove-gbp-tag` device command.
+
+```go
+RemoveSiteDeviceGbpTag(
+    ctx context.Context,
+    siteId uuid.UUID,
+    deviceId uuid.UUID,
+    body map[string]interface{}) (
+    models.ApiResponse[map[string]interface{}],
+    error)
+```
+
+## Authentication
+
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
+
+## Parameters
+
+| Parameter | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `siteId` | `uuid.UUID` | Template, Required | - |
+| `deviceId` | `uuid.UUID` | Template, Required | - |
+| `body` | `map[string]interface{}` | Body, Optional | Request Body |
+
+## Response Type
+
+**200**: OK, the normalized map forwarded to the switch
+
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `Data` property of this instance returns the response data which is of type map[string]interface{}.
+
+## Example Usage
+
+```go
+ctx := context.Background()
+
+siteId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
+
+deviceId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
+
+body := map[string]interface{}{
+    "a0c4e7001543": interface{}("[key1, val1][key2, val2]"),
+    "b0c4e7001543": interface{}("[key1, val1][key2, val2]"),
+}
+
+apiResponse, err := utilitiesLAN.RemoveSiteDeviceGbpTag(ctx, siteId, deviceId, body)
+if err != nil {
+    switch typedErr := err.(type) {
+        case *errors.ResponseDeviceGbpTagInvalid:
+            log.Fatalln("ResponseDeviceGbpTagInvalidException: ", typedErr)
+        case *errors.ResponseHttp401:
+            log.Fatalln("ResponseHttp401Exception: ", typedErr)
+        case *errors.ResponseHttp403:
+            log.Fatalln("ResponseHttp403Exception: ", typedErr)
+        case *errors.ResponseHttp404:
+            log.Fatalln("ResponseHttp404Exception: ", typedErr)
+        case *errors.ResponseHttp429:
+            log.Fatalln("ResponseHttp429Exception: ", typedErr)
+        default:
+            log.Fatalln(err)
+    }
+} else {
+    // Printing the result and response
+    fmt.Println(apiResponse.Data)
+    fmt.Println(apiResponse.Response.StatusCode)
+}
+```
+
+## Example Response
+
+```
+{
+  "a0c4e7001543": null,
+  "b0c4e7001543": null
+}
+```
+
+## Errors
+
+| HTTP Status Code | Error Description | Exception Class |
+|  --- | --- | --- |
+| 400 | Bad Request, the batch contains invalid entries | [`ResponseDeviceGbpTagInvalidException`](../../doc/models/response-device-gbp-tag-invalid-exception.md) |
+| 401 | Unauthorized | [`ResponseHttp401Exception`](../../doc/models/response-http-401-exception.md) |
+| 403 | Permission Denied | [`ResponseHttp403Exception`](../../doc/models/response-http-403-exception.md) |
+| 404 | Not found. The API endpoint doesn’t exist or resource doesn’ t exist | [`ResponseHttp404Exception`](../../doc/models/response-http-404-exception.md) |
+| 429 | Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold | [`ResponseHttp429Exception`](../../doc/models/response-http-429-exception.md) |
+
+
 # Restore Site Device Backup Version
 
 Restore device backup fw version (Available on Junos OS EX4000-, EX4100-, EX4400- devices)
@@ -828,7 +1029,7 @@ RestoreSiteDeviceBackupVersion(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -897,7 +1098,7 @@ RestoreSiteMultipleDeviceBackupVersion(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -956,13 +1157,13 @@ if err != nil {
 | 429 | Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold | [`ResponseHttp429Exception`](../../doc/models/response-http-429-exception.md) |
 
 
-# Search Site Device Flow Records
+# Search Site Device Flows
 
-Search network flow records for a specific device within a site.
+Search network flows for a specific device within a site.
 Note: Only supported for switch devices. The device must be manageable. The `device_mac` is automatically scoped to the device in the URL path and cannot be overridden by query parameter.
 
 ```go
-SearchSiteDeviceFlowRecords(
+SearchSiteDeviceFlows(
     ctx context.Context,
     siteId uuid.UUID,
     deviceId uuid.UUID,
@@ -984,7 +1185,7 @@ SearchSiteDeviceFlowRecords(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1024,7 +1225,141 @@ limit := 100
 
 sort := "-site_id"
 
-apiResponse, err := utilitiesLAN.SearchSiteDeviceFlowRecords(ctx, siteId, deviceId, nil, nil, &limit, &sort, nil, nil, nil, nil, nil, nil, nil, nil)
+apiResponse, err := utilitiesLAN.SearchSiteDeviceFlows(ctx, siteId, deviceId, nil, nil, &limit, &sort, nil, nil, nil, nil, nil, nil, nil, nil)
+if err != nil {
+    switch typedErr := err.(type) {
+        case *errors.ResponseHttp400:
+            log.Fatalln("ResponseHttp400Exception: ", typedErr)
+        case *errors.ResponseHttp401:
+            log.Fatalln("ResponseHttp401Exception: ", typedErr)
+        case *errors.ResponseHttp403:
+            log.Fatalln("ResponseHttp403Exception: ", typedErr)
+        case *errors.ResponseHttp404:
+            log.Fatalln("ResponseHttp404Exception: ", typedErr)
+        case *errors.ResponseHttp429:
+            log.Fatalln("ResponseHttp429Exception: ", typedErr)
+        default:
+            log.Fatalln(err)
+    }
+} else {
+    // Printing the result and response
+    fmt.Println(apiResponse.Data)
+    fmt.Println(apiResponse.Response.StatusCode)
+}
+```
+
+## Example Response *(as JSON)*
+
+```json
+{
+  "end": 1775003600,
+  "limit": 1000,
+  "results": [
+    {
+      "device_mac": "5c5b350e020a",
+      "direction": "ingress",
+      "dst_ip": "8.8.8.8",
+      "dst_port": 443,
+      "duration": 60,
+      "end_time": 1775000060,
+      "flow_id": 12345,
+      "org_id": "2818e386-8dec-2562-9ede-5b8a0fbbdc71",
+      "protocol": "tcp",
+      "sampling_percentage": 0.1,
+      "site_id": "4ac1dcf4-9d8b-7211-65c4-057819f0862b",
+      "src_ip": "10.0.0.1",
+      "src_port": 54321,
+      "start_time": 1775000000,
+      "state": "aged-out",
+      "timestamp": 1775000060,
+      "total_bytes": 150000,
+      "total_pkts": 100
+    }
+  ],
+  "start": 1775000000,
+  "total": 1
+}
+```
+
+## Errors
+
+| HTTP Status Code | Error Description | Exception Class |
+|  --- | --- | --- |
+| 400 | Bad Syntax | [`ResponseHttp400Exception`](../../doc/models/response-http-400-exception.md) |
+| 401 | Unauthorized | [`ResponseHttp401Exception`](../../doc/models/response-http-401-exception.md) |
+| 403 | Permission Denied | [`ResponseHttp403Exception`](../../doc/models/response-http-403-exception.md) |
+| 404 | Not found. The API endpoint doesn’t exist or resource doesn’ t exist | [`ResponseHttp404Exception`](../../doc/models/response-http-404-exception.md) |
+| 429 | Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold | [`ResponseHttp429Exception`](../../doc/models/response-http-429-exception.md) |
+
+
+# Search Site Flows
+
+Search network flows across all switch devices in a site
+
+```go
+SearchSiteFlows(
+    ctx context.Context,
+    siteId uuid.UUID,
+    start *string,
+    end *string,
+    limit *int,
+    sort *string,
+    deviceMac *string,
+    srcIp *string,
+    dstIp *string,
+    srcPort *string,
+    dstPort *string,
+    protocol *string,
+    state *string,
+    direction *string,
+    searchAfter *string) (
+    models.ApiResponse[models.ResponseDeviceFlowRecordsSearch],
+    error)
+```
+
+## Authentication
+
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
+
+## Parameters
+
+| Parameter | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `siteId` | `uuid.UUID` | Template, Required | - |
+| `start` | `*string` | Query, Optional | Lower bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d` or `-1w` |
+| `end` | `*string` | Query, Optional | Upper bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d`, `-2h`, or `now` |
+| `limit` | `*int` | Query, Optional | Maximum number of results to return per page<br><br>**Default**: `100`<br><br>**Constraints**: `>= 0` |
+| `sort` | `*string` | Query, Optional | On which field the list should be sorted, -prefix represents DESC order<br><br>**Default**: `"timestamp"` |
+| `deviceMac` | `*string` | Query, Optional | MAC address of the switch device to filter by |
+| `srcIp` | `*string` | Query, Optional | Source IP address |
+| `dstIp` | `*string` | Query, Optional | Destination IP address |
+| `srcPort` | `*string` | Query, Optional | Source port |
+| `dstPort` | `*string` | Query, Optional | Destination port |
+| `protocol` | `*string` | Query, Optional | Protocol (e.g. `tcp`, `udp`, `icmp`) |
+| `state` | `*string` | Query, Optional | Flow state |
+| `direction` | `*string` | Query, Optional | Flow direction |
+| `searchAfter` | `*string` | Query, Optional | Pagination cursor for retrieving subsequent pages of results. This value is automatically populated by Mist in the `next` URL from the previous response and should not be manually constructed. |
+
+## Response Type
+
+**200**: OK
+
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `Data` property of this instance returns the response data which is of type [models.ResponseDeviceFlowRecordsSearch](../../doc/models/response-device-flow-records-search.md).
+
+## Example Usage
+
+```go
+ctx := context.Background()
+
+siteId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
+
+limit := 100
+
+sort := "-site_id"
+
+deviceMac := "5c5b350e020a"
+
+apiResponse, err := utilitiesLAN.SearchSiteFlows(ctx, siteId, nil, nil, &limit, &sort, &deviceMac, nil, nil, nil, nil, nil, nil, nil, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -1119,7 +1454,7 @@ ShowSiteDeviceArpTable(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1201,7 +1536,7 @@ ToogleSiteDeviceVcRoutingEnginesRole(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1271,7 +1606,7 @@ UpgradeDeviceBios(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1360,7 +1695,7 @@ UpgradeDeviceFPGA(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1448,7 +1783,7 @@ UpgradeSiteDevicesBios(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1522,7 +1857,7 @@ UpgradeSiteDevicesFpga(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

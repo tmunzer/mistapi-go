@@ -43,6 +43,39 @@ func (e ErrorDeleteFailed) String() string {
 		prefixTrimmed, e.Detail, e.OrgId)
 }
 
+// OauthLoginRequired is a custom error.
+// Returned when the OAuth2 authorization request is made by a user who is not authenticated
+type OauthLoginRequired struct {
+	https.ApiError
+	AuthorizeUrl *string           `json:"authorize_url,omitempty"`
+	MError       *models.ErrorEnum `json:"error,omitempty"`
+}
+
+// NewOauthLoginRequired is a constructor for OauthLoginRequired.
+// It creates and returns a pointer to a new OauthLoginRequired instance with the given statusCode and body.
+func NewOauthLoginRequired(apiError https.ApiError) error {
+	return &OauthLoginRequired{
+		ApiError: apiError,
+	}
+}
+
+// Error implements the Error method for the error interface.
+// It returns a formatted error message for OauthLoginRequired.
+func (o OauthLoginRequired) Error() string {
+	return fmt.Sprintf("OauthLoginRequired occured: %v", o.Message)
+}
+
+// String implements the fmt.Stringer interface for OauthLoginRequired,
+// providing a human-readable string representation useful for logging, debugging or displaying information.
+func (o OauthLoginRequired) String() string {
+	suffixTrimmed := strings.TrimSuffix(o.ApiError.String(), "]")
+	prefixTrimmed := strings.TrimPrefix(suffixTrimmed, "ApiError[")
+
+	return fmt.Sprintf(
+		"OauthLoginRequired[%v, AuthorizeUrl=%v, MError=%v]",
+		prefixTrimmed, o.AuthorizeUrl, o.MError)
+}
+
 // ResponseDetailString is a custom error.
 // Response containing a human-readable detail message
 type ResponseDetailString struct {
@@ -73,6 +106,39 @@ func (r ResponseDetailString) String() string {
 	return fmt.Sprintf(
 		"ResponseDetailString[%v, Detail=%v]",
 		prefixTrimmed, r.Detail)
+}
+
+// ResponseDeviceGbpTagInvalid is a custom error.
+// Returned when a GBP tag add/remove batch contains invalid entries. Nothing is sent to the switch
+type ResponseDeviceGbpTagInvalid struct {
+	https.ApiError
+	Detail  *string           `json:"detail,omitempty"`
+	Invalid map[string]string `json:"invalid,omitempty"`
+}
+
+// NewResponseDeviceGbpTagInvalid is a constructor for ResponseDeviceGbpTagInvalid.
+// It creates and returns a pointer to a new ResponseDeviceGbpTagInvalid instance with the given statusCode and body.
+func NewResponseDeviceGbpTagInvalid(apiError https.ApiError) error {
+	return &ResponseDeviceGbpTagInvalid{
+		ApiError: apiError,
+	}
+}
+
+// Error implements the Error method for the error interface.
+// It returns a formatted error message for ResponseDeviceGbpTagInvalid.
+func (r ResponseDeviceGbpTagInvalid) Error() string {
+	return fmt.Sprintf("ResponseDeviceGbpTagInvalid occured: %v", r.Message)
+}
+
+// String implements the fmt.Stringer interface for ResponseDeviceGbpTagInvalid,
+// providing a human-readable string representation useful for logging, debugging or displaying information.
+func (r ResponseDeviceGbpTagInvalid) String() string {
+	suffixTrimmed := strings.TrimSuffix(r.ApiError.String(), "]")
+	prefixTrimmed := strings.TrimPrefix(suffixTrimmed, "ApiError[")
+
+	return fmt.Sprintf(
+		"ResponseDeviceGbpTagInvalid[%v, Detail=%v, Invalid=%v]",
+		prefixTrimmed, r.Detail, r.Invalid)
 }
 
 // ResponseHttp400 is a custom error.
@@ -369,4 +435,38 @@ func (r ResponseInventoryError) String() string {
 	return fmt.Sprintf(
 		"ResponseInventoryError[%v, Added=%v, Duplicated=%v, MError=%v, InventoryAdded=%v, InventoryDuplicated=%v, Reason=%v]",
 		prefixTrimmed, r.Added, r.Duplicated, r.MError, r.InventoryAdded, r.InventoryDuplicated, r.Reason)
+}
+
+// OAuthProvider is a custom error.
+// OAuth 2 Authorization endpoint exception.
+type OAuthProvider struct {
+	https.ApiError
+	MError           models.OAuthProviderErrorEnum `json:"error"`
+	ErrorDescription *string                       `json:"error_description,omitempty"`
+	ErrorUri         *string                       `json:"error_uri,omitempty"`
+}
+
+// NewOAuthProvider is a constructor for OAuthProvider.
+// It creates and returns a pointer to a new OAuthProvider instance with the given statusCode and body.
+func NewOAuthProvider(apiError https.ApiError) error {
+	return &OAuthProvider{
+		ApiError: apiError,
+	}
+}
+
+// Error implements the Error method for the error interface.
+// It returns a formatted error message for OAuthProvider.
+func (o OAuthProvider) Error() string {
+	return fmt.Sprintf("OAuthProvider occured: %v", o.Message)
+}
+
+// String implements the fmt.Stringer interface for OAuthProvider,
+// providing a human-readable string representation useful for logging, debugging or displaying information.
+func (o OAuthProvider) String() string {
+	suffixTrimmed := strings.TrimSuffix(o.ApiError.String(), "]")
+	prefixTrimmed := strings.TrimPrefix(suffixTrimmed, "ApiError[")
+
+	return fmt.Sprintf(
+		"OAuthProvider[%v, MError=%v, ErrorDescription=%v, ErrorUri=%v]",
+		prefixTrimmed, o.MError, o.ErrorDescription, o.ErrorUri)
 }

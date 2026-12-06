@@ -61,6 +61,8 @@ type StatsSwitchPort struct {
 	PoePriority *PoePriorityEnum `json:"poe_priority,omitempty"`
 	// Identifier of the port reporting these statistics
 	PortId string `json:"port_id"`
+	// IP addresses on this interface
+	PortIps []string `json:"port_ips,omitempty"`
 	// MAC address assigned to the interface
 	PortMac *string `json:"port_mac,omitempty"`
 	// Logical usage assigned to the port
@@ -120,8 +122,8 @@ type StatsSwitchPort struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s StatsSwitchPort) String() string {
 	return fmt.Sprintf(
-		"StatsSwitchPort[Active=%v, AuthState=%v, Disabled=%v, ForSite=%v, FullDuplex=%v, Jitter=%v, LastFlapped=%v, Latency=%v, Loss=%v, LteIccid=%v, LteImei=%v, LteImsi=%v, Mac=%v, MacCount=%v, MacLimit=%v, NeighborMac=%v, NeighborPortDesc=%v, NeighborSystemName=%v, OrgId=%v, PoeDisabled=%v, PoeMode=%v, PoeOn=%v, PoePriority=%v, PortId=%v, PortMac=%v, PortUsage=%v, PowerDraw=%v, RxBcastPkts=%v, RxBps=%v, RxBytes=%v, RxErrors=%v, RxMcastPkts=%v, RxPkts=%v, SiteId=%v, Speed=%v, StpRole=%v, StpState=%v, TxBcastPkts=%v, TxBps=%v, TxBytes=%v, TxErrors=%v, TxMcastPkts=%v, TxPkts=%v, Type=%v, Unconfigured=%v, Up=%v, Uplink=%v, XcvrModel=%v, XcvrPartNumber=%v, XcvrSerial=%v, AdditionalProperties=%v]",
-		s.Active, s.AuthState, s.Disabled, s.ForSite, s.FullDuplex, s.Jitter, s.LastFlapped, s.Latency, s.Loss, s.LteIccid, s.LteImei, s.LteImsi, s.Mac, s.MacCount, s.MacLimit, s.NeighborMac, s.NeighborPortDesc, s.NeighborSystemName, s.OrgId, s.PoeDisabled, s.PoeMode, s.PoeOn, s.PoePriority, s.PortId, s.PortMac, s.PortUsage, s.PowerDraw, s.RxBcastPkts, s.RxBps, s.RxBytes, s.RxErrors, s.RxMcastPkts, s.RxPkts, s.SiteId, s.Speed, s.StpRole, s.StpState, s.TxBcastPkts, s.TxBps, s.TxBytes, s.TxErrors, s.TxMcastPkts, s.TxPkts, s.Type, s.Unconfigured, s.Up, s.Uplink, s.XcvrModel, s.XcvrPartNumber, s.XcvrSerial, s.AdditionalProperties)
+		"StatsSwitchPort[Active=%v, AuthState=%v, Disabled=%v, ForSite=%v, FullDuplex=%v, Jitter=%v, LastFlapped=%v, Latency=%v, Loss=%v, LteIccid=%v, LteImei=%v, LteImsi=%v, Mac=%v, MacCount=%v, MacLimit=%v, NeighborMac=%v, NeighborPortDesc=%v, NeighborSystemName=%v, OrgId=%v, PoeDisabled=%v, PoeMode=%v, PoeOn=%v, PoePriority=%v, PortId=%v, PortIps=%v, PortMac=%v, PortUsage=%v, PowerDraw=%v, RxBcastPkts=%v, RxBps=%v, RxBytes=%v, RxErrors=%v, RxMcastPkts=%v, RxPkts=%v, SiteId=%v, Speed=%v, StpRole=%v, StpState=%v, TxBcastPkts=%v, TxBps=%v, TxBytes=%v, TxErrors=%v, TxMcastPkts=%v, TxPkts=%v, Type=%v, Unconfigured=%v, Up=%v, Uplink=%v, XcvrModel=%v, XcvrPartNumber=%v, XcvrSerial=%v, AdditionalProperties=%v]",
+		s.Active, s.AuthState, s.Disabled, s.ForSite, s.FullDuplex, s.Jitter, s.LastFlapped, s.Latency, s.Loss, s.LteIccid, s.LteImei, s.LteImsi, s.Mac, s.MacCount, s.MacLimit, s.NeighborMac, s.NeighborPortDesc, s.NeighborSystemName, s.OrgId, s.PoeDisabled, s.PoeMode, s.PoeOn, s.PoePriority, s.PortId, s.PortIps, s.PortMac, s.PortUsage, s.PowerDraw, s.RxBcastPkts, s.RxBps, s.RxBytes, s.RxErrors, s.RxMcastPkts, s.RxPkts, s.SiteId, s.Speed, s.StpRole, s.StpState, s.TxBcastPkts, s.TxBps, s.TxBytes, s.TxErrors, s.TxMcastPkts, s.TxPkts, s.Type, s.Unconfigured, s.Up, s.Uplink, s.XcvrModel, s.XcvrPartNumber, s.XcvrSerial, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for StatsSwitchPort.
@@ -130,7 +132,7 @@ func (s StatsSwitchPort) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"active", "auth_state", "disabled", "for_site", "full_duplex", "jitter", "last_flapped", "latency", "loss", "lte_iccid", "lte_imei", "lte_imsi", "mac", "mac_count", "mac_limit", "neighbor_mac", "neighbor_port_desc", "neighbor_system_name", "org_id", "poe_disabled", "poe_mode", "poe_on", "poe_priority", "port_id", "port_mac", "port_usage", "power_draw", "rx_bcast_pkts", "rx_bps", "rx_bytes", "rx_errors", "rx_mcast_pkts", "rx_pkts", "site_id", "speed", "stp_role", "stp_state", "tx_bcast_pkts", "tx_bps", "tx_bytes", "tx_errors", "tx_mcast_pkts", "tx_pkts", "type", "unconfigured", "up", "uplink", "xcvr_model", "xcvr_part_number", "xcvr_serial"); err != nil {
+		"active", "auth_state", "disabled", "for_site", "full_duplex", "jitter", "last_flapped", "latency", "loss", "lte_iccid", "lte_imei", "lte_imsi", "mac", "mac_count", "mac_limit", "neighbor_mac", "neighbor_port_desc", "neighbor_system_name", "org_id", "poe_disabled", "poe_mode", "poe_on", "poe_priority", "port_id", "port_ips", "port_mac", "port_usage", "power_draw", "rx_bcast_pkts", "rx_bps", "rx_bytes", "rx_errors", "rx_mcast_pkts", "rx_pkts", "site_id", "speed", "stp_role", "stp_state", "tx_bcast_pkts", "tx_bps", "tx_bytes", "tx_errors", "tx_mcast_pkts", "tx_pkts", "type", "unconfigured", "up", "uplink", "xcvr_model", "xcvr_part_number", "xcvr_serial"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -218,6 +220,9 @@ func (s StatsSwitchPort) toMap() map[string]any {
 		structMap["poe_priority"] = s.PoePriority
 	}
 	structMap["port_id"] = s.PortId
+	if s.PortIps != nil {
+		structMap["port_ips"] = s.PortIps
+	}
 	if s.PortMac != nil {
 		structMap["port_mac"] = s.PortMac
 	}
@@ -333,7 +338,7 @@ func (s *StatsSwitchPort) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "active", "auth_state", "disabled", "for_site", "full_duplex", "jitter", "last_flapped", "latency", "loss", "lte_iccid", "lte_imei", "lte_imsi", "mac", "mac_count", "mac_limit", "neighbor_mac", "neighbor_port_desc", "neighbor_system_name", "org_id", "poe_disabled", "poe_mode", "poe_on", "poe_priority", "port_id", "port_mac", "port_usage", "power_draw", "rx_bcast_pkts", "rx_bps", "rx_bytes", "rx_errors", "rx_mcast_pkts", "rx_pkts", "site_id", "speed", "stp_role", "stp_state", "tx_bcast_pkts", "tx_bps", "tx_bytes", "tx_errors", "tx_mcast_pkts", "tx_pkts", "type", "unconfigured", "up", "uplink", "xcvr_model", "xcvr_part_number", "xcvr_serial")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "active", "auth_state", "disabled", "for_site", "full_duplex", "jitter", "last_flapped", "latency", "loss", "lte_iccid", "lte_imei", "lte_imsi", "mac", "mac_count", "mac_limit", "neighbor_mac", "neighbor_port_desc", "neighbor_system_name", "org_id", "poe_disabled", "poe_mode", "poe_on", "poe_priority", "port_id", "port_ips", "port_mac", "port_usage", "power_draw", "rx_bcast_pkts", "rx_bps", "rx_bytes", "rx_errors", "rx_mcast_pkts", "rx_pkts", "site_id", "speed", "stp_role", "stp_state", "tx_bcast_pkts", "tx_bps", "tx_bytes", "tx_errors", "tx_mcast_pkts", "tx_pkts", "type", "unconfigured", "up", "uplink", "xcvr_model", "xcvr_part_number", "xcvr_serial")
 	if err != nil {
 		return err
 	}
@@ -363,6 +368,7 @@ func (s *StatsSwitchPort) UnmarshalJSON(input []byte) error {
 	s.PoeOn = temp.PoeOn
 	s.PoePriority = temp.PoePriority
 	s.PortId = *temp.PortId
+	s.PortIps = temp.PortIps
 	s.PortMac = temp.PortMac
 	s.PortUsage = temp.PortUsage
 	s.PowerDraw = temp.PowerDraw
@@ -418,6 +424,7 @@ type tempStatsSwitchPort struct {
 	PoeOn              *bool                       `json:"poe_on,omitempty"`
 	PoePriority        *PoePriorityEnum            `json:"poe_priority,omitempty"`
 	PortId             *string                     `json:"port_id"`
+	PortIps            []string                    `json:"port_ips,omitempty"`
 	PortMac            *string                     `json:"port_mac,omitempty"`
 	PortUsage          *string                     `json:"port_usage,omitempty"`
 	PowerDraw          *float64                    `json:"power_draw,omitempty"`

@@ -11,9 +11,9 @@ Application definition recognized by Juniper Devices
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `AppId` | `*bool` | Optional | Whether an AppID is defined for this application |
+| `AppId` | `*bool` | Optional | Whether it can be used as an app in Service for gateways |
 | `AppImageUrl` | `*string` | Optional | URL of the application icon image, when one is available |
-| `AppProbe` | `*bool` | Optional | Whether an application probe is available for this application |
+| `AppProbe` | `*bool` | Optional | Whether it can be used for app_probing for SRX |
 | `Category` | `*string` | Optional | Application category key associated with this application |
 | `Group` | `*string` | Optional | Application group display name for this application |
 | `Key` | `*string` | Optional | Machine-readable key that identifies the application |

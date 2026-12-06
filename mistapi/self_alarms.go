@@ -35,6 +35,7 @@ func (s *SelfAlarms) ListAlarmSubscriptions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

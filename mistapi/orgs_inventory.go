@@ -66,6 +66,7 @@ func (o *OrgsInventory) GetOrgInventory(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -138,6 +139,7 @@ func (o *OrgsInventory) AddOrgInventory(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -178,6 +180,7 @@ func (o *OrgsInventory) UpdateOrgInventoryAssignment(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -224,6 +227,7 @@ func (o *OrgsInventory) CountOrgInventory(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -285,6 +289,7 @@ func (o *OrgsInventory) CreateOrgGatewayHaCluster(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -327,6 +332,7 @@ func (o *OrgsInventory) DeleteOrgGatewayHaCluster(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -367,6 +373,7 @@ func (o *OrgsInventory) ReevaluateOrgAutoAssignment(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -404,6 +411,7 @@ func (o *OrgsInventory) ReplaceOrgDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -462,6 +470,7 @@ func (o *OrgsInventory) SearchOrgInventory(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -536,5 +545,48 @@ func (o *OrgsInventory) SearchOrgInventory(
 	}
 
 	result, err = utilities.DecodeResults[models.InventorySearch](decoder)
+	return models.NewApiResponse(result, resp), err
+}
+
+// UpdateOrgInventoryModel takes context, orgId, body as parameters and
+// returns an models.ApiResponse with models.ResponseInventoryUpdateModel data and
+// an error if there was an issue with the request or response.
+// Update Inventory Model Set the intended model (and resulting device type) of common hardware **before** the device onboards. This ensures that the device is displayed under the correct device type category in the UI. Once the device onboards, its reported model is authoritative and can no longer be changed with this API.
+// Only devices whose current model is a common-hardware chassis can be updated, and only to a model supported by the chassis. Use [Get Org Inventory]($e/Orgs%20Inventory/getOrgInventory) with the `model=mutable` query parameter to list eligible devices.
+// The response is a per-MAC result: `reason` is parallel to `error` and gives the failure reason for each failed MAC address.
+func (o *OrgsInventory) UpdateOrgInventoryModel(
+	ctx context.Context,
+	orgId uuid.UUID,
+	body []models.InventoryUpdateModel) (
+	models.ApiResponse[models.ResponseInventoryUpdateModel],
+	error) {
+	req := o.prepareRequest(ctx, "POST", "/api/v1/orgs/%v/inventory/update_model")
+	req.AppendTemplateParams(orgId)
+	req.Authenticate(
+		NewOrAuth(
+			NewAuth("apiToken"),
+			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
+		),
+	)
+	req.AppendErrors(map[string]https.ErrorBuilder[error]{
+		"400": {Message: "Bad Syntax", Unmarshaller: errors.NewResponseHttp400},
+		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
+		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
+		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
+		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
+	})
+	req.Header("Content-Type", "application/json")
+	if body != nil {
+		req.Json(body)
+	}
+
+	var result models.ResponseInventoryUpdateModel
+	decoder, resp, err := req.CallAsJson()
+	if err != nil {
+		return models.NewApiResponse(result, resp), err
+	}
+
+	result, err = utilities.DecodeResults[models.ResponseInventoryUpdateModel](decoder)
 	return models.NewApiResponse(result, resp), err
 }

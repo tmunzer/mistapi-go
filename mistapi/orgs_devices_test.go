@@ -330,12 +330,29 @@ func TestOrgsDevicesTestSearchOrgDeviceLastConfigs(t *testing.T) {
 	name := "name-a,name-b"
 	version := "apfw-0.15.34615-noro-0a3c,apfw-0.15.34436-noro-d810"
 	certExpiryDuration := "2d"
+	certExpiry := int(1711557441)
+	ssids := "corp,guest"
+	ssids6 := "corp,guest"
+	ssids5 := "corp,guest"
+	ssids24 := "corp,guest"
+	channel5 := int(36)
+	channel6 := int(5)
+	channel24 := int(6)
+	radioMacs := "5c5b53010101,5c5b53020202"
+	secpolicyViolated := bool(false)
+	wlanIds := "00000000-0000-0000-0000-000000000001,00000000-0000-0000-0000-000000000002"
+
+	usesMxtunnel := bool(true)
+	evpntopoId := "00000000-0000-0000-0000-000000000001"
+
+	evpntopoAs := int(65000)
+	networks := "corp,guest"
 
 	limit := int(100)
 	duration := "1d"
 	sort := "timestamp"
 
-	apiResponse, err := orgsDevices.SearchOrgDeviceLastConfigs(ctx, orgId, &deviceType, &mac, &name, &version, &certExpiryDuration, nil, nil, &limit, &duration, &sort, nil)
+	apiResponse, err := orgsDevices.SearchOrgDeviceLastConfigs(ctx, orgId, &deviceType, &mac, &name, &version, &certExpiryDuration, &certExpiry, &ssids, &ssids6, &ssids5, &ssids24, &channel5, &channel6, &channel24, &radioMacs, &secpolicyViolated, &wlanIds, nil, &usesMxtunnel, &evpntopoId, nil, nil, &evpntopoAs, &networks, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &limit, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -360,12 +377,29 @@ func TestOrgsDevicesTestSearchOrgDeviceLastConfigs1(t *testing.T) {
 	name := "name-a,name-b"
 	version := "apfw-0.15.34615-noro-0a3c,apfw-0.15.34436-noro-d810"
 	certExpiryDuration := "2d"
+	certExpiry := int(1711557441)
+	ssids := "corp,guest"
+	ssids6 := "corp,guest"
+	ssids5 := "corp,guest"
+	ssids24 := "corp,guest"
+	channel5 := int(36)
+	channel6 := int(5)
+	channel24 := int(6)
+	radioMacs := "5c5b53010101,5c5b53020202"
+	secpolicyViolated := bool(false)
+	wlanIds := "00000000-0000-0000-0000-000000000001,00000000-0000-0000-0000-000000000002"
+
+	usesMxtunnel := bool(true)
+	evpntopoId := "00000000-0000-0000-0000-000000000001"
+
+	evpntopoAs := int(65000)
+	networks := "corp,guest"
 
 	limit := int(100)
 	duration := "1d"
 	sort := "timestamp"
 
-	apiResponse, err := orgsDevices.SearchOrgDeviceLastConfigs(ctx, orgId, &deviceType, &mac, &name, &version, &certExpiryDuration, nil, nil, &limit, &duration, &sort, nil)
+	apiResponse, err := orgsDevices.SearchOrgDeviceLastConfigs(ctx, orgId, &deviceType, &mac, &name, &version, &certExpiryDuration, &certExpiry, &ssids, &ssids6, &ssids5, &ssids24, &channel5, &channel6, &channel24, &radioMacs, &secpolicyViolated, &wlanIds, nil, &usesMxtunnel, &evpntopoId, nil, nil, &evpntopoAs, &networks, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &limit, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

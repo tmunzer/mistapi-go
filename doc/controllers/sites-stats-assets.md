@@ -35,14 +35,14 @@ CountSiteAssets(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `siteId` | `uuid.UUID` | Template, Required | - |
-| `distinct` | [`*models.SiteAssetsCountDistinctEnum`](../../doc/models/site-assets-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`<br><br>**Default**: `"map_id"` |
+| `distinct` | [`*models.SiteAssetsCountDistinctEnum`](../../doc/models/site-assets-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `altbeacon_major`, `altbeacon_minor`, `altbeacon_uuid`, `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`, `site_id`<br><br>**Default**: `"site_id"` |
 | `limit` | `*int` | Query, Optional | Maximum number of results to return per page<br><br>**Default**: `100`<br><br>**Constraints**: `>= 0` |
 
 ## Response Type
@@ -58,7 +58,7 @@ ctx := context.Background()
 
 siteId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
-distinct := models.SiteAssetsCountDistinctEnum_MAPID
+distinct := models.SiteAssetsCountDistinctEnum_SITEID
 
 limit := 100
 
@@ -132,7 +132,7 @@ GetSiteAssetStats(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -189,6 +189,9 @@ if err != nil {
 ```json
 {
   "_ttl": 86400,
+  "altbeacon_major": 13,
+  "altbeacon_minor": 138,
+  "altbeacon_uuid": "f3f17139-704a-f03a-2786-0400279e37c3",
   "battery_voltage": 3370,
   "by": "asset",
   "device_id": "00000000-0000-0000-1000-5c5b35000001",
@@ -264,7 +267,7 @@ GetSiteAssetsOfInterest(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -359,14 +362,15 @@ Get a list of BLE beacons that we discovered (whether they’ re defined as asse
 GetSiteDiscoveredAssetByMap(
     ctx context.Context,
     siteId uuid.UUID,
-    mapId uuid.UUID) (
+    mapId uuid.UUID,
+    duration *int) (
     models.ApiResponse[[]models.StatsAsset],
     error)
 ```
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -374,6 +378,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 |  --- | --- | --- | --- |
 | `siteId` | `uuid.UUID` | Template, Required | - |
 | `mapId` | `uuid.UUID` | Template, Required | - |
+| `duration` | `*int` | Query, Optional | Optional. Time duration TTL filter, in seconds, for each returned asset<br><br>**Default**: `60`<br><br>**Constraints**: `>= 60`, `<= 86400` |
 
 ## Response Type
 
@@ -390,7 +395,9 @@ siteId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
 mapId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
-apiResponse, err := sitesStatsAssets.GetSiteDiscoveredAssetByMap(ctx, siteId, mapId)
+duration := 60
+
+apiResponse, err := sitesStatsAssets.GetSiteDiscoveredAssetByMap(ctx, siteId, mapId, &duration)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -444,7 +451,7 @@ ListSiteAssetsStats(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -582,7 +589,7 @@ ListSiteDiscoveredAssets(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -661,6 +668,9 @@ SearchSiteAssets(
     ibeaconUuid *string,
     ibeaconMajor *int,
     ibeaconMinor *int,
+    altbeaconUuid *string,
+    altbeaconMajor *int,
+    altbeaconMinor *int,
     eddystoneUidNamespace *string,
     eddystoneUidInstance *string,
     eddystoneUrl *string,
@@ -682,7 +692,7 @@ SearchSiteAssets(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -694,6 +704,9 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `ibeaconUuid` | `*string` | Query, Optional | Filter asset results by iBeacon UUID |
 | `ibeaconMajor` | `*int` | Query, Optional | Filter asset results by iBeacon major value |
 | `ibeaconMinor` | `*int` | Query, Optional | Filter asset results by iBeacon minor value |
+| `altbeaconUuid` | `*string` | Query, Optional | Filter asset results by AltBeacon UUID |
+| `altbeaconMajor` | `*int` | Query, Optional | Filter asset results by AltBeacon major value |
+| `altbeaconMinor` | `*int` | Query, Optional | Filter asset results by AltBeacon minor value |
 | `eddystoneUidNamespace` | `*string` | Query, Optional | Filter asset results by Eddystone UID namespace |
 | `eddystoneUidInstance` | `*string` | Query, Optional | Filter asset results by Eddystone UID instance |
 | `eddystoneUrl` | `*string` | Query, Optional | Filter asset results by Eddystone URL |
@@ -733,6 +746,12 @@ ibeaconMajor := 1
 
 ibeaconMinor := 1
 
+altbeaconUuid := "3ce2ef69-4414-469d-9d55-3ec7fcc38520"
+
+altbeaconMajor := 1
+
+altbeaconMinor := 1
+
 eddystoneUidNamespace := "1234567890abcdef1234567890abcdef"
 
 eddystoneUidInstance := "1234567890abcdef1234567890abcdef"
@@ -755,7 +774,7 @@ duration := "10m"
 
 sort := "-site_id"
 
-apiResponse, err := sitesStatsAssets.SearchSiteAssets(ctx, siteId, &mac, &mapId, &ibeaconUuid, &ibeaconMajor, &ibeaconMinor, &eddystoneUidNamespace, &eddystoneUidInstance, &eddystoneUrl, &deviceName, &by, &name, &apMac, &beam, nil, &limit, nil, nil, &duration, &sort, nil)
+apiResponse, err := sitesStatsAssets.SearchSiteAssets(ctx, siteId, &mac, &mapId, &ibeaconUuid, &ibeaconMajor, &ibeaconMinor, &altbeaconUuid, &altbeaconMajor, &altbeaconMinor, &eddystoneUidNamespace, &eddystoneUidInstance, &eddystoneUrl, &deviceName, &by, &name, &apMac, &beam, nil, &limit, nil, nil, &duration, &sort, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:

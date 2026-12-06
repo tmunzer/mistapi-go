@@ -57,6 +57,7 @@ func (s *SitesClientsNAC) CountSiteNacClients(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -155,6 +156,7 @@ func (s *SitesClientsNAC) CountSiteNacClientEvents(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -193,7 +195,7 @@ func (s *SitesClientsNAC) CountSiteNacClientEvents(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchSiteNacClientEvents takes context, siteId, mType, nacruleId, nacruleMatched, dryrunNacruleId, dryrunNacruleMatched, authType, vlan, nasVendor, bssid, idpId, idpRole, idpUsername, respAttrs, ssid, username, ap, randomMac, mac, usermacLabel, text, nasIp, ingressVlan, start, end, duration, limit, sort, searchAfter as parameters and
+// SearchSiteNacClientEvents takes context, siteId, mType, nacruleId, nacruleMatched, dryrunNacruleId, dryrunNacruleMatched, authType, vlan, nasVendor, bssid, idpId, idpRole, idpUsername, respAttrs, ssid, username, ap, randomMac, mac, usermacLabel, text, nasIp, nasIp6, ingressVlan, start, end, duration, limit, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseEventsNacClientSearch data and
 // an error if there was an issue with the request or response.
 // Search NAC client events for a site with filters for authentication, NAC rule, identity provider, RADIUS, network, endpoint, and time attributes. Use [Search Org NAC Client Events]($e/Orgs%20Clients%20-%20NAC/searchOrgNacClientEvents) to search NAC client events across the organization.
@@ -221,6 +223,7 @@ func (s *SitesClientsNAC) SearchSiteNacClientEvents(
 	usermacLabel *string,
 	text *string,
 	nasIp *string,
+	nasIp6 *string,
 	ingressVlan *string,
 	start *string,
 	end *string,
@@ -236,6 +239,7 @@ func (s *SitesClientsNAC) SearchSiteNacClientEvents(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -308,6 +312,9 @@ func (s *SitesClientsNAC) SearchSiteNacClientEvents(
 	if nasIp != nil {
 		req.QueryParam("nas_ip", *nasIp)
 	}
+	if nasIp6 != nil {
+		req.QueryParam("nas_ip6", *nasIp6)
+	}
 	if ingressVlan != nil {
 		req.QueryParam("ingress_vlan", *ingressVlan)
 	}
@@ -340,7 +347,7 @@ func (s *SitesClientsNAC) SearchSiteNacClientEvents(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchSiteNacClients takes context, siteId, ap, authType, certExpiryDuration, edrManaged, edrProvider, edrStatus, family, hostname, idpId, mac, mdmCompliance, mdmProvider, mdmManaged, mfg, model, nacruleName, nacruleId, nacruleMatched, nasVendor, nasIp, ingressVlan, os, ssid, status, text, mType, usermacLabel, username, vlan, limit, start, end, duration, sort, searchAfter as parameters and
+// SearchSiteNacClients takes context, siteId, ap, authType, certExpiryDuration, edrManaged, edrProvider, edrStatus, family, hostname, idpId, mac, mdmCompliance, mdmProvider, mdmManaged, mfg, model, nacruleName, nacruleId, nacruleMatched, nasVendor, nasIp, nasIp6, ingressVlan, os, ssid, status, text, mType, usermacLabel, username, vlan, limit, start, end, duration, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseClientNacSearch data and
 // an error if there was an issue with the request or response.
 // Search NAC clients for a site with filters for authentication, endpoint posture, identity, network, NAC rule, and time attributes. Use [Search Org NAC Clients]($e/Orgs%20Clients%20-%20NAC/searchOrgNacClients) to search NAC clients across the organization.
@@ -367,6 +374,7 @@ func (s *SitesClientsNAC) SearchSiteNacClients(
 	nacruleMatched *bool,
 	nasVendor *string,
 	nasIp *string,
+	nasIp6 *string,
 	ingressVlan *string,
 	os *string,
 	ssid *string,
@@ -390,6 +398,7 @@ func (s *SitesClientsNAC) SearchSiteNacClients(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -458,6 +467,9 @@ func (s *SitesClientsNAC) SearchSiteNacClients(
 	}
 	if nasIp != nil {
 		req.QueryParam("nas_ip", *nasIp)
+	}
+	if nasIp6 != nil {
+		req.QueryParam("nas_ip6", *nasIp6)
 	}
 	if ingressVlan != nil {
 		req.QueryParam("ingress_vlan", *ingressVlan)
@@ -532,6 +544,7 @@ func (s *SitesClientsNAC) SendSiteNacClientCoA(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

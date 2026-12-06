@@ -19,7 +19,7 @@ orgsAPITokens := client.OrgsAPITokens()
 
 # Create Org Api Token
 
-Create an organization API token with a display name, scoped privileges, and optional source IP restrictions.
+Create an organization API token with a display name, scoped privileges, and optional source IP restrictions and OAuth2 client settings.
 Note that the full token key is only available at creation time.
 
 ```go
@@ -33,7 +33,7 @@ CreateOrgApiToken(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -109,6 +109,10 @@ if err != nil {
       "role": "admin",
       "scope": "org"
     }
+  ],
+  "src_ips": [
+    "63.3.56.0/24",
+    "63.3.55.4"
   ]
 }
 ```
@@ -139,7 +143,7 @@ DeleteOrgApiToken(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -210,7 +214,7 @@ GetOrgApiToken(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -274,6 +278,10 @@ if err != nil {
       "role": "admin",
       "scope": "org"
     }
+  ],
+  "src_ips": [
+    "63.3.56.0/24",
+    "63.3.55.4"
   ]
 }
 ```
@@ -303,7 +311,7 @@ ListOrgApiTokens(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -383,7 +391,7 @@ if err != nil {
 
 # Update Org Api Token
 
-Update an organization API token's display name or scoped privileges. Source IP restrictions are defined when the token is created.
+Update an organization API token's display name, scoped privileges, allowed source IPs, or OAuth2 client settings.
 
 ```go
 UpdateOrgApiToken(
@@ -397,7 +405,7 @@ UpdateOrgApiToken(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -424,6 +432,12 @@ apitokenId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
 body := models.OrgApitoken{
     Name:                 "org_token_xyz",
+    OauthEnabled:         models.ToPointer(false),
+    OauthPkceRequired:    models.ToPointer(false),
+    OauthRedirectUris:    []string{
+        "https://acme.service-now.com/oauth/callback",
+    },
+    OauthTtl:             models.ToPointer(3600),
     Privileges:           []models.PrivilegeOrg{
         models.PrivilegeOrg{
             Role:                 models.PrivilegeOrgRoleEnum_ADMIN,

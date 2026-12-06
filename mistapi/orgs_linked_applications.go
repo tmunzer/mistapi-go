@@ -41,6 +41,7 @@ func (o *OrgsLinkedApplications) GetOrgOauthAppLinkedStatus(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -79,10 +80,11 @@ func (o *OrgsLinkedApplications) AddOrgOauthAppAccounts(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
-		"400": {Message: "Unsuccessful"},
+		"400": {Message: "Unsuccessful. For VMware, `{\"detail\": \"Invalid cloud_name\"}` is returned when `cloud_name` is not a supported datacenter. For Infoblox, `detail` is one of `Missing infoblox credentials`, `Invalid cloud_name`, `Account already added`, `Invalid API Key` or `infoblox integration disabled`"},
 		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
 		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
 		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
@@ -124,10 +126,11 @@ func (o *OrgsLinkedApplications) DeleteOrgOauthAppAuthorization(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
-		"400": {Message: "Unsuccessful"},
+		"400": {Message: "Unsuccessful. For Infoblox, `detail` is `Account id is required to unlink the infoblox app` or `infoblox integration disabled`"},
 		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
 		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
 		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
@@ -142,16 +145,16 @@ func (o *OrgsLinkedApplications) DeleteOrgOauthAppAuthorization(
 }
 
 // UpdateOrgOauthAppAccount takes context, orgId, appName, accountId, body as parameters and
-// returns an *Response and
+// returns an models.ApiResponse with models.AccountInfobloxUpdateResponse data and
 // an error if there was an issue with the request or response.
-// Update app-specific settings for a linked OAuth application account, such as Zoom or Teams guest redaction settings or a Zoom daily API request quota.
+// Update app-specific settings for a linked OAuth application account, such as Zoom or Teams guest redaction settings, a Zoom daily API request quota, or the Infoblox API key and region. For Infoblox, the account is identified by the `account_id` path parameter, the response is the updated account only, and a `400` is returned with `detail` set to `Account id not found to update the app settings`, `No updatable fields provided`, `Invalid cloud_name`, `Invalid API Key` or `infoblox integration disabled`.
 func (o *OrgsLinkedApplications) UpdateOrgOauthAppAccount(
 	ctx context.Context,
 	orgId uuid.UUID,
 	appName models.OauthAppNameEnum,
 	accountId string,
-	body *models.AccountOauthConfig) (
-	*http.Response,
+	body *models.AccountOauthUpdate) (
+	models.ApiResponse[models.AccountInfobloxUpdateResponse],
 	error) {
 	req := o.prepareRequest(
 		ctx,
@@ -163,6 +166,7 @@ func (o *OrgsLinkedApplications) UpdateOrgOauthAppAccount(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -177,9 +181,12 @@ func (o *OrgsLinkedApplications) UpdateOrgOauthAppAccount(
 		req.Json(body)
 	}
 
-	httpCtx, err := req.Call()
+	var result models.AccountInfobloxUpdateResponse
+	decoder, resp, err := req.CallAsJson()
 	if err != nil {
-		return httpCtx.Response, err
+		return models.NewApiResponse(result, resp), err
 	}
-	return httpCtx.Response, err
+
+	result, err = utilities.DecodeResults[models.AccountInfobloxUpdateResponse](decoder)
+	return models.NewApiResponse(result, resp), err
 }

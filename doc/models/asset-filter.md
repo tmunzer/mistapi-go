@@ -14,6 +14,8 @@ BLE asset filter definition; all specified criteria must match
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `AeroscoutForwarding` | `*bool` | Optional | Whether matching BLE advertisements are forwarded to AES when aeroscout is enabled on the device<br><br>**Default**: `false` |
+| `AltbeaconMajor` | `*int` | Optional | AltBeacon major value used to filter assets |
+| `AltbeaconUuid` | `*string` | Optional | AltBeacon 16-byte beacon id (UUID) used to filter assets |
 | `ApMac` | `*string` | Optional | Access point MAC address that must observe the BLE asset |
 | `Beam` | `*int` | Optional | BLE beam number used to filter asset observations |
 | `CreatedTime` | `*float64` | Optional, Read-only | When the object has been created, in epoch |
@@ -47,6 +49,8 @@ import (
 func main() {
     assetFilter := models.AssetFilter{
         AeroscoutForwarding:   models.ToPointer(false),
+        AltbeaconMajor:        models.ToPointer(13),
+        AltbeaconUuid:         models.ToPointer("f3f17139-704a-f03a-2786-0400279e37c3"),
         ApMac:                 models.ToPointer("ap_mac8"),
         Beam:                  models.ToPointer(206),
         Disabled:              models.ToPointer(false),

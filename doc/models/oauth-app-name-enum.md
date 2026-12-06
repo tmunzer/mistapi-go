@@ -1,7 +1,7 @@
 
 # Oauth App Name Enum
 
-enum: `crowdstrike`, `intune`, `jamf`, `mobicontrol`, `prisma`, `sentinelone`, `teams`, `vmware`, `zdx`, `zoom`
+enum: `crowdstrike`, `infoblox`, `intune`, `jamf`, `mobicontrol`, `prisma`, `sentinelone`, `teams`, `vmware`, `zdx`, `zoom`
 
 ## Enumeration
 
@@ -12,6 +12,7 @@ enum: `crowdstrike`, `intune`, `jamf`, `mobicontrol`, `prisma`, `sentinelone`, `
 | Name |
 |  --- |
 | `crowdstrike` |
+| `infoblox` |
 | `intune` |
 | `jamf` |
 | `mobicontrol` |
@@ -32,7 +33,7 @@ import (
 )
 
 func main() {
-    oauthAppName := models.OauthAppNameEnum_CROWDSTRIKE
+    oauthAppName := models.OauthAppNameEnum_SENTINELONE
 
 }
 ```

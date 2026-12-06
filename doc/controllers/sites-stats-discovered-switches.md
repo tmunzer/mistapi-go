@@ -25,6 +25,7 @@ CountSiteDiscoveredSwitches(
     ctx context.Context,
     siteId uuid.UUID,
     distinct *models.SiteDiscoveredSwitchesCountDistinctEnum,
+    deviceType *models.DiscoveredDeviceTypeEnum,
     start *string,
     end *string,
     duration *string,
@@ -35,14 +36,15 @@ CountSiteDiscoveredSwitches(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `siteId` | `uuid.UUID` | Template, Required | - |
-| `distinct` | [`*models.SiteDiscoveredSwitchesCountDistinctEnum`](../../doc/models/site-discovered-switches-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `mgmt_addr`, `model`, `system_name`, `version`<br><br>**Default**: `"system_name"` |
+| `distinct` | [`*models.SiteDiscoveredSwitchesCountDistinctEnum`](../../doc/models/site-discovered-switches-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `device_type`, `hostname`, `mgmt_addr`, `model`, `system_name`, `vendor`, `version`<br><br>**Default**: `"hostname"` |
+| `deviceType` | [`*models.DiscoveredDeviceTypeEnum`](../../doc/models/discovered-device-type-enum.md) | Query, Optional | Filter results by type of the discovered device. enum: `ap`, `camera`, `digital_signage`, `endpoint`, `gateway`, `switch`, `unknown`, `voip` |
 | `start` | `*string` | Query, Optional | Lower bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d` or `-1w` |
 | `end` | `*string` | Query, Optional | Upper bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d`, `-2h`, or `now` |
 | `duration` | `*string` | Query, Optional | Time range duration for the query, using relative units such as `10m`, `7d`, or `2w`<br><br>**Default**: `"1d"` |
@@ -61,13 +63,13 @@ ctx := context.Background()
 
 siteId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
-distinct := models.SiteDiscoveredSwitchesCountDistinctEnum_SYSTEMNAME
+distinct := models.SiteDiscoveredSwitchesCountDistinctEnum_HOSTNAME
 
 duration := "10m"
 
 limit := 100
 
-apiResponse, err := sitesStatsDiscoveredSwitches.CountSiteDiscoveredSwitches(ctx, siteId, &distinct, nil, nil, &duration, &limit)
+apiResponse, err := sitesStatsDiscoveredSwitches.CountSiteDiscoveredSwitches(ctx, siteId, &distinct, nil, nil, nil, &duration, &limit)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -135,7 +137,7 @@ ListSiteDiscoveredSwitchesMetrics(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -259,6 +261,7 @@ SearchSiteDiscoveredSwitches(
     vendor *string,
     model *string,
     version *string,
+    deviceType *models.DiscoveredDeviceTypeEnum,
     limit *int,
     start *string,
     end *string,
@@ -271,7 +274,7 @@ SearchSiteDiscoveredSwitches(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -284,6 +287,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `vendor` | `*string` | Query, Optional | Filter results by vendor |
 | `model` | `*string` | Query, Optional | Filter results by device model |
 | `version` | `*string` | Query, Optional | Filter results by software version |
+| `deviceType` | [`*models.DiscoveredDeviceTypeEnum`](../../doc/models/discovered-device-type-enum.md) | Query, Optional | Filter results by type of the discovered device. enum: `ap`, `camera`, `digital_signage`, `endpoint`, `gateway`, `switch`, `unknown`, `voip` |
 | `limit` | `*int` | Query, Optional | Maximum number of results to return per page<br><br>**Default**: `100`<br><br>**Constraints**: `>= 0` |
 | `start` | `*string` | Query, Optional | Lower bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d` or `-1w` |
 | `end` | `*string` | Query, Optional | Upper bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d`, `-2h`, or `now` |
@@ -322,7 +326,7 @@ duration := "10m"
 
 sort := "-site_id"
 
-apiResponse, err := sitesStatsDiscoveredSwitches.SearchSiteDiscoveredSwitches(ctx, siteId, &adopted, &systemName, &hostname, &vendor, &model, &version, &limit, nil, nil, &duration, &sort, nil)
+apiResponse, err := sitesStatsDiscoveredSwitches.SearchSiteDiscoveredSwitches(ctx, siteId, &adopted, &systemName, &hostname, &vendor, &model, &version, nil, &limit, nil, nil, &duration, &sort, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -362,6 +366,8 @@ if err != nil {
           "when": "2019-06-13T19:53:16.870+0000"
         }
       ],
+      "device_type": "switch",
+      "hostname": "mist-lab-ex2300c",
       "mgmt_addr": "10.1.1.1",
       "model": "EX2300-C-12P",
       "org_id": "6748cfa6-4e12-11e6-9188-0242ac110007",
@@ -411,7 +417,7 @@ SearchSiteDiscoveredSwitchesMetrics(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

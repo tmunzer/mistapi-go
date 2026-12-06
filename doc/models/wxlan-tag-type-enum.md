@@ -1,7 +1,7 @@
 
 # Wxlan Tag Type Enum
 
-enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`
+enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`
 
 ## Enumeration
 
@@ -12,6 +12,7 @@ enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`
 | Name |
 |  --- |
 | `client` |
+| `gbp_resource` |
 | `match` |
 | `resource` |
 | `spec` |
@@ -28,7 +29,7 @@ import (
 )
 
 func main() {
-    wxlanTagType := models.WxlanTagTypeEnum_RESOURCE
+    wxlanTagType := models.WxlanTagTypeEnum_SUBNET
 
 }
 ```

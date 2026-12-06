@@ -36,6 +36,7 @@ func main() {
         Isolation:            models.ToPointer(false),
         IsolationVlanId:      models.ToPointer("3070"),
         Multicast:            models.ToPointer(models.SwitchNetworkMulticast{
+            DisablePim:           models.ToPointer(models.SwitchNetworkMulticastDisablePimContainer.FromBoolean(true)),
             Enabled:              models.ToPointer(false),
             IgmpVersion:          models.ToPointer(models.SwitchNetworkMulticastIgmpVersionEnum_ENUM2),
         }),

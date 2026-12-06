@@ -38,14 +38,14 @@ CountOrgAuditLogs(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `orgId` | `uuid.UUID` | Template, Required | - |
-| `distinct` | [`*models.OrgLogsCountDistinctEnum`](../../doc/models/org-logs-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `admin_id`, `admin_name`, `message`, `site_id`<br><br>**Default**: `"admin_name"` |
+| `distinct` | [`*models.OrgLogsCountDistinctEnum`](../../doc/models/org-logs-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `admin_id`, `admin_name`, `category`, `message`, `site_id`<br><br>**Default**: `"admin_name"` |
 | `adminId` | `*uuid.UUID` | Query, Optional | Filter audit log results by administrator identifier |
 | `adminName` | `*string` | Query, Optional | Filter audit log results by one or more administrator names. Supports comma-separated values |
 | `siteId` | `*uuid.UUID` | Query, Optional | Filter results by site identifier |
@@ -145,6 +145,7 @@ ListOrgAuditLogs(
     siteId *string,
     adminName *string,
     message *string,
+    category *string,
     sort *models.ListOrgLogsSortEnum,
     start *string,
     end *string,
@@ -157,7 +158,7 @@ ListOrgAuditLogs(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -167,6 +168,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `siteId` | `*string` | Query, Optional | Filter results by site identifier. Accepts multiple comma-separated values. |
 | `adminName` | `*string` | Query, Optional | Filter results by one or more administrator names or email addresses. Supports comma-separated values |
 | `message` | `*string` | Query, Optional | Filter results by one or more message text values. Supports comma-separated values |
+| `category` | `*string` | Query, Optional | Filter results by configuration change category. Use `*` to match any categorized change |
 | `sort` | [`*models.ListOrgLogsSortEnum`](../../doc/models/list-org-logs-sort-enum.md) | Query, Optional | Field used to sort results; a leading `-` indicates descending order. enum: `-timestamp`, `admin_id`, `site_id`, `timestamp` |
 | `start` | `*string` | Query, Optional | Lower bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d` or `-1w` |
 | `end` | `*string` | Query, Optional | Upper bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d`, `-2h`, or `now` |
@@ -193,13 +195,15 @@ adminName := "John Doe"
 
 message := "Created a new site"
 
+category := "wireless_config_change"
+
 duration := "10m"
 
 limit := 100
 
 page := 1
 
-apiResponse, err := orgsLogs.ListOrgAuditLogs(ctx, orgId, &siteId, &adminName, &message, nil, nil, nil, &duration, &limit, &page)
+apiResponse, err := orgsLogs.ListOrgAuditLogs(ctx, orgId, &siteId, &adminName, &message, &category, nil, nil, nil, &duration, &limit, &page)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -280,7 +284,7 @@ ListOrgAuditLogsLegacy(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

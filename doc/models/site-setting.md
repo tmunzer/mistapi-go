@@ -56,6 +56,7 @@ Configuration settings applied at the site level
 | `Led` | [`*models.ApLed`](../../doc/models/ap-led.md) | Optional | Indicator light settings for an access point |
 | `Marvis` | [`*models.Marvis`](../../doc/models/marvis.md) | Optional | Marvis automation and client settings |
 | `MistNac` | [`*models.SwitchMistNac`](../../doc/models/switch-mist-nac.md) | Optional | Mist NAC RadSec settings for a switch |
+| `MnhaConfig` | [`*models.GatewayMnhaConfig`](../../doc/models/gateway-mnha-config.md) | Optional | Multi-Node High Availability (MNHA) configuration, supported on SRX devices only. When enabled, the device operates in MNHA mode instead of chassis-cluster mode. |
 | `ModifiedTime` | `*float64` | Optional, Read-only | When the object has been modified for the last time, in epoch |
 | `Mxedge` | [`*models.SiteSettingMxedge`](../../doc/models/site-setting-mxedge.md) | Optional | Service settings for the site Mist Edge cluster |
 | `MxedgeMgmt` | [`*models.MxedgeMgmt`](../../doc/models/mxedge-mgmt.md) | Optional | Management settings for a Mist Edge appliance |

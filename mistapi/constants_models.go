@@ -38,6 +38,7 @@ func (c *ConstantsModels) GetGatewayDefaultConfig(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -74,6 +75,7 @@ func (c *ConstantsModels) ListDeviceModels(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -106,6 +108,7 @@ func (c *ConstantsModels) ListMxEdgeModels(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -138,6 +141,7 @@ func (c *ConstantsModels) ListSupportedOtherDeviceModels(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

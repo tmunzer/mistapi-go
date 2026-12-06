@@ -28,6 +28,8 @@ type CallTroubleshootSummary struct {
 	ClientRssi *float64 `json:"client_rssi,omitempty"`
 	// Summary troubleshooting metric value for bytes received by the client
 	ClientRxBytes *float64 `json:"client_rx_bytes,omitempty"`
+	// Summary troubleshooting metric value for client receive resource exhaustion
+	ClientRxExhausted *float64 `json:"client_rx_exhausted,omitempty"`
 	// Summary troubleshooting metric value for client receive data rates
 	ClientRxRates *float64 `json:"client_rx_rates,omitempty"`
 	// Summary troubleshooting metric value for client receive retries
@@ -50,6 +52,8 @@ type CallTroubleshootSummary struct {
 	RadioBandwidth *float64 `json:"radio_bandwidth,omitempty"`
 	// Summary troubleshooting metric value for the radio channel
 	RadioChannel *float64 `json:"radio_channel,omitempty"`
+	// Summary troubleshooting metric value for the radio noise floor
+	RadioNoiseFloor *float64 `json:"radio_noise_floor,omitempty"`
 	// Summary troubleshooting metric value for failed radio receive attempts
 	RadioRxFailed *float64 `json:"radio_rx_failed,omitempty"`
 	// Summary troubleshooting metric value for radio transmit power
@@ -72,6 +76,10 @@ type CallTroubleshootSummary struct {
 	SiteWanRtt *float64 `json:"site_wan_rtt,omitempty"`
 	// Summary troubleshooting metric value for site WAN upload throughput
 	SiteWanUploadMbps *float64 `json:"site_wan_upload_mbps,omitempty"`
+	// Summary troubleshooting metric value for switch interface flaps
+	SwitchIfFlap *float64 `json:"switch_if_flap,omitempty"`
+	// Summary troubleshooting metric value for switch interface receive errors per GB
+	SwitchIfRxErrorsPerGb *float64 `json:"switch_if_rx_errors_per_gb,omitempty"`
 	// Epoch timestamp, in seconds
 	Timestamp *float64 `json:"timestamp,omitempty"`
 	// Media-direction call troubleshooting metrics in a summary response
@@ -85,8 +93,8 @@ type CallTroubleshootSummary struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (c CallTroubleshootSummary) String() string {
 	return fmt.Sprintf(
-		"CallTroubleshootSummary[ApNumClients=%v, ApRtt=%v, AudioIn=%v, AudioOut=%v, ClientCpu=%v, ClientNStreams=%v, ClientRadioBand=%v, ClientRssi=%v, ClientRxBytes=%v, ClientRxRates=%v, ClientRxRetries=%v, ClientTxBytes=%v, ClientTxRates=%v, ClientTxRetries=%v, ClientVpnDistance=%v, ClientWifiVersion=%v, Expected=%v, RadioApChange=%v, RadioBandwidth=%v, RadioChannel=%v, RadioRxFailed=%v, RadioTxPower=%v, RadioUtil=%v, RadioUtilInterference=%v, SiteNumClients=%v, SiteWanAvgDownloadMbps=%v, SiteWanAvgUploadMbps=%v, SiteWanDownloadMbps=%v, SiteWanJitter=%v, SiteWanRtt=%v, SiteWanUploadMbps=%v, Timestamp=%v, VideoIn=%v, VideoOut=%v, AdditionalProperties=%v]",
-		c.ApNumClients, c.ApRtt, c.AudioIn, c.AudioOut, c.ClientCpu, c.ClientNStreams, c.ClientRadioBand, c.ClientRssi, c.ClientRxBytes, c.ClientRxRates, c.ClientRxRetries, c.ClientTxBytes, c.ClientTxRates, c.ClientTxRetries, c.ClientVpnDistance, c.ClientWifiVersion, c.Expected, c.RadioApChange, c.RadioBandwidth, c.RadioChannel, c.RadioRxFailed, c.RadioTxPower, c.RadioUtil, c.RadioUtilInterference, c.SiteNumClients, c.SiteWanAvgDownloadMbps, c.SiteWanAvgUploadMbps, c.SiteWanDownloadMbps, c.SiteWanJitter, c.SiteWanRtt, c.SiteWanUploadMbps, c.Timestamp, c.VideoIn, c.VideoOut, c.AdditionalProperties)
+		"CallTroubleshootSummary[ApNumClients=%v, ApRtt=%v, AudioIn=%v, AudioOut=%v, ClientCpu=%v, ClientNStreams=%v, ClientRadioBand=%v, ClientRssi=%v, ClientRxBytes=%v, ClientRxExhausted=%v, ClientRxRates=%v, ClientRxRetries=%v, ClientTxBytes=%v, ClientTxRates=%v, ClientTxRetries=%v, ClientVpnDistance=%v, ClientWifiVersion=%v, Expected=%v, RadioApChange=%v, RadioBandwidth=%v, RadioChannel=%v, RadioNoiseFloor=%v, RadioRxFailed=%v, RadioTxPower=%v, RadioUtil=%v, RadioUtilInterference=%v, SiteNumClients=%v, SiteWanAvgDownloadMbps=%v, SiteWanAvgUploadMbps=%v, SiteWanDownloadMbps=%v, SiteWanJitter=%v, SiteWanRtt=%v, SiteWanUploadMbps=%v, SwitchIfFlap=%v, SwitchIfRxErrorsPerGb=%v, Timestamp=%v, VideoIn=%v, VideoOut=%v, AdditionalProperties=%v]",
+		c.ApNumClients, c.ApRtt, c.AudioIn, c.AudioOut, c.ClientCpu, c.ClientNStreams, c.ClientRadioBand, c.ClientRssi, c.ClientRxBytes, c.ClientRxExhausted, c.ClientRxRates, c.ClientRxRetries, c.ClientTxBytes, c.ClientTxRates, c.ClientTxRetries, c.ClientVpnDistance, c.ClientWifiVersion, c.Expected, c.RadioApChange, c.RadioBandwidth, c.RadioChannel, c.RadioNoiseFloor, c.RadioRxFailed, c.RadioTxPower, c.RadioUtil, c.RadioUtilInterference, c.SiteNumClients, c.SiteWanAvgDownloadMbps, c.SiteWanAvgUploadMbps, c.SiteWanDownloadMbps, c.SiteWanJitter, c.SiteWanRtt, c.SiteWanUploadMbps, c.SwitchIfFlap, c.SwitchIfRxErrorsPerGb, c.Timestamp, c.VideoIn, c.VideoOut, c.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for CallTroubleshootSummary.
@@ -95,7 +103,7 @@ func (c CallTroubleshootSummary) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(c.AdditionalProperties,
-		"ap_num_clients", "ap_rtt", "audio_in", "audio_out", "client_cpu", "client_n_streams", "client_radio_band", "client_rssi", "client_rx_bytes", "client_rx_rates", "client_rx_retries", "client_tx_bytes", "client_tx_rates", "client_tx_retries", "client_vpn_distance", "client_wifi_version", "expected", "radio_ap_change", "radio_bandwidth", "radio_channel", "radio_rx_failed", "radio_tx_power", "radio_util", "radio_util_interference", "site_num_clients", "site_wan_avg_download_mbps", "site_wan_avg_upload_mbps", "site_wan_download_mbps", "site_wan_jitter", "site_wan_rtt", "site_wan_upload_mbps", "timestamp", "video_in", "video_out"); err != nil {
+		"ap_num_clients", "ap_rtt", "audio_in", "audio_out", "client_cpu", "client_n_streams", "client_radio_band", "client_rssi", "client_rx_bytes", "client_rx_exhausted", "client_rx_rates", "client_rx_retries", "client_tx_bytes", "client_tx_rates", "client_tx_retries", "client_vpn_distance", "client_wifi_version", "expected", "radio_ap_change", "radio_bandwidth", "radio_channel", "radio_noise_floor", "radio_rx_failed", "radio_tx_power", "radio_util", "radio_util_interference", "site_num_clients", "site_wan_avg_download_mbps", "site_wan_avg_upload_mbps", "site_wan_download_mbps", "site_wan_jitter", "site_wan_rtt", "site_wan_upload_mbps", "switch_if_flap", "switch_if_rx_errors_per_gb", "timestamp", "video_in", "video_out"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(c.toMap())
@@ -132,6 +140,9 @@ func (c CallTroubleshootSummary) toMap() map[string]any {
 	if c.ClientRxBytes != nil {
 		structMap["client_rx_bytes"] = c.ClientRxBytes
 	}
+	if c.ClientRxExhausted != nil {
+		structMap["client_rx_exhausted"] = c.ClientRxExhausted
+	}
 	if c.ClientRxRates != nil {
 		structMap["client_rx_rates"] = c.ClientRxRates
 	}
@@ -164,6 +175,9 @@ func (c CallTroubleshootSummary) toMap() map[string]any {
 	}
 	if c.RadioChannel != nil {
 		structMap["radio_channel"] = c.RadioChannel
+	}
+	if c.RadioNoiseFloor != nil {
+		structMap["radio_noise_floor"] = c.RadioNoiseFloor
 	}
 	if c.RadioRxFailed != nil {
 		structMap["radio_rx_failed"] = c.RadioRxFailed
@@ -198,6 +212,12 @@ func (c CallTroubleshootSummary) toMap() map[string]any {
 	if c.SiteWanUploadMbps != nil {
 		structMap["site_wan_upload_mbps"] = c.SiteWanUploadMbps
 	}
+	if c.SwitchIfFlap != nil {
+		structMap["switch_if_flap"] = c.SwitchIfFlap
+	}
+	if c.SwitchIfRxErrorsPerGb != nil {
+		structMap["switch_if_rx_errors_per_gb"] = c.SwitchIfRxErrorsPerGb
+	}
 	if c.Timestamp != nil {
 		structMap["timestamp"] = c.Timestamp
 	}
@@ -218,7 +238,7 @@ func (c *CallTroubleshootSummary) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "ap_num_clients", "ap_rtt", "audio_in", "audio_out", "client_cpu", "client_n_streams", "client_radio_band", "client_rssi", "client_rx_bytes", "client_rx_rates", "client_rx_retries", "client_tx_bytes", "client_tx_rates", "client_tx_retries", "client_vpn_distance", "client_wifi_version", "expected", "radio_ap_change", "radio_bandwidth", "radio_channel", "radio_rx_failed", "radio_tx_power", "radio_util", "radio_util_interference", "site_num_clients", "site_wan_avg_download_mbps", "site_wan_avg_upload_mbps", "site_wan_download_mbps", "site_wan_jitter", "site_wan_rtt", "site_wan_upload_mbps", "timestamp", "video_in", "video_out")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "ap_num_clients", "ap_rtt", "audio_in", "audio_out", "client_cpu", "client_n_streams", "client_radio_band", "client_rssi", "client_rx_bytes", "client_rx_exhausted", "client_rx_rates", "client_rx_retries", "client_tx_bytes", "client_tx_rates", "client_tx_retries", "client_vpn_distance", "client_wifi_version", "expected", "radio_ap_change", "radio_bandwidth", "radio_channel", "radio_noise_floor", "radio_rx_failed", "radio_tx_power", "radio_util", "radio_util_interference", "site_num_clients", "site_wan_avg_download_mbps", "site_wan_avg_upload_mbps", "site_wan_download_mbps", "site_wan_jitter", "site_wan_rtt", "site_wan_upload_mbps", "switch_if_flap", "switch_if_rx_errors_per_gb", "timestamp", "video_in", "video_out")
 	if err != nil {
 		return err
 	}
@@ -233,6 +253,7 @@ func (c *CallTroubleshootSummary) UnmarshalJSON(input []byte) error {
 	c.ClientRadioBand = temp.ClientRadioBand
 	c.ClientRssi = temp.ClientRssi
 	c.ClientRxBytes = temp.ClientRxBytes
+	c.ClientRxExhausted = temp.ClientRxExhausted
 	c.ClientRxRates = temp.ClientRxRates
 	c.ClientRxRetries = temp.ClientRxRetries
 	c.ClientTxBytes = temp.ClientTxBytes
@@ -244,6 +265,7 @@ func (c *CallTroubleshootSummary) UnmarshalJSON(input []byte) error {
 	c.RadioApChange = temp.RadioApChange
 	c.RadioBandwidth = temp.RadioBandwidth
 	c.RadioChannel = temp.RadioChannel
+	c.RadioNoiseFloor = temp.RadioNoiseFloor
 	c.RadioRxFailed = temp.RadioRxFailed
 	c.RadioTxPower = temp.RadioTxPower
 	c.RadioUtil = temp.RadioUtil
@@ -255,6 +277,8 @@ func (c *CallTroubleshootSummary) UnmarshalJSON(input []byte) error {
 	c.SiteWanJitter = temp.SiteWanJitter
 	c.SiteWanRtt = temp.SiteWanRtt
 	c.SiteWanUploadMbps = temp.SiteWanUploadMbps
+	c.SwitchIfFlap = temp.SwitchIfFlap
+	c.SwitchIfRxErrorsPerGb = temp.SwitchIfRxErrorsPerGb
 	c.Timestamp = temp.Timestamp
 	c.VideoIn = temp.VideoIn
 	c.VideoOut = temp.VideoOut
@@ -272,6 +296,7 @@ type tempCallTroubleshootSummary struct {
 	ClientRadioBand        *float64                     `json:"client_radio_band,omitempty"`
 	ClientRssi             *float64                     `json:"client_rssi,omitempty"`
 	ClientRxBytes          *float64                     `json:"client_rx_bytes,omitempty"`
+	ClientRxExhausted      *float64                     `json:"client_rx_exhausted,omitempty"`
 	ClientRxRates          *float64                     `json:"client_rx_rates,omitempty"`
 	ClientRxRetries        *float64                     `json:"client_rx_retries,omitempty"`
 	ClientTxBytes          *float64                     `json:"client_tx_bytes,omitempty"`
@@ -283,6 +308,7 @@ type tempCallTroubleshootSummary struct {
 	RadioApChange          *float64                     `json:"radio_ap_change,omitempty"`
 	RadioBandwidth         *float64                     `json:"radio_bandwidth,omitempty"`
 	RadioChannel           *float64                     `json:"radio_channel,omitempty"`
+	RadioNoiseFloor        *float64                     `json:"radio_noise_floor,omitempty"`
 	RadioRxFailed          *float64                     `json:"radio_rx_failed,omitempty"`
 	RadioTxPower           *float64                     `json:"radio_tx_power,omitempty"`
 	RadioUtil              *float64                     `json:"radio_util,omitempty"`
@@ -294,6 +320,8 @@ type tempCallTroubleshootSummary struct {
 	SiteWanJitter          *float64                     `json:"site_wan_jitter,omitempty"`
 	SiteWanRtt             *float64                     `json:"site_wan_rtt,omitempty"`
 	SiteWanUploadMbps      *float64                     `json:"site_wan_upload_mbps,omitempty"`
+	SwitchIfFlap           *float64                     `json:"switch_if_flap,omitempty"`
+	SwitchIfRxErrorsPerGb  *float64                     `json:"switch_if_rx_errors_per_gb,omitempty"`
 	Timestamp              *float64                     `json:"timestamp,omitempty"`
 	VideoIn                *CallTroubleshootSummaryData `json:"video_in,omitempty"`
 	VideoOut               *CallTroubleshootSummaryData `json:"video_out,omitempty"`

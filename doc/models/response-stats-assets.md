@@ -36,6 +36,9 @@ func main() {
         Results:              []models.StatsAsset{
             models.StatsAsset{
                 Ttl:                   models.ToPointer(162),
+                AltbeaconMajor:        models.ToPointer(13),
+                AltbeaconMinor:        models.ToPointer(138),
+                AltbeaconUuid:         models.ToPointer("f3f17139-704a-f03a-2786-0400279e37c3"),
                 BatteryPercent:        models.ToPointer(50),
                 BatteryVoltage:        models.ToPointer(float64(2970)),
                 Beam:                  models.ToPointer(6),

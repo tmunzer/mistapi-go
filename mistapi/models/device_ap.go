@@ -61,7 +61,7 @@ type DeviceAp struct {
 	LacpConfig *DeviceApLacpConfig `json:"lacp_config,omitempty"`
 	// Indicator light settings for an access point
 	Led *ApLed `json:"led,omitempty"`
-	// Whether this map is considered locked down
+	// Whether this AP is considered locked (placement / orientation has been vetted)
 	Locked *bool `json:"locked,omitempty"`
 	// Access point MAC address used to identify the device
 	Mac *string `json:"mac,omitempty"`
@@ -109,6 +109,8 @@ type DeviceAp struct {
 	UwbConfig *ApUwbConfig `json:"uwb_config,omitempty"`
 	// Dictionary of name->value, the vars can then be used in Wlans. This can overwrite those from Site Vars
 	Vars map[string]string `json:"vars,omitempty"`
+	// Vostio (ASSA ABLOY) ZigBee networks. Only relevant when `zigbee_config.type`==`vostio`. After registering a network/building in the ASSA ABLOY Vostio portal, the admin provides its netId, broker and Network (mTLS) credential here, one entry per building
+	Vostio *ApVostio `json:"vostio,omitempty"`
 	// Horizontal map position of the AP, in pixels
 	X *float64 `json:"x,omitempty"`
 	// Vertical map position of the AP, in pixels
@@ -122,8 +124,8 @@ type DeviceAp struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (d DeviceAp) String() string {
 	return fmt.Sprintf(
-		"DeviceAp[Aeroscout=%v, Airista=%v, BleConfig=%v, Centrak=%v, ClientBridge=%v, CreatedTime=%v, DeviceprofileId=%v, DisableEth1=%v, DisableEth2=%v, DisableEth3=%v, DisableModule=%v, EnableUnii4=%v, EslConfig=%v, FlowControl=%v, ForSite=%v, Height=%v, Id=%v, Image1Url=%v, Image2Url=%v, Image3Url=%v, IotConfig=%v, IpConfig=%v, LacpConfig=%v, Led=%v, Locked=%v, Mac=%v, MapId=%v, Mesh=%v, Model=%v, ModifiedTime=%v, MqttConfig=%v, Name=%v, Notes=%v, NtpServers=%v, OrgId=%v, Orientation=%v, PoePassthrough=%v, PortConfig=%v, PwrConfig=%v, RadioConfig=%v, Serial=%v, SiteId=%v, Type=%v, UplinkPortConfig=%v, UsbConfig=%v, UwbConfig=%v, Vars=%v, X=%v, Y=%v, ZigbeeConfig=%v, AdditionalProperties=%v]",
-		d.Aeroscout, d.Airista, d.BleConfig, d.Centrak, d.ClientBridge, d.CreatedTime, d.DeviceprofileId, d.DisableEth1, d.DisableEth2, d.DisableEth3, d.DisableModule, d.EnableUnii4, d.EslConfig, d.FlowControl, d.ForSite, d.Height, d.Id, d.Image1Url, d.Image2Url, d.Image3Url, d.IotConfig, d.IpConfig, d.LacpConfig, d.Led, d.Locked, d.Mac, d.MapId, d.Mesh, d.Model, d.ModifiedTime, d.MqttConfig, d.Name, d.Notes, d.NtpServers, d.OrgId, d.Orientation, d.PoePassthrough, d.PortConfig, d.PwrConfig, d.RadioConfig, d.Serial, d.SiteId, d.Type, d.UplinkPortConfig, d.UsbConfig, d.UwbConfig, d.Vars, d.X, d.Y, d.ZigbeeConfig, d.AdditionalProperties)
+		"DeviceAp[Aeroscout=%v, Airista=%v, BleConfig=%v, Centrak=%v, ClientBridge=%v, CreatedTime=%v, DeviceprofileId=%v, DisableEth1=%v, DisableEth2=%v, DisableEth3=%v, DisableModule=%v, EnableUnii4=%v, EslConfig=%v, FlowControl=%v, ForSite=%v, Height=%v, Id=%v, Image1Url=%v, Image2Url=%v, Image3Url=%v, IotConfig=%v, IpConfig=%v, LacpConfig=%v, Led=%v, Locked=%v, Mac=%v, MapId=%v, Mesh=%v, Model=%v, ModifiedTime=%v, MqttConfig=%v, Name=%v, Notes=%v, NtpServers=%v, OrgId=%v, Orientation=%v, PoePassthrough=%v, PortConfig=%v, PwrConfig=%v, RadioConfig=%v, Serial=%v, SiteId=%v, Type=%v, UplinkPortConfig=%v, UsbConfig=%v, UwbConfig=%v, Vars=%v, Vostio=%v, X=%v, Y=%v, ZigbeeConfig=%v, AdditionalProperties=%v]",
+		d.Aeroscout, d.Airista, d.BleConfig, d.Centrak, d.ClientBridge, d.CreatedTime, d.DeviceprofileId, d.DisableEth1, d.DisableEth2, d.DisableEth3, d.DisableModule, d.EnableUnii4, d.EslConfig, d.FlowControl, d.ForSite, d.Height, d.Id, d.Image1Url, d.Image2Url, d.Image3Url, d.IotConfig, d.IpConfig, d.LacpConfig, d.Led, d.Locked, d.Mac, d.MapId, d.Mesh, d.Model, d.ModifiedTime, d.MqttConfig, d.Name, d.Notes, d.NtpServers, d.OrgId, d.Orientation, d.PoePassthrough, d.PortConfig, d.PwrConfig, d.RadioConfig, d.Serial, d.SiteId, d.Type, d.UplinkPortConfig, d.UsbConfig, d.UwbConfig, d.Vars, d.Vostio, d.X, d.Y, d.ZigbeeConfig, d.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for DeviceAp.
@@ -132,7 +134,7 @@ func (d DeviceAp) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(d.AdditionalProperties,
-		"aeroscout", "airista", "ble_config", "centrak", "client_bridge", "created_time", "deviceprofile_id", "disable_eth1", "disable_eth2", "disable_eth3", "disable_module", "enable_unii_4", "esl_config", "flow_control", "for_site", "height", "id", "image1_url", "image2_url", "image3_url", "iot_config", "ip_config", "lacp_config", "led", "locked", "mac", "map_id", "mesh", "model", "modified_time", "mqtt_config", "name", "notes", "ntp_servers", "org_id", "orientation", "poe_passthrough", "port_config", "pwr_config", "radio_config", "serial", "site_id", "type", "uplink_port_config", "usb_config", "uwb_config", "vars", "x", "y", "zigbee_config"); err != nil {
+		"aeroscout", "airista", "ble_config", "centrak", "client_bridge", "created_time", "deviceprofile_id", "disable_eth1", "disable_eth2", "disable_eth3", "disable_module", "enable_unii_4", "esl_config", "flow_control", "for_site", "height", "id", "image1_url", "image2_url", "image3_url", "iot_config", "ip_config", "lacp_config", "led", "locked", "mac", "map_id", "mesh", "model", "modified_time", "mqtt_config", "name", "notes", "ntp_servers", "org_id", "orientation", "poe_passthrough", "port_config", "pwr_config", "radio_config", "serial", "site_id", "type", "uplink_port_config", "usb_config", "uwb_config", "vars", "vostio", "x", "y", "zigbee_config"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(d.toMap())
@@ -297,6 +299,9 @@ func (d DeviceAp) toMap() map[string]any {
 	if d.Vars != nil {
 		structMap["vars"] = d.Vars
 	}
+	if d.Vostio != nil {
+		structMap["vostio"] = d.Vostio.toMap()
+	}
 	if d.X != nil {
 		structMap["x"] = d.X
 	}
@@ -321,7 +326,7 @@ func (d *DeviceAp) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "aeroscout", "airista", "ble_config", "centrak", "client_bridge", "created_time", "deviceprofile_id", "disable_eth1", "disable_eth2", "disable_eth3", "disable_module", "enable_unii_4", "esl_config", "flow_control", "for_site", "height", "id", "image1_url", "image2_url", "image3_url", "iot_config", "ip_config", "lacp_config", "led", "locked", "mac", "map_id", "mesh", "model", "modified_time", "mqtt_config", "name", "notes", "ntp_servers", "org_id", "orientation", "poe_passthrough", "port_config", "pwr_config", "radio_config", "serial", "site_id", "type", "uplink_port_config", "usb_config", "uwb_config", "vars", "x", "y", "zigbee_config")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "aeroscout", "airista", "ble_config", "centrak", "client_bridge", "created_time", "deviceprofile_id", "disable_eth1", "disable_eth2", "disable_eth3", "disable_module", "enable_unii_4", "esl_config", "flow_control", "for_site", "height", "id", "image1_url", "image2_url", "image3_url", "iot_config", "ip_config", "lacp_config", "led", "locked", "mac", "map_id", "mesh", "model", "modified_time", "mqtt_config", "name", "notes", "ntp_servers", "org_id", "orientation", "poe_passthrough", "port_config", "pwr_config", "radio_config", "serial", "site_id", "type", "uplink_port_config", "usb_config", "uwb_config", "vars", "vostio", "x", "y", "zigbee_config")
 	if err != nil {
 		return err
 	}
@@ -374,6 +379,7 @@ func (d *DeviceAp) UnmarshalJSON(input []byte) error {
 	d.UsbConfig = temp.UsbConfig
 	d.UwbConfig = temp.UwbConfig
 	d.Vars = temp.Vars
+	d.Vostio = temp.Vostio
 	d.X = temp.X
 	d.Y = temp.Y
 	d.ZigbeeConfig = temp.ZigbeeConfig
@@ -429,6 +435,7 @@ type tempDeviceAp struct {
 	UsbConfig        *ApUsb                  `json:"usb_config,omitempty"`
 	UwbConfig        *ApUwbConfig            `json:"uwb_config,omitempty"`
 	Vars             map[string]string       `json:"vars,omitempty"`
+	Vostio           *ApVostio               `json:"vostio,omitempty"`
 	X                *float64                `json:"x,omitempty"`
 	Y                *float64                `json:"y,omitempty"`
 	ZigbeeConfig     *ApZigbee               `json:"zigbee_config,omitempty"`

@@ -24,6 +24,8 @@ type DeviceSwitch struct {
 	AggregateRoutes map[string]AggregateRoute `json:"aggregate_routes,omitempty"`
 	// Property key is the destination subnet (e.g. "2a02:1234:420a:10c9::/64")
 	AggregateRoutes6 map[string]AggregateRoute `json:"aggregate_routes6,omitempty"`
+	// AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+	AoscxInternalVlanRange *string `json:"aoscx_internal_vlan_range,omitempty"`
 	// BGP routing configuration for this switch. Property key is the BGP session name
 	BgpConfig map[string]SwitchBgpConfig `json:"bgp_config,omitempty"`
 	// When the object has been created, in epoch
@@ -135,8 +137,8 @@ type DeviceSwitch struct {
 	Vars map[string]string `json:"vars,omitempty"`
 	// Required for preprovisioned Virtual Chassis
 	VirtualChassis *SwitchVirtualChassis `json:"virtual_chassis,omitempty"`
-	// VRF enablement settings applied when supported on the device
-	VrfConfig *VrfConfig `json:"vrf_config,omitempty"`
+	// Device-level VRF settings for a switch
+	VrfConfig *SwitchVrfConfig `json:"vrf_config,omitempty"`
 	// Property key is the network name
 	VrfInstances map[string]SwitchVrfInstance `json:"vrf_instances,omitempty"`
 	// Junos VRRP configuration applied to a switch or switch profile
@@ -152,8 +154,8 @@ type DeviceSwitch struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (d DeviceSwitch) String() string {
 	return fmt.Sprintf(
-		"DeviceSwitch[AclPolicies=%v, AclTags=%v, AdditionalConfigCmds=%v, AggregateRoutes=%v, AggregateRoutes6=%v, BgpConfig=%v, CreatedTime=%v, DefaultPortUsage=%v, DeviceprofileId=%v, DhcpSnooping=%v, DhcpdConfig=%v, DisableAutoConfig=%v, DnsServers=%v, DnsSuffix=%v, EvpnConfig=%v, ExtraRoutes=%v, ExtraRoutes6=%v, Id=%v, Image1Url=%v, Image2Url=%v, Image3Url=%v, IotConfig=%v, IpConfig=%v, LocalPortConfig=%v, Mac=%v, Managed=%v, MapId=%v, MistConfigured=%v, MistNac=%v, Model=%v, ModifiedTime=%v, Name=%v, Networks=%v, Notes=%v, NtpServers=%v, OobIpConfig=%v, OrgId=%v, OspfAreas=%v, OspfConfig=%v, OtherIpConfigs=%v, PortConfig=%v, PortConfigOverwrite=%v, PortMirroring=%v, PortUsages=%v, RadiusConfig=%v, RemoteSyslog=%v, Role=%v, RouterId=%v, RoutingPolicies=%v, Serial=%v, SiteId=%v, SnmpConfig=%v, StpConfig=%v, SwitchMgmt=%v, Type=%v, UseRouterIdAsSourceIp=%v, Vars=%v, VirtualChassis=%v, VrfConfig=%v, VrfInstances=%v, VrrpConfig=%v, X=%v, Y=%v, AdditionalProperties=%v]",
-		d.AclPolicies, d.AclTags, d.AdditionalConfigCmds, d.AggregateRoutes, d.AggregateRoutes6, d.BgpConfig, d.CreatedTime, d.DefaultPortUsage, d.DeviceprofileId, d.DhcpSnooping, d.DhcpdConfig, d.DisableAutoConfig, d.DnsServers, d.DnsSuffix, d.EvpnConfig, d.ExtraRoutes, d.ExtraRoutes6, d.Id, d.Image1Url, d.Image2Url, d.Image3Url, d.IotConfig, d.IpConfig, d.LocalPortConfig, d.Mac, d.Managed, d.MapId, d.MistConfigured, d.MistNac, d.Model, d.ModifiedTime, d.Name, d.Networks, d.Notes, d.NtpServers, d.OobIpConfig, d.OrgId, d.OspfAreas, d.OspfConfig, d.OtherIpConfigs, d.PortConfig, d.PortConfigOverwrite, d.PortMirroring, d.PortUsages, d.RadiusConfig, d.RemoteSyslog, d.Role, d.RouterId, d.RoutingPolicies, d.Serial, d.SiteId, d.SnmpConfig, d.StpConfig, d.SwitchMgmt, d.Type, d.UseRouterIdAsSourceIp, d.Vars, d.VirtualChassis, d.VrfConfig, d.VrfInstances, d.VrrpConfig, d.X, d.Y, d.AdditionalProperties)
+		"DeviceSwitch[AclPolicies=%v, AclTags=%v, AdditionalConfigCmds=%v, AggregateRoutes=%v, AggregateRoutes6=%v, AoscxInternalVlanRange=%v, BgpConfig=%v, CreatedTime=%v, DefaultPortUsage=%v, DeviceprofileId=%v, DhcpSnooping=%v, DhcpdConfig=%v, DisableAutoConfig=%v, DnsServers=%v, DnsSuffix=%v, EvpnConfig=%v, ExtraRoutes=%v, ExtraRoutes6=%v, Id=%v, Image1Url=%v, Image2Url=%v, Image3Url=%v, IotConfig=%v, IpConfig=%v, LocalPortConfig=%v, Mac=%v, Managed=%v, MapId=%v, MistConfigured=%v, MistNac=%v, Model=%v, ModifiedTime=%v, Name=%v, Networks=%v, Notes=%v, NtpServers=%v, OobIpConfig=%v, OrgId=%v, OspfAreas=%v, OspfConfig=%v, OtherIpConfigs=%v, PortConfig=%v, PortConfigOverwrite=%v, PortMirroring=%v, PortUsages=%v, RadiusConfig=%v, RemoteSyslog=%v, Role=%v, RouterId=%v, RoutingPolicies=%v, Serial=%v, SiteId=%v, SnmpConfig=%v, StpConfig=%v, SwitchMgmt=%v, Type=%v, UseRouterIdAsSourceIp=%v, Vars=%v, VirtualChassis=%v, VrfConfig=%v, VrfInstances=%v, VrrpConfig=%v, X=%v, Y=%v, AdditionalProperties=%v]",
+		d.AclPolicies, d.AclTags, d.AdditionalConfigCmds, d.AggregateRoutes, d.AggregateRoutes6, d.AoscxInternalVlanRange, d.BgpConfig, d.CreatedTime, d.DefaultPortUsage, d.DeviceprofileId, d.DhcpSnooping, d.DhcpdConfig, d.DisableAutoConfig, d.DnsServers, d.DnsSuffix, d.EvpnConfig, d.ExtraRoutes, d.ExtraRoutes6, d.Id, d.Image1Url, d.Image2Url, d.Image3Url, d.IotConfig, d.IpConfig, d.LocalPortConfig, d.Mac, d.Managed, d.MapId, d.MistConfigured, d.MistNac, d.Model, d.ModifiedTime, d.Name, d.Networks, d.Notes, d.NtpServers, d.OobIpConfig, d.OrgId, d.OspfAreas, d.OspfConfig, d.OtherIpConfigs, d.PortConfig, d.PortConfigOverwrite, d.PortMirroring, d.PortUsages, d.RadiusConfig, d.RemoteSyslog, d.Role, d.RouterId, d.RoutingPolicies, d.Serial, d.SiteId, d.SnmpConfig, d.StpConfig, d.SwitchMgmt, d.Type, d.UseRouterIdAsSourceIp, d.Vars, d.VirtualChassis, d.VrfConfig, d.VrfInstances, d.VrrpConfig, d.X, d.Y, d.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for DeviceSwitch.
@@ -162,7 +164,7 @@ func (d DeviceSwitch) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(d.AdditionalProperties,
-		"acl_policies", "acl_tags", "additional_config_cmds", "aggregate_routes", "aggregate_routes6", "bgp_config", "created_time", "default_port_usage", "deviceprofile_id", "dhcp_snooping", "dhcpd_config", "disable_auto_config", "dns_servers", "dns_suffix", "evpn_config", "extra_routes", "extra_routes6", "id", "image1_url", "image2_url", "image3_url", "iot_config", "ip_config", "local_port_config", "mac", "managed", "map_id", "mist_configured", "mist_nac", "model", "modified_time", "name", "networks", "notes", "ntp_servers", "oob_ip_config", "org_id", "ospf_areas", "ospf_config", "other_ip_configs", "port_config", "port_config_overwrite", "port_mirroring", "port_usages", "radius_config", "remote_syslog", "role", "router_id", "routing_policies", "serial", "site_id", "snmp_config", "stp_config", "switch_mgmt", "type", "use_router_id_as_source_ip", "vars", "virtual_chassis", "vrf_config", "vrf_instances", "vrrp_config", "x", "y"); err != nil {
+		"acl_policies", "acl_tags", "additional_config_cmds", "aggregate_routes", "aggregate_routes6", "aoscx_internal_vlan_range", "bgp_config", "created_time", "default_port_usage", "deviceprofile_id", "dhcp_snooping", "dhcpd_config", "disable_auto_config", "dns_servers", "dns_suffix", "evpn_config", "extra_routes", "extra_routes6", "id", "image1_url", "image2_url", "image3_url", "iot_config", "ip_config", "local_port_config", "mac", "managed", "map_id", "mist_configured", "mist_nac", "model", "modified_time", "name", "networks", "notes", "ntp_servers", "oob_ip_config", "org_id", "ospf_areas", "ospf_config", "other_ip_configs", "port_config", "port_config_overwrite", "port_mirroring", "port_usages", "radius_config", "remote_syslog", "role", "router_id", "routing_policies", "serial", "site_id", "snmp_config", "stp_config", "switch_mgmt", "type", "use_router_id_as_source_ip", "vars", "virtual_chassis", "vrf_config", "vrf_instances", "vrrp_config", "x", "y"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(d.toMap())
@@ -186,6 +188,9 @@ func (d DeviceSwitch) toMap() map[string]any {
 	}
 	if d.AggregateRoutes6 != nil {
 		structMap["aggregate_routes6"] = d.AggregateRoutes6
+	}
+	if d.AoscxInternalVlanRange != nil {
+		structMap["aoscx_internal_vlan_range"] = d.AoscxInternalVlanRange
 	}
 	if d.BgpConfig != nil {
 		structMap["bgp_config"] = d.BgpConfig
@@ -386,7 +391,7 @@ func (d *DeviceSwitch) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "acl_policies", "acl_tags", "additional_config_cmds", "aggregate_routes", "aggregate_routes6", "bgp_config", "created_time", "default_port_usage", "deviceprofile_id", "dhcp_snooping", "dhcpd_config", "disable_auto_config", "dns_servers", "dns_suffix", "evpn_config", "extra_routes", "extra_routes6", "id", "image1_url", "image2_url", "image3_url", "iot_config", "ip_config", "local_port_config", "mac", "managed", "map_id", "mist_configured", "mist_nac", "model", "modified_time", "name", "networks", "notes", "ntp_servers", "oob_ip_config", "org_id", "ospf_areas", "ospf_config", "other_ip_configs", "port_config", "port_config_overwrite", "port_mirroring", "port_usages", "radius_config", "remote_syslog", "role", "router_id", "routing_policies", "serial", "site_id", "snmp_config", "stp_config", "switch_mgmt", "type", "use_router_id_as_source_ip", "vars", "virtual_chassis", "vrf_config", "vrf_instances", "vrrp_config", "x", "y")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "acl_policies", "acl_tags", "additional_config_cmds", "aggregate_routes", "aggregate_routes6", "aoscx_internal_vlan_range", "bgp_config", "created_time", "default_port_usage", "deviceprofile_id", "dhcp_snooping", "dhcpd_config", "disable_auto_config", "dns_servers", "dns_suffix", "evpn_config", "extra_routes", "extra_routes6", "id", "image1_url", "image2_url", "image3_url", "iot_config", "ip_config", "local_port_config", "mac", "managed", "map_id", "mist_configured", "mist_nac", "model", "modified_time", "name", "networks", "notes", "ntp_servers", "oob_ip_config", "org_id", "ospf_areas", "ospf_config", "other_ip_configs", "port_config", "port_config_overwrite", "port_mirroring", "port_usages", "radius_config", "remote_syslog", "role", "router_id", "routing_policies", "serial", "site_id", "snmp_config", "stp_config", "switch_mgmt", "type", "use_router_id_as_source_ip", "vars", "virtual_chassis", "vrf_config", "vrf_instances", "vrrp_config", "x", "y")
 	if err != nil {
 		return err
 	}
@@ -397,6 +402,7 @@ func (d *DeviceSwitch) UnmarshalJSON(input []byte) error {
 	d.AdditionalConfigCmds = temp.AdditionalConfigCmds
 	d.AggregateRoutes = temp.AggregateRoutes
 	d.AggregateRoutes6 = temp.AggregateRoutes6
+	d.AoscxInternalVlanRange = temp.AoscxInternalVlanRange
 	d.BgpConfig = temp.BgpConfig
 	d.CreatedTime = temp.CreatedTime
 	d.DefaultPortUsage = temp.DefaultPortUsage
@@ -460,69 +466,70 @@ func (d *DeviceSwitch) UnmarshalJSON(input []byte) error {
 
 // tempDeviceSwitch is a temporary struct used for validating the fields of DeviceSwitch.
 type tempDeviceSwitch struct {
-	AclPolicies           []AclPolicy                            `json:"acl_policies,omitempty"`
-	AclTags               map[string]AclTag                      `json:"acl_tags,omitempty"`
-	AdditionalConfigCmds  []string                               `json:"additional_config_cmds,omitempty"`
-	AggregateRoutes       map[string]AggregateRoute              `json:"aggregate_routes,omitempty"`
-	AggregateRoutes6      map[string]AggregateRoute              `json:"aggregate_routes6,omitempty"`
-	BgpConfig             map[string]SwitchBgpConfig             `json:"bgp_config,omitempty"`
-	CreatedTime           *float64                               `json:"created_time,omitempty"`
-	DefaultPortUsage      *string                                `json:"default_port_usage,omitempty"`
-	DeviceprofileId       *uuid.UUID                             `json:"deviceprofile_id,omitempty"`
-	DhcpSnooping          *DhcpSnooping                          `json:"dhcp_snooping,omitempty"`
-	DhcpdConfig           *SwitchDhcpdConfig                     `json:"dhcpd_config,omitempty"`
-	DisableAutoConfig     *bool                                  `json:"disable_auto_config,omitempty"`
-	DnsServers            []string                               `json:"dns_servers,omitempty"`
-	DnsSuffix             []string                               `json:"dns_suffix,omitempty"`
-	EvpnConfig            *EvpnConfig                            `json:"evpn_config,omitempty"`
-	ExtraRoutes           map[string]ExtraRoute                  `json:"extra_routes,omitempty"`
-	ExtraRoutes6          map[string]ExtraRoute6                 `json:"extra_routes6,omitempty"`
-	Id                    *uuid.UUID                             `json:"id,omitempty"`
-	Image1Url             Optional[string]                       `json:"image1_url"`
-	Image2Url             Optional[string]                       `json:"image2_url"`
-	Image3Url             Optional[string]                       `json:"image3_url"`
-	IotConfig             map[string]SwitchIotPort               `json:"iot_config,omitempty"`
-	IpConfig              *JunosIpConfig                         `json:"ip_config,omitempty"`
-	LocalPortConfig       map[string]JunosLocalPortConfig        `json:"local_port_config,omitempty"`
-	Mac                   *string                                `json:"mac,omitempty"`
-	Managed               *bool                                  `json:"managed,omitempty"`
-	MapId                 *uuid.UUID                             `json:"map_id,omitempty"`
-	MistConfigured        *bool                                  `json:"mist_configured,omitempty"`
-	MistNac               *SwitchMistNac                         `json:"mist_nac,omitempty"`
-	Model                 *string                                `json:"model,omitempty"`
-	ModifiedTime          *float64                               `json:"modified_time,omitempty"`
-	Name                  *string                                `json:"name,omitempty"`
-	Networks              map[string]SwitchNetwork               `json:"networks,omitempty"`
-	Notes                 *string                                `json:"notes,omitempty"`
-	NtpServers            []string                               `json:"ntp_servers,omitempty"`
-	OobIpConfig           *SwitchOobIpConfig                     `json:"oob_ip_config,omitempty"`
-	OrgId                 *uuid.UUID                             `json:"org_id,omitempty"`
-	OspfAreas             map[string]OspfArea                    `json:"ospf_areas,omitempty"`
-	OspfConfig            *SwitchOspfConfig                      `json:"ospf_config,omitempty"`
-	OtherIpConfigs        map[string]JunosOtherIpConfig          `json:"other_ip_configs,omitempty"`
-	PortConfig            map[string]JunosPortConfig             `json:"port_config,omitempty"`
-	PortConfigOverwrite   map[string]SwitchPortConfigOverwrite   `json:"port_config_overwrite,omitempty"`
-	PortMirroring         map[string]SwitchPortMirroringProperty `json:"port_mirroring,omitempty"`
-	PortUsages            map[string]SwitchPortUsage             `json:"port_usages,omitempty"`
-	RadiusConfig          *SwitchRadiusConfig                    `json:"radius_config,omitempty"`
-	RemoteSyslog          *RemoteSyslog                          `json:"remote_syslog,omitempty"`
-	Role                  *string                                `json:"role,omitempty"`
-	RouterId              *string                                `json:"router_id,omitempty"`
-	RoutingPolicies       map[string]SwRoutingPolicy             `json:"routing_policies,omitempty"`
-	Serial                *string                                `json:"serial,omitempty"`
-	SiteId                *uuid.UUID                             `json:"site_id,omitempty"`
-	SnmpConfig            *SnmpConfig                            `json:"snmp_config,omitempty"`
-	StpConfig             *SwitchStpConfig                       `json:"stp_config,omitempty"`
-	SwitchMgmt            *SwitchMgmt                            `json:"switch_mgmt,omitempty"`
-	Type                  *string                                `json:"type"`
-	UseRouterIdAsSourceIp *bool                                  `json:"use_router_id_as_source_ip,omitempty"`
-	Vars                  map[string]string                      `json:"vars,omitempty"`
-	VirtualChassis        *SwitchVirtualChassis                  `json:"virtual_chassis,omitempty"`
-	VrfConfig             *VrfConfig                             `json:"vrf_config,omitempty"`
-	VrfInstances          map[string]SwitchVrfInstance           `json:"vrf_instances,omitempty"`
-	VrrpConfig            *VrrpConfig                            `json:"vrrp_config,omitempty"`
-	X                     *float64                               `json:"x,omitempty"`
-	Y                     *float64                               `json:"y,omitempty"`
+	AclPolicies            []AclPolicy                            `json:"acl_policies,omitempty"`
+	AclTags                map[string]AclTag                      `json:"acl_tags,omitempty"`
+	AdditionalConfigCmds   []string                               `json:"additional_config_cmds,omitempty"`
+	AggregateRoutes        map[string]AggregateRoute              `json:"aggregate_routes,omitempty"`
+	AggregateRoutes6       map[string]AggregateRoute              `json:"aggregate_routes6,omitempty"`
+	AoscxInternalVlanRange *string                                `json:"aoscx_internal_vlan_range,omitempty"`
+	BgpConfig              map[string]SwitchBgpConfig             `json:"bgp_config,omitempty"`
+	CreatedTime            *float64                               `json:"created_time,omitempty"`
+	DefaultPortUsage       *string                                `json:"default_port_usage,omitempty"`
+	DeviceprofileId        *uuid.UUID                             `json:"deviceprofile_id,omitempty"`
+	DhcpSnooping           *DhcpSnooping                          `json:"dhcp_snooping,omitempty"`
+	DhcpdConfig            *SwitchDhcpdConfig                     `json:"dhcpd_config,omitempty"`
+	DisableAutoConfig      *bool                                  `json:"disable_auto_config,omitempty"`
+	DnsServers             []string                               `json:"dns_servers,omitempty"`
+	DnsSuffix              []string                               `json:"dns_suffix,omitempty"`
+	EvpnConfig             *EvpnConfig                            `json:"evpn_config,omitempty"`
+	ExtraRoutes            map[string]ExtraRoute                  `json:"extra_routes,omitempty"`
+	ExtraRoutes6           map[string]ExtraRoute6                 `json:"extra_routes6,omitempty"`
+	Id                     *uuid.UUID                             `json:"id,omitempty"`
+	Image1Url              Optional[string]                       `json:"image1_url"`
+	Image2Url              Optional[string]                       `json:"image2_url"`
+	Image3Url              Optional[string]                       `json:"image3_url"`
+	IotConfig              map[string]SwitchIotPort               `json:"iot_config,omitempty"`
+	IpConfig               *JunosIpConfig                         `json:"ip_config,omitempty"`
+	LocalPortConfig        map[string]JunosLocalPortConfig        `json:"local_port_config,omitempty"`
+	Mac                    *string                                `json:"mac,omitempty"`
+	Managed                *bool                                  `json:"managed,omitempty"`
+	MapId                  *uuid.UUID                             `json:"map_id,omitempty"`
+	MistConfigured         *bool                                  `json:"mist_configured,omitempty"`
+	MistNac                *SwitchMistNac                         `json:"mist_nac,omitempty"`
+	Model                  *string                                `json:"model,omitempty"`
+	ModifiedTime           *float64                               `json:"modified_time,omitempty"`
+	Name                   *string                                `json:"name,omitempty"`
+	Networks               map[string]SwitchNetwork               `json:"networks,omitempty"`
+	Notes                  *string                                `json:"notes,omitempty"`
+	NtpServers             []string                               `json:"ntp_servers,omitempty"`
+	OobIpConfig            *SwitchOobIpConfig                     `json:"oob_ip_config,omitempty"`
+	OrgId                  *uuid.UUID                             `json:"org_id,omitempty"`
+	OspfAreas              map[string]OspfArea                    `json:"ospf_areas,omitempty"`
+	OspfConfig             *SwitchOspfConfig                      `json:"ospf_config,omitempty"`
+	OtherIpConfigs         map[string]JunosOtherIpConfig          `json:"other_ip_configs,omitempty"`
+	PortConfig             map[string]JunosPortConfig             `json:"port_config,omitempty"`
+	PortConfigOverwrite    map[string]SwitchPortConfigOverwrite   `json:"port_config_overwrite,omitempty"`
+	PortMirroring          map[string]SwitchPortMirroringProperty `json:"port_mirroring,omitempty"`
+	PortUsages             map[string]SwitchPortUsage             `json:"port_usages,omitempty"`
+	RadiusConfig           *SwitchRadiusConfig                    `json:"radius_config,omitempty"`
+	RemoteSyslog           *RemoteSyslog                          `json:"remote_syslog,omitempty"`
+	Role                   *string                                `json:"role,omitempty"`
+	RouterId               *string                                `json:"router_id,omitempty"`
+	RoutingPolicies        map[string]SwRoutingPolicy             `json:"routing_policies,omitempty"`
+	Serial                 *string                                `json:"serial,omitempty"`
+	SiteId                 *uuid.UUID                             `json:"site_id,omitempty"`
+	SnmpConfig             *SnmpConfig                            `json:"snmp_config,omitempty"`
+	StpConfig              *SwitchStpConfig                       `json:"stp_config,omitempty"`
+	SwitchMgmt             *SwitchMgmt                            `json:"switch_mgmt,omitempty"`
+	Type                   *string                                `json:"type"`
+	UseRouterIdAsSourceIp  *bool                                  `json:"use_router_id_as_source_ip,omitempty"`
+	Vars                   map[string]string                      `json:"vars,omitempty"`
+	VirtualChassis         *SwitchVirtualChassis                  `json:"virtual_chassis,omitempty"`
+	VrfConfig              *SwitchVrfConfig                       `json:"vrf_config,omitempty"`
+	VrfInstances           map[string]SwitchVrfInstance           `json:"vrf_instances,omitempty"`
+	VrrpConfig             *VrrpConfig                            `json:"vrrp_config,omitempty"`
+	X                      *float64                               `json:"x,omitempty"`
+	Y                      *float64                               `json:"y,omitempty"`
 }
 
 func (d *tempDeviceSwitch) validate() error {

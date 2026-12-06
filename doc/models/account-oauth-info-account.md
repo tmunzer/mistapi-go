@@ -14,11 +14,14 @@ OAuth linked apps account info
 | `AccountId` | `*string` | Optional, Read-only | Linked app account id |
 | `AutoProbeSubnet` | `*string` | Optional, Read-only | For Prisma accounts only, tunnel auto probe subnet |
 | `ClientId` | `*string` | Optional, Read-only | Customer account Client ID |
-| `CloudName` | `*string` | Optional, Read-only | Name of the company whose account mist has subscribed to |
+| `CloudName` | `*string` | Optional, Read-only | Cloud/datacenter the linked account authenticates against. For VMware accounts, the Workspace ONE UEM datacenter (`na`, `emea`, `apac`, `uat`) and for Infoblox accounts, the CSP console region (`us`, `eu`); may be absent or `null` for accounts linked before it was supported |
 | `Company` | `*string` | Optional, Read-only | Name of the company whose account mist has subscribed to |
+| `CspId` | `models.Optional[string]` | Optional, Read-only | For Infoblox accounts only, numeric CSP ID associated with the linked account |
 | `EnableProbe` | `*bool` | Optional, Read-only | For Prisma accounts only, tunnel probe enable/disable |
 | `Error` | `*string` | Optional, Read-only | This error is provided when the account fails to fetch token/data |
 | `Errors` | `[]string` | Optional, Read-only | Read-only OAuth account error messages |
+| `ExpiresAt` | `*int` | Optional, Read-only | For Infoblox accounts only, epoch timestamp when the API key will expire |
+| `InfobloxAccountId` | `*string` | Optional, Read-only | For Infoblox accounts only, Infoblox's own account UUID. A link is rejected if this account is already linked |
 | `InstanceUrl` | `*string` | Optional, Read-only | Customer account instance URL |
 | `KeyId` | `*string` | Optional | For ZDX Account only, Customer account API key ID |
 | `LastStatus` | `*string` | Optional, Read-only | Is the last data pull for account is successful or not |
@@ -28,7 +31,7 @@ OAuth linked apps account info
 | `MaxDailyApiRequests` | `*int` | Optional, Read-only | Zoom daily api request quota, https://developers.zoom.us/docs/api/rest/rate-limits/ |
 | `Name` | `*string` | Optional, Read-only | Display name of the linked third-party account or company |
 | `Password` | `*string` | Optional, Read-only | Customer account password instance URL |
-| `Region` | `*string` | Optional, Read-only | For Prisma accounts only |
+| `Region` | `*string` | Optional, Read-only | For Prisma accounts, the Prisma region. For CrowdStrike accounts, the CrowdStrike cloud region the account is hosted in |
 | `Regions` | [`map[string]models.AccountOauthInfoAccountRegion`](../../doc/models/account-oauth-info-account-region.md) | Optional | For Prisma accounts only, property key is the region name. Regions with allocated bandwidth |
 | `ServiceAccountName` | `*string` | Optional, Read-only | For Prisma accounts only |
 | `ServiceConnections` | [`map[string]models.AccountOauthInfoAccountServiceConnection`](../../doc/models/account-oauth-info-account-service-connection.md) | Optional | For Prisma accounts only, property key is the service connection name |
@@ -59,12 +62,15 @@ func main() {
         AutoProbeSubnet:      models.ToPointer("11.0.0.0/8"),
         CloudName:            models.ToPointer("Tapi.sase.paloaltonetworks.com"),
         Company:              models.ToPointer("Test Company1 Ltd"),
+        CspId:                models.NewOptional(models.ToPointer("2033122")),
         EnableProbe:          models.ToPointer(false),
         Error:                models.ToPointer("OAuth token refresh failed, please re-link your account"),
         Errors:               []string{
             "OAuth token refresh failed, please re-link your account",
             "API daily rate limit reached for your account",
         },
+        ExpiresAt:            models.ToPointer(1789768800),
+        InfobloxAccountId:    models.ToPointer("ef5740cc-63db-4c3f-a348-43fa55d159c0"),
         KeyId:                models.ToPointer("L72frZcK3JvrZc"),
         LastStatus:           models.ToPointer("failed"),
         LastSync:             models.ToPointer(int64(1665465339000)),

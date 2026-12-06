@@ -14,6 +14,8 @@ import (
 // Administrative audit log entry
 type AuditLog struct {
 	// ID of the administrator
+	ActingAdminId *uuid.UUID `json:"acting_admin_id,omitempty"`
+	// ID of the administrator
 	AdminId uuid.UUID `json:"admin_id"`
 	// Name or email of the administrator associated with the audited action
 	AdminName string `json:"admin_name"`
@@ -21,6 +23,8 @@ type AuditLog struct {
 	After *interface{} `json:"after,omitempty"`
 	// Field values prior to the change
 	Before *interface{} `json:"before,omitempty"`
+	// Category of a configuration change. enum: `device_config_change`, `nac_change`, `wan_config_change`, `wired_config_change`, `wireless_config_change`
+	Category *AuditLogCategoryEnum `json:"category,omitempty"`
 	// Whether this audit log entry is scoped to a site
 	ForSite *bool `json:"for_site,omitempty"`
 	// Unique ID of the object instance in the Mist Organization
@@ -40,8 +44,8 @@ type AuditLog struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (a AuditLog) String() string {
 	return fmt.Sprintf(
-		"AuditLog[AdminId=%v, AdminName=%v, After=%v, Before=%v, ForSite=%v, Id=%v, Message=%v, OrgId=%v, SiteId=%v, Timestamp=%v, AdditionalProperties=%v]",
-		a.AdminId, a.AdminName, a.After, a.Before, a.ForSite, a.Id, a.Message, a.OrgId, a.SiteId, a.Timestamp, a.AdditionalProperties)
+		"AuditLog[ActingAdminId=%v, AdminId=%v, AdminName=%v, After=%v, Before=%v, Category=%v, ForSite=%v, Id=%v, Message=%v, OrgId=%v, SiteId=%v, Timestamp=%v, AdditionalProperties=%v]",
+		a.ActingAdminId, a.AdminId, a.AdminName, a.After, a.Before, a.Category, a.ForSite, a.Id, a.Message, a.OrgId, a.SiteId, a.Timestamp, a.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for AuditLog.
@@ -50,7 +54,7 @@ func (a AuditLog) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(a.AdditionalProperties,
-		"admin_id", "admin_name", "after", "before", "for_site", "id", "message", "org_id", "site_id", "timestamp"); err != nil {
+		"acting_admin_id", "admin_id", "admin_name", "after", "before", "category", "for_site", "id", "message", "org_id", "site_id", "timestamp"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(a.toMap())
@@ -60,6 +64,9 @@ func (a AuditLog) MarshalJSON() (
 func (a AuditLog) toMap() map[string]any {
 	structMap := make(map[string]any)
 	MergeAdditionalProperties(structMap, a.AdditionalProperties)
+	if a.ActingAdminId != nil {
+		structMap["acting_admin_id"] = a.ActingAdminId
+	}
 	structMap["admin_id"] = a.AdminId
 	structMap["admin_name"] = a.AdminName
 	if a.After != nil {
@@ -67,6 +74,9 @@ func (a AuditLog) toMap() map[string]any {
 	}
 	if a.Before != nil {
 		structMap["before"] = a.Before
+	}
+	if a.Category != nil {
+		structMap["category"] = a.Category
 	}
 	if a.ForSite != nil {
 		structMap["for_site"] = a.ForSite
@@ -91,16 +101,18 @@ func (a *AuditLog) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "admin_id", "admin_name", "after", "before", "for_site", "id", "message", "org_id", "site_id", "timestamp")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "acting_admin_id", "admin_id", "admin_name", "after", "before", "category", "for_site", "id", "message", "org_id", "site_id", "timestamp")
 	if err != nil {
 		return err
 	}
 	a.AdditionalProperties = additionalProperties
 
+	a.ActingAdminId = temp.ActingAdminId
 	a.AdminId = *temp.AdminId
 	a.AdminName = *temp.AdminName
 	a.After = temp.After
 	a.Before = temp.Before
+	a.Category = temp.Category
 	a.ForSite = temp.ForSite
 	a.Id = *temp.Id
 	a.Message = *temp.Message
@@ -112,16 +124,18 @@ func (a *AuditLog) UnmarshalJSON(input []byte) error {
 
 // tempAuditLog is a temporary struct used for validating the fields of AuditLog.
 type tempAuditLog struct {
-	AdminId   *uuid.UUID   `json:"admin_id"`
-	AdminName *string      `json:"admin_name"`
-	After     *interface{} `json:"after,omitempty"`
-	Before    *interface{} `json:"before,omitempty"`
-	ForSite   *bool        `json:"for_site,omitempty"`
-	Id        *uuid.UUID   `json:"id"`
-	Message   *string      `json:"message"`
-	OrgId     *uuid.UUID   `json:"org_id"`
-	SiteId    *uuid.UUID   `json:"site_id"`
-	Timestamp *float64     `json:"timestamp"`
+	ActingAdminId *uuid.UUID            `json:"acting_admin_id,omitempty"`
+	AdminId       *uuid.UUID            `json:"admin_id"`
+	AdminName     *string               `json:"admin_name"`
+	After         *interface{}          `json:"after,omitempty"`
+	Before        *interface{}          `json:"before,omitempty"`
+	Category      *AuditLogCategoryEnum `json:"category,omitempty"`
+	ForSite       *bool                 `json:"for_site,omitempty"`
+	Id            *uuid.UUID            `json:"id"`
+	Message       *string               `json:"message"`
+	OrgId         *uuid.UUID            `json:"org_id"`
+	SiteId        *uuid.UUID            `json:"site_id"`
+	Timestamp     *float64              `json:"timestamp"`
 }
 
 func (a *tempAuditLog) validate() error {

@@ -27,6 +27,8 @@ type GatewayTemplate struct {
 	DnsServers []string `json:"dns_servers,omitempty"`
 	// Global dns settings. To keep compatibility, dns settings in `ip_config` and `oob_ip_config` will overwrite this setting
 	DnsSuffix []string `json:"dns_suffix,omitempty"`
+	// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy
+	EnableZoneBasedPolicies *bool `json:"enable_zone_based_policies,omitempty"`
 	// Property key is the destination CIDR (e.g. "10.0.0.0/8"), the destination Network name or a variable (e.g. "{{myvar}}")
 	ExtraRoutes map[string]GatewayExtraRoute `json:"extra_routes,omitempty"`
 	// Property key is the destination CIDR (e.g. "2a02:1234:420a:10c9::/64"), the destination Network name or a variable (e.g. "{{myvar}}")
@@ -67,6 +69,8 @@ type GatewayTemplate struct {
 	RoutingPolicies map[string]GwRoutingPolicy `json:"routing_policies,omitempty"`
 	// Service policies returned by derived site configuration
 	ServicePolicies []ServicePolicy `json:"service_policies,omitempty"`
+	// SNMP configuration for managed network devices
+	SnmpConfig *SnmpConfig `json:"snmp_config,omitempty"`
 	// Property key is the tunnel name
 	TunnelConfigs map[string]TunnelConfig `json:"tunnel_configs,omitempty"`
 	// Provider-specific options for gateway tunnel auto provisioning
@@ -88,8 +92,8 @@ type GatewayTemplate struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (g GatewayTemplate) String() string {
 	return fmt.Sprintf(
-		"GatewayTemplate[AdditionalConfigCmds=%v, BgpConfig=%v, CreatedTime=%v, DhcpdConfig=%v, DnsOverride=%v, DnsServers=%v, DnsSuffix=%v, ExtraRoutes=%v, ExtraRoutes6=%v, GatewayMatching=%v, GatewayMgmt=%v, Id=%v, IdpProfiles=%v, IpConfigs=%v, MnhaConfig=%v, ModifiedTime=%v, Name=%v, Networks=%v, NtpOverride=%v, NtpServers=%v, OobIpConfig=%v, OrgId=%v, PathPreferences=%v, PortConfig=%v, RouterId=%v, RoutingPolicies=%v, ServicePolicies=%v, TunnelConfigs=%v, TunnelProviderOptions=%v, Type=%v, UrlFilteringDenyMsg=%v, VrfConfig=%v, VrfInstances=%v, SsrAdditionalConfigCmds=%v, AdditionalProperties=%v]",
-		g.AdditionalConfigCmds, g.BgpConfig, g.CreatedTime, g.DhcpdConfig, g.DnsOverride, g.DnsServers, g.DnsSuffix, g.ExtraRoutes, g.ExtraRoutes6, g.GatewayMatching, g.GatewayMgmt, g.Id, g.IdpProfiles, g.IpConfigs, g.MnhaConfig, g.ModifiedTime, g.Name, g.Networks, g.NtpOverride, g.NtpServers, g.OobIpConfig, g.OrgId, g.PathPreferences, g.PortConfig, g.RouterId, g.RoutingPolicies, g.ServicePolicies, g.TunnelConfigs, g.TunnelProviderOptions, g.Type, g.UrlFilteringDenyMsg, g.VrfConfig, g.VrfInstances, g.SsrAdditionalConfigCmds, g.AdditionalProperties)
+		"GatewayTemplate[AdditionalConfigCmds=%v, BgpConfig=%v, CreatedTime=%v, DhcpdConfig=%v, DnsOverride=%v, DnsServers=%v, DnsSuffix=%v, EnableZoneBasedPolicies=%v, ExtraRoutes=%v, ExtraRoutes6=%v, GatewayMatching=%v, GatewayMgmt=%v, Id=%v, IdpProfiles=%v, IpConfigs=%v, MnhaConfig=%v, ModifiedTime=%v, Name=%v, Networks=%v, NtpOverride=%v, NtpServers=%v, OobIpConfig=%v, OrgId=%v, PathPreferences=%v, PortConfig=%v, RouterId=%v, RoutingPolicies=%v, ServicePolicies=%v, SnmpConfig=%v, TunnelConfigs=%v, TunnelProviderOptions=%v, Type=%v, UrlFilteringDenyMsg=%v, VrfConfig=%v, VrfInstances=%v, SsrAdditionalConfigCmds=%v, AdditionalProperties=%v]",
+		g.AdditionalConfigCmds, g.BgpConfig, g.CreatedTime, g.DhcpdConfig, g.DnsOverride, g.DnsServers, g.DnsSuffix, g.EnableZoneBasedPolicies, g.ExtraRoutes, g.ExtraRoutes6, g.GatewayMatching, g.GatewayMgmt, g.Id, g.IdpProfiles, g.IpConfigs, g.MnhaConfig, g.ModifiedTime, g.Name, g.Networks, g.NtpOverride, g.NtpServers, g.OobIpConfig, g.OrgId, g.PathPreferences, g.PortConfig, g.RouterId, g.RoutingPolicies, g.ServicePolicies, g.SnmpConfig, g.TunnelConfigs, g.TunnelProviderOptions, g.Type, g.UrlFilteringDenyMsg, g.VrfConfig, g.VrfInstances, g.SsrAdditionalConfigCmds, g.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for GatewayTemplate.
@@ -98,7 +102,7 @@ func (g GatewayTemplate) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(g.AdditionalProperties,
-		"additional_config_cmds", "bgp_config", "created_time", "dhcpd_config", "dnsOverride", "dns_servers", "dns_suffix", "extra_routes", "extra_routes6", "gateway_matching", "gateway_mgmt", "id", "idp_profiles", "ip_configs", "mnha_config", "modified_time", "name", "networks", "ntpOverride", "ntp_servers", "oob_ip_config", "org_id", "path_preferences", "port_config", "router_id", "routing_policies", "service_policies", "tunnel_configs", "tunnel_provider_options", "type", "url_filtering_deny_msg", "vrf_config", "vrf_instances", "ssr_additional_config_cmds"); err != nil {
+		"additional_config_cmds", "bgp_config", "created_time", "dhcpd_config", "dnsOverride", "dns_servers", "dns_suffix", "enable_zone_based_policies", "extra_routes", "extra_routes6", "gateway_matching", "gateway_mgmt", "id", "idp_profiles", "ip_configs", "mnha_config", "modified_time", "name", "networks", "ntpOverride", "ntp_servers", "oob_ip_config", "org_id", "path_preferences", "port_config", "router_id", "routing_policies", "service_policies", "snmp_config", "tunnel_configs", "tunnel_provider_options", "type", "url_filtering_deny_msg", "vrf_config", "vrf_instances", "ssr_additional_config_cmds"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(g.toMap())
@@ -128,6 +132,9 @@ func (g GatewayTemplate) toMap() map[string]any {
 	}
 	if g.DnsSuffix != nil {
 		structMap["dns_suffix"] = g.DnsSuffix
+	}
+	if g.EnableZoneBasedPolicies != nil {
+		structMap["enable_zone_based_policies"] = g.EnableZoneBasedPolicies
 	}
 	if g.ExtraRoutes != nil {
 		structMap["extra_routes"] = g.ExtraRoutes
@@ -187,6 +194,9 @@ func (g GatewayTemplate) toMap() map[string]any {
 	if g.ServicePolicies != nil {
 		structMap["service_policies"] = g.ServicePolicies
 	}
+	if g.SnmpConfig != nil {
+		structMap["snmp_config"] = g.SnmpConfig.toMap()
+	}
 	if g.TunnelConfigs != nil {
 		structMap["tunnel_configs"] = g.TunnelConfigs
 	}
@@ -223,7 +233,7 @@ func (g *GatewayTemplate) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "additional_config_cmds", "bgp_config", "created_time", "dhcpd_config", "dnsOverride", "dns_servers", "dns_suffix", "extra_routes", "extra_routes6", "gateway_matching", "gateway_mgmt", "id", "idp_profiles", "ip_configs", "mnha_config", "modified_time", "name", "networks", "ntpOverride", "ntp_servers", "oob_ip_config", "org_id", "path_preferences", "port_config", "router_id", "routing_policies", "service_policies", "tunnel_configs", "tunnel_provider_options", "type", "url_filtering_deny_msg", "vrf_config", "vrf_instances", "ssr_additional_config_cmds")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "additional_config_cmds", "bgp_config", "created_time", "dhcpd_config", "dnsOverride", "dns_servers", "dns_suffix", "enable_zone_based_policies", "extra_routes", "extra_routes6", "gateway_matching", "gateway_mgmt", "id", "idp_profiles", "ip_configs", "mnha_config", "modified_time", "name", "networks", "ntpOverride", "ntp_servers", "oob_ip_config", "org_id", "path_preferences", "port_config", "router_id", "routing_policies", "service_policies", "snmp_config", "tunnel_configs", "tunnel_provider_options", "type", "url_filtering_deny_msg", "vrf_config", "vrf_instances", "ssr_additional_config_cmds")
 	if err != nil {
 		return err
 	}
@@ -236,6 +246,7 @@ func (g *GatewayTemplate) UnmarshalJSON(input []byte) error {
 	g.DnsOverride = temp.DnsOverride
 	g.DnsServers = temp.DnsServers
 	g.DnsSuffix = temp.DnsSuffix
+	g.EnableZoneBasedPolicies = temp.EnableZoneBasedPolicies
 	g.ExtraRoutes = temp.ExtraRoutes
 	g.ExtraRoutes6 = temp.ExtraRoutes6
 	g.GatewayMatching = temp.GatewayMatching
@@ -256,6 +267,7 @@ func (g *GatewayTemplate) UnmarshalJSON(input []byte) error {
 	g.RouterId = temp.RouterId
 	g.RoutingPolicies = temp.RoutingPolicies
 	g.ServicePolicies = temp.ServicePolicies
+	g.SnmpConfig = temp.SnmpConfig
 	g.TunnelConfigs = temp.TunnelConfigs
 	g.TunnelProviderOptions = temp.TunnelProviderOptions
 	g.Type = temp.Type
@@ -275,6 +287,7 @@ type tempGatewayTemplate struct {
 	DnsOverride             *bool                              `json:"dnsOverride,omitempty"`
 	DnsServers              []string                           `json:"dns_servers,omitempty"`
 	DnsSuffix               []string                           `json:"dns_suffix,omitempty"`
+	EnableZoneBasedPolicies *bool                              `json:"enable_zone_based_policies,omitempty"`
 	ExtraRoutes             map[string]GatewayExtraRoute       `json:"extra_routes,omitempty"`
 	ExtraRoutes6            map[string]GatewayExtraRoute6      `json:"extra_routes6,omitempty"`
 	GatewayMatching         *GatewayMatching                   `json:"gateway_matching,omitempty"`
@@ -295,6 +308,7 @@ type tempGatewayTemplate struct {
 	RouterId                *string                            `json:"router_id,omitempty"`
 	RoutingPolicies         map[string]GwRoutingPolicy         `json:"routing_policies,omitempty"`
 	ServicePolicies         []ServicePolicy                    `json:"service_policies,omitempty"`
+	SnmpConfig              *SnmpConfig                        `json:"snmp_config,omitempty"`
 	TunnelConfigs           map[string]TunnelConfig            `json:"tunnel_configs,omitempty"`
 	TunnelProviderOptions   *TunnelProviderOptions             `json:"tunnel_provider_options,omitempty"`
 	Type                    *GatewayTemplateTypeEnum           `json:"type,omitempty"`

@@ -40,6 +40,7 @@ func (s *SitesDevicesWANCluster) DeleteSiteDeviceHaCluster(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -73,6 +74,7 @@ func (s *SitesDevicesWANCluster) GetSiteDeviceHaClusterNode(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -228,6 +230,7 @@ func (s *SitesDevicesWANCluster) CreateSiteDeviceHaCluster(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

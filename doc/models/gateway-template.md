@@ -20,6 +20,7 @@ Gateway Template is applied to a site for gateway(s) in a site.
 | `DnsOverride` | `*bool` | Optional | Whether DNS server and suffix settings in this template override inherited values<br><br>**Default**: `false` |
 | `DnsServers` | `[]string` | Optional | Global dns settings. To keep compatibility, dns settings in `ip_config` and `oob_ip_config` will overwrite this setting |
 | `DnsSuffix` | `[]string` | Optional | Global dns settings. To keep compatibility, dns settings in `ip_config` and `oob_ip_config` will overwrite this setting |
+| `EnableZoneBasedPolicies` | `*bool` | Optional | SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy<br><br>**Default**: `false` |
 | `ExtraRoutes` | [`map[string]models.GatewayExtraRoute`](../../doc/models/gateway-extra-route.md) | Optional | Property key is the destination CIDR (e.g. "10.0.0.0/8"), the destination Network name or a variable (e.g. "{{myvar}}") |
 | `ExtraRoutes6` | [`map[string]models.GatewayExtraRoute6`](../../doc/models/gateway-extra-route-6.md) | Optional | Property key is the destination CIDR (e.g. "2a02:1234:420a:10c9::/64"), the destination Network name or a variable (e.g. "{{myvar}}") |
 | `GatewayMatching` | [`*models.GatewayMatching`](../../doc/models/gateway-matching.md) | Optional | Gateway matching configuration used to apply gateway-specific settings |
@@ -40,6 +41,7 @@ Gateway Template is applied to a site for gateway(s) in a site.
 | `RouterId` | `*string` | Optional | Auto assigned if not set |
 | `RoutingPolicies` | [`map[string]models.GwRoutingPolicy`](../../doc/models/gw-routing-policy.md) | Optional | Property key is the routing policy name |
 | `ServicePolicies` | [`[]models.ServicePolicy`](../../doc/models/service-policy.md) | Optional | Service policies returned by derived site configuration |
+| `SnmpConfig` | [`*models.SnmpConfig`](../../doc/models/snmp-config.md) | Optional | SNMP configuration for managed network devices |
 | `TunnelConfigs` | [`map[string]models.TunnelConfig`](../../doc/models/tunnel-config.md) | Optional | Property key is the tunnel name |
 | `TunnelProviderOptions` | [`*models.TunnelProviderOptions`](../../doc/models/tunnel-provider-options.md) | Optional | Provider-specific options for gateway tunnel auto provisioning |
 | `Type` | [`*models.GatewayTemplateTypeEnum`](../../doc/models/gateway-template-type-enum.md) | Optional | Gateway template deployment type. enum: `spoke`, `standalone`<br><br>**Default**: `"standalone"` |
@@ -97,6 +99,7 @@ func main() {
             },
         }),
         DnsOverride:             models.ToPointer(false),
+        EnableZoneBasedPolicies: models.ToPointer(false),
         ExtraRoutes6:            map[string]models.GatewayExtraRoute6{
             "2a02:1234:420a:10c9::/64": models.GatewayExtraRoute6{
                 Via:                  models.ToPointer("2a02:1234:200a::100"),

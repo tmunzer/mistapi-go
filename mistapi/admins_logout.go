@@ -35,6 +35,7 @@ func (a *AdminsLogout) Logout(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

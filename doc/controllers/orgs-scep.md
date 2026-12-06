@@ -32,7 +32,7 @@ DisableOrgMistScep(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -118,7 +118,7 @@ GetOrgMistScep(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -212,7 +212,7 @@ ListOrgIssuedClientCertificates(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -225,7 +225,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `deviceId` | `*string` | Query, Optional | Filter by device identifier associated with the certificate. Accepts multiple comma-separated values. |
 | `expireTime` | `*int` | Query, Optional | Filter by certificate expiry time, in epoch seconds |
 | `createdTime` | `*int` | Query, Optional | Filter by certificate issuance time, in epoch seconds |
-| `limit` | `*int` | Query, Optional | Maximum number of results to return per page<br><br>**Default**: `100`<br><br>**Constraints**: `>= 0` |
+| `limit` | `*int` | Query, Optional | Maximum number of results to return (default: 100, max: 1000)<br><br>**Default**: `100`<br><br>**Constraints**: `>= 0`, `<= 1000` |
 | `page` | `*int` | Query, Optional | Select the page number to return when using page-based pagination; starts at `1`<br><br>**Default**: `1`<br><br>**Constraints**: `>= 1` |
 
 ## Response Type
@@ -272,6 +272,7 @@ if err != nil {
 
 ```json
 {
+  "end": 1748314800,
   "limit": 100,
   "page": 1,
   "results": [
@@ -283,7 +284,9 @@ if err != nil {
       "expire_time": 1718921115,
       "serial_number": "13 00 13 03 23 EE D5 84 01"
     }
-  ]
+  ],
+  "start": 1748228400,
+  "total": 1
 }
 ```
 
@@ -313,7 +316,7 @@ RevokeOrgIssuedClientCertificates(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -394,14 +397,14 @@ SearchOrgScepEvents(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `orgId` | `uuid.UUID` | Template, Required | - |
-| `mType` | [`*models.OrgScepEventsSearchTypeEnum`](../../doc/models/org-scep-events-search-type-enum.md) | Query, Optional | Filter by event type. enum: `failure`, `success` |
+| `mType` | [`*models.OrgScepEventsSearchTypeEnum`](../../doc/models/org-scep-events-search-type-enum.md) | Query, Optional | Filter by event type. `failure`: PKI operation failed (e.g. invalid CN, invalid/expired challenge, CA rejection). `success`: PKI operation succeeded, certificate issued successfully. enum: `failure`, `success` |
 | `certProvider` | `*string` | Query, Optional | Filter by the MDM or certificate provider that triggered the operation |
 | `commonName` | `*string` | Query, Optional | Partial match against the certificate common name, such as a user UPN |
 | `deviceId` | `*uuid.UUID` | Query, Optional | Filter by the device identifier associated with the SCEP operation |
@@ -526,7 +529,7 @@ UpdateOrgMistScep(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

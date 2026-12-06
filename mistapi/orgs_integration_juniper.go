@@ -44,6 +44,7 @@ func (o *OrgsIntegrationJuniper) LinkOrgToJuniperJuniperAccount(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -88,6 +89,7 @@ func (o *OrgsIntegrationJuniper) UnlinkOrgFromJuniperCustomerId(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

@@ -17,10 +17,12 @@ func TestSitesStatsOspfTestCountSiteOspfStats(t *testing.T) {
 		t.Error(errUUID)
 	}
 
+	state := "Full"
+
 	limit := int(100)
 	sort := "timestamp"
 
-	apiResponse, err := sitesStatsOspf.CountSiteOspfStats(ctx, siteId, nil, nil, nil, &limit, &sort, nil)
+	apiResponse, err := sitesStatsOspf.CountSiteOspfStats(ctx, siteId, nil, &state, nil, nil, &limit, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -41,10 +43,12 @@ func TestSitesStatsOspfTestCountSiteOspfStats1(t *testing.T) {
 		t.Error(errUUID)
 	}
 
+	state := "Full"
+
 	limit := int(100)
 	sort := "timestamp"
 
-	apiResponse, err := sitesStatsOspf.CountSiteOspfStats(ctx, siteId, nil, nil, nil, &limit, &sort, nil)
+	apiResponse, err := sitesStatsOspf.CountSiteOspfStats(ctx, siteId, nil, &state, nil, nil, &limit, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

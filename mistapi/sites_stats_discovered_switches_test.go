@@ -71,11 +71,11 @@ func TestSitesStatsDiscoveredSwitchesTestCountSiteDiscoveredSwitches(t *testing.
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-	distinct := models.SiteDiscoveredSwitchesCountDistinctEnum("system_name")
+	distinct := models.SiteDiscoveredSwitchesCountDistinctEnum("hostname")
 
 	duration := "1d"
 	limit := int(100)
-	apiResponse, err := sitesStatsDiscoveredSwitches.CountSiteDiscoveredSwitches(ctx, siteId, &distinct, nil, nil, &duration, &limit)
+	apiResponse, err := sitesStatsDiscoveredSwitches.CountSiteDiscoveredSwitches(ctx, siteId, &distinct, nil, nil, nil, &duration, &limit)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -95,11 +95,11 @@ func TestSitesStatsDiscoveredSwitchesTestCountSiteDiscoveredSwitches1(t *testing
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-	distinct := models.SiteDiscoveredSwitchesCountDistinctEnum("system_name")
+	distinct := models.SiteDiscoveredSwitchesCountDistinctEnum("hostname")
 
 	duration := "1d"
 	limit := int(100)
-	apiResponse, err := sitesStatsDiscoveredSwitches.CountSiteDiscoveredSwitches(ctx, siteId, &distinct, nil, nil, &duration, &limit)
+	apiResponse, err := sitesStatsDiscoveredSwitches.CountSiteDiscoveredSwitches(ctx, siteId, &distinct, nil, nil, nil, &duration, &limit)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -169,12 +169,13 @@ func TestSitesStatsDiscoveredSwitchesTestSearchSiteDiscoveredSwitches(t *testing
 	vendor := "Cisco"
 	model := "WS-C3850-24P"
 	version := "1.0.0"
+
 	limit := int(100)
 
 	duration := "1d"
 	sort := "timestamp"
 
-	apiResponse, err := sitesStatsDiscoveredSwitches.SearchSiteDiscoveredSwitches(ctx, siteId, &adopted, &systemName, &hostname, &vendor, &model, &version, &limit, nil, nil, &duration, &sort, nil)
+	apiResponse, err := sitesStatsDiscoveredSwitches.SearchSiteDiscoveredSwitches(ctx, siteId, &adopted, &systemName, &hostname, &vendor, &model, &version, nil, &limit, nil, nil, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -183,7 +184,7 @@ func TestSitesStatsDiscoveredSwitchesTestSearchSiteDiscoveredSwitches(t *testing
 		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"end":1604496474.8978634,"limit":1000,"results":[{"aps":[{"hostname":"ap41nearlab","inactive_wired_vlans":[],"mac":"5c5b352e2001","poe_status":true,"when":"2019-06-13T19:53:16.870+0000"}],"mgmt_addr":"10.1.1.1","model":"EX2300-C-12P","org_id":"6748cfa6-4e12-11e6-9188-0242ac110007","site_id":"67970e46-4e12-11e6-9188-0242ac110007","system_desc":"Juniper Networks, Inc. ex2300-c-12p Ethernet Switch, kernel JUNOS 18.2R2.6, Build date: 2018-12-07 13:19:04 UTC Copyright (c) 1996-2018 Juniper Networks, Inc.","system_name":"mist-lab-ex2300c","timestamp":1560457177.037,"vendor":"Juniper Networks","version":"18.2R2.6"}],"start":1604410074.8978484,"total":1}`
+	expected := `{"end":1604496474.8978634,"limit":1000,"results":[{"aps":[{"hostname":"ap41nearlab","inactive_wired_vlans":[],"mac":"5c5b352e2001","poe_status":true,"when":"2019-06-13T19:53:16.870+0000"}],"device_type":"switch","hostname":"mist-lab-ex2300c","mgmt_addr":"10.1.1.1","model":"EX2300-C-12P","org_id":"6748cfa6-4e12-11e6-9188-0242ac110007","site_id":"67970e46-4e12-11e6-9188-0242ac110007","system_desc":"Juniper Networks, Inc. ex2300-c-12p Ethernet Switch, kernel JUNOS 18.2R2.6, Build date: 2018-12-07 13:19:04 UTC Copyright (c) 1996-2018 Juniper Networks, Inc.","system_name":"mist-lab-ex2300c","timestamp":1560457177.037,"vendor":"Juniper Networks","version":"18.2R2.6"}],"start":1604410074.8978484,"total":1}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
 
@@ -200,12 +201,13 @@ func TestSitesStatsDiscoveredSwitchesTestSearchSiteDiscoveredSwitches1(t *testin
 	vendor := "Cisco"
 	model := "WS-C3850-24P"
 	version := "1.0.0"
+
 	limit := int(100)
 
 	duration := "1d"
 	sort := "timestamp"
 
-	apiResponse, err := sitesStatsDiscoveredSwitches.SearchSiteDiscoveredSwitches(ctx, siteId, &adopted, &systemName, &hostname, &vendor, &model, &version, &limit, nil, nil, &duration, &sort, nil)
+	apiResponse, err := sitesStatsDiscoveredSwitches.SearchSiteDiscoveredSwitches(ctx, siteId, &adopted, &systemName, &hostname, &vendor, &model, &version, nil, &limit, nil, nil, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -214,6 +216,6 @@ func TestSitesStatsDiscoveredSwitchesTestSearchSiteDiscoveredSwitches1(t *testin
 		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
 	}
 	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
-	expected := `{"end":1604496474.8978634,"limit":1000,"results":[{"aps":[{"hostname":"ap41nearlab","inactive_wired_vlans":[],"mac":"5c5b352e2001","poe_status":true,"when":"2019-06-13T19:53:16.870+0000"}],"mgmt_addr":"10.1.1.1","model":"EX2300-C-12P","org_id":"6748cfa6-4e12-11e6-9188-0242ac110007","site_id":"67970e46-4e12-11e6-9188-0242ac110007","system_desc":"Juniper Networks, Inc. ex2300-c-12p Ethernet Switch, kernel JUNOS 18.2R2.6, Build date: 2018-12-07 13:19:04 UTC Copyright (c) 1996-2018 Juniper Networks, Inc.","system_name":"mist-lab-ex2300c","timestamp":1560457177.037,"vendor":"Juniper Networks","version":"18.2R2.6"}],"start":1604410074.8978484,"total":1}`
+	expected := `{"end":1604496474.8978634,"limit":1000,"results":[{"aps":[{"hostname":"ap41nearlab","inactive_wired_vlans":[],"mac":"5c5b352e2001","poe_status":true,"when":"2019-06-13T19:53:16.870+0000"}],"device_type":"switch","hostname":"mist-lab-ex2300c","mgmt_addr":"10.1.1.1","model":"EX2300-C-12P","org_id":"6748cfa6-4e12-11e6-9188-0242ac110007","site_id":"67970e46-4e12-11e6-9188-0242ac110007","system_desc":"Juniper Networks, Inc. ex2300-c-12p Ethernet Switch, kernel JUNOS 18.2R2.6, Build date: 2018-12-07 13:19:04 UTC Copyright (c) 1996-2018 Juniper Networks, Inc.","system_name":"mist-lab-ex2300c","timestamp":1560457177.037,"vendor":"Juniper Networks","version":"18.2R2.6"}],"start":1604410074.8978484,"total":1}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }

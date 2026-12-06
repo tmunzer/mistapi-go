@@ -22,9 +22,14 @@ Organization API token with scoped privileges
 | `Key` | `*string` | Optional, Read-only | Token secret key. The full API Token is only returned when the API token is created and can only be partially retrieved afterward |
 | `LastUsed` | `models.Optional[float64]` | Optional, Read-only | Epoch timestamp when the token was last used, or null if it has not been used |
 | `Name` | `string` | Required | Display name of the organization API token |
+| `OauthClientId` | `*string` | Optional, Read-only | Composite OAuth2 `client_id` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauth_enabled`==`true` |
+| `OauthEnabled` | `*bool` | Optional | Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauth_client_id` to use as the OAuth2 `client_id`, and the token `key` is the `client_secret`<br><br>**Default**: `false` |
+| `OauthPkceRequired` | `*bool` | Optional | Require PKCE (`code_challenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs<br><br>**Default**: `false` |
+| `OauthRedirectUris` | `[]string` | Optional | Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed |
+| `OauthTtl` | `*int` | Optional | Access token TTL in seconds when the token is used as an OAuth2 client<br><br>**Default**: `3600`<br><br>**Constraints**: `<= 86400` |
 | `OrgId` | `*uuid.UUID` | Optional, Read-only | Unique identifier of a Mist organization |
 | `Privileges` | [`[]models.PrivilegeOrg`](../../doc/models/privilege-org.md) | Optional | List of privileges the token has on the orgs/sites<br><br>**Constraints**: *Minimum Items*: `1`, *Maximum Items*: `10`, *Unique Items Required* |
-| `SrcIps` | `[]string` | Optional | List of allowed IP addresses from where the token can be used from. At most 10 IP addresses can be specified, cannot be changed once the API Token is created. |
+| `SrcIps` | `[]string` | Optional | List of allowed IP addresses from where the token can be used from. At most 10 IP addresses can be specified. |
 | `AdditionalProperties` | `map[string]interface{}` | Optional | - |
 
 ## Example
@@ -44,6 +49,13 @@ func main() {
         Key:                  models.ToPointer("1qkb...QQCL"),
         LastUsed:             models.NewOptional(models.ToPointer(float64(1690115110))),
         Name:                 "org_token_xyz",
+        OauthClientId:        models.ToPointer("bc411cd9-0d1b-4713-94df-eee8617758ed.7cc917df-630a-1508-1889-e18028052dde"),
+        OauthEnabled:         models.ToPointer(false),
+        OauthPkceRequired:    models.ToPointer(false),
+        OauthRedirectUris:    []string{
+            "https://acme.service-now.com/oauth/callback",
+        },
+        OauthTtl:             models.ToPointer(3600),
         OrgId:                models.ToPointer(uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61")),
         Privileges:           []models.PrivilegeOrg{
             models.PrivilegeOrg{

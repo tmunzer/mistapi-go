@@ -16,6 +16,8 @@ import (
 type SwitchMatchingRule struct {
 	// additional CLI commands to append to the generated Junos config. **Note**: no check is done
 	AdditionalConfigCmds []string `json:"additional_config_cmds,omitempty"`
+	// AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+	AoscxInternalVlanRange *string `json:"aoscx_internal_vlan_range,omitempty"`
 	// Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
 	DefaultPortUsage *string `json:"default_port_usage,omitempty"`
 	// In-Band Management interface configuration
@@ -39,8 +41,8 @@ type SwitchMatchingRule struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s SwitchMatchingRule) String() string {
 	return fmt.Sprintf(
-		"SwitchMatchingRule[AdditionalConfigCmds=%v, DefaultPortUsage=%v, IpConfig=%v, Name=%v, OobIpConfig=%v, PortConfig=%v, PortMirroring=%v, StpConfig=%v, SwitchMgmt=%v, AdditionalProperties=%v]",
-		s.AdditionalConfigCmds, s.DefaultPortUsage, s.IpConfig, s.Name, s.OobIpConfig, s.PortConfig, s.PortMirroring, s.StpConfig, s.SwitchMgmt, s.AdditionalProperties)
+		"SwitchMatchingRule[AdditionalConfigCmds=%v, AoscxInternalVlanRange=%v, DefaultPortUsage=%v, IpConfig=%v, Name=%v, OobIpConfig=%v, PortConfig=%v, PortMirroring=%v, StpConfig=%v, SwitchMgmt=%v, AdditionalProperties=%v]",
+		s.AdditionalConfigCmds, s.AoscxInternalVlanRange, s.DefaultPortUsage, s.IpConfig, s.Name, s.OobIpConfig, s.PortConfig, s.PortMirroring, s.StpConfig, s.SwitchMgmt, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for SwitchMatchingRule.
@@ -49,7 +51,7 @@ func (s SwitchMatchingRule) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"additional_config_cmds", "default_port_usage", "ip_config", "name", "oob_ip_config", "port_config", "port_mirroring", "stp_config", "switch_mgmt"); err != nil {
+		"additional_config_cmds", "aoscx_internal_vlan_range", "default_port_usage", "ip_config", "name", "oob_ip_config", "port_config", "port_mirroring", "stp_config", "switch_mgmt"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -61,6 +63,9 @@ func (s SwitchMatchingRule) toMap() map[string]any {
 	MergeAdditionalProperties(structMap, s.AdditionalProperties)
 	if s.AdditionalConfigCmds != nil {
 		structMap["additional_config_cmds"] = s.AdditionalConfigCmds
+	}
+	if s.AoscxInternalVlanRange != nil {
+		structMap["aoscx_internal_vlan_range"] = s.AoscxInternalVlanRange
 	}
 	if s.DefaultPortUsage != nil {
 		structMap["default_port_usage"] = s.DefaultPortUsage
@@ -97,13 +102,14 @@ func (s *SwitchMatchingRule) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[string](input, "additional_config_cmds", "default_port_usage", "ip_config", "name", "oob_ip_config", "port_config", "port_mirroring", "stp_config", "switch_mgmt")
+	additionalProperties, err := ExtractAdditionalProperties[string](input, "additional_config_cmds", "aoscx_internal_vlan_range", "default_port_usage", "ip_config", "name", "oob_ip_config", "port_config", "port_mirroring", "stp_config", "switch_mgmt")
 	if err != nil {
 		return err
 	}
 	s.AdditionalProperties = additionalProperties
 
 	s.AdditionalConfigCmds = temp.AdditionalConfigCmds
+	s.AoscxInternalVlanRange = temp.AoscxInternalVlanRange
 	s.DefaultPortUsage = temp.DefaultPortUsage
 	s.IpConfig = temp.IpConfig
 	s.Name = temp.Name
@@ -117,13 +123,14 @@ func (s *SwitchMatchingRule) UnmarshalJSON(input []byte) error {
 
 // tempSwitchMatchingRule is a temporary struct used for validating the fields of SwitchMatchingRule.
 type tempSwitchMatchingRule struct {
-	AdditionalConfigCmds []string                               `json:"additional_config_cmds,omitempty"`
-	DefaultPortUsage     *string                                `json:"default_port_usage,omitempty"`
-	IpConfig             *SwitchMatchingRuleIpConfig            `json:"ip_config,omitempty"`
-	Name                 *string                                `json:"name,omitempty"`
-	OobIpConfig          *SwitchMatchingRuleOobIpConfig         `json:"oob_ip_config,omitempty"`
-	PortConfig           map[string]JunosPortConfig             `json:"port_config,omitempty"`
-	PortMirroring        map[string]SwitchPortMirroringProperty `json:"port_mirroring,omitempty"`
-	StpConfig            *SwitchStpConfig                       `json:"stp_config,omitempty"`
-	SwitchMgmt           *SwitchMgmt                            `json:"switch_mgmt,omitempty"`
+	AdditionalConfigCmds   []string                               `json:"additional_config_cmds,omitempty"`
+	AoscxInternalVlanRange *string                                `json:"aoscx_internal_vlan_range,omitempty"`
+	DefaultPortUsage       *string                                `json:"default_port_usage,omitempty"`
+	IpConfig               *SwitchMatchingRuleIpConfig            `json:"ip_config,omitempty"`
+	Name                   *string                                `json:"name,omitempty"`
+	OobIpConfig            *SwitchMatchingRuleOobIpConfig         `json:"oob_ip_config,omitempty"`
+	PortConfig             map[string]JunosPortConfig             `json:"port_config,omitempty"`
+	PortMirroring          map[string]SwitchPortMirroringProperty `json:"port_mirroring,omitempty"`
+	StpConfig              *SwitchStpConfig                       `json:"stp_config,omitempty"`
+	SwitchMgmt             *SwitchMgmt                            `json:"switch_mgmt,omitempty"`
 }

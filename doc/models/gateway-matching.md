@@ -31,6 +31,27 @@ func main() {
                 AdditionalConfigCmds: []string{
                     "additional_config_cmds8",
                 },
+                IpConfigs:            map[string]models.GatewayIpConfigProperty{
+                    "key0": models.GatewayIpConfigProperty{
+                        Ip:                   models.ToPointer("ip6"),
+                        Ip6:                  models.ToPointer("ip62"),
+                        Netmask:              models.ToPointer("netmask2"),
+                        Netmask6:             models.ToPointer("netmask68"),
+                        SecondaryIps:         []string{
+                            "secondary_ips0",
+                        },
+                    },
+                    "key1": models.GatewayIpConfigProperty{
+                        Ip:                   models.ToPointer("ip6"),
+                        Ip6:                  models.ToPointer("ip62"),
+                        Netmask:              models.ToPointer("netmask2"),
+                        Netmask6:             models.ToPointer("netmask68"),
+                        SecondaryIps:         []string{
+                            "secondary_ips0",
+                        },
+                    },
+                },
+                MatchNode:            models.ToPointer(models.HaClusterNodeEnum_NODE0),
                 Name:                 models.ToPointer("name8"),
                 PortConfig:           map[string]models.GatewayPortConfig{
                     "key0": models.GatewayPortConfig{
@@ -39,7 +60,7 @@ func main() {
                         AeLacpForceUp:          models.ToPointer(false),
                         Aggregated:             models.ToPointer(false),
                         Critical:               models.ToPointer(false),
-                        Usage:                  models.GatewayPortUsageEnum_LAN,
+                        Usage:                  models.GatewayPortUsageEnum_HADATA,
                     },
                     "key1": models.GatewayPortConfig{
                         AeDisableLacp:          models.ToPointer(false),
@@ -47,7 +68,7 @@ func main() {
                         AeLacpForceUp:          models.ToPointer(false),
                         Aggregated:             models.ToPointer(false),
                         Critical:               models.ToPointer(false),
-                        Usage:                  models.GatewayPortUsageEnum_LAN,
+                        Usage:                  models.GatewayPortUsageEnum_HADATA,
                     },
                 },
                 AdditionalProperties: map[string]string{

@@ -16,9 +16,11 @@ import (
 // * client: created manually (e.g. on wireless client table, when they spot a device of interest, they can create a wxlan tag for it
 // * resource: created automatically when we discover a network resource
 // * subnet: create automatically when a subnet is discovered
+// * gbp_resource: a GBP-tagged local wireless peer, used only in `dst_allow_wxtags` / `dst_deny_wxtags` for local-peer segmentation on the AP. `gbp_tags` lists the peer tags (1-65535), empty/omitted matches any local peer. Optional `specs` narrow the peer flow by protocol / subnet / port (same form as the `spec` type)
 // * match:
 // * wlan_id, ap_id: values are a list of Wlan / Device ids
 // * client_mac: values are a list of MAC addresses
+// * gbp_tag: matches the Group Based Policy tag assigned to the client (received from RADIUS), values are a list of GBP tag numbers (1-65535). Used as a source match (in `src_wxtags`) for local-peer segmentation on the AP, it matches the client's own tag. To match a local wireless peer on the resource side, use a `gbp_resource` tag in `dst_allow_wxtags` / `dst_deny_wxtags`
 // * radius_group: this is a smart tag that matches RADIUS-Filter-ID, Airespace-ACL-Name (VendorID=14179, VendorType=6) / Aruba-User-Role (VendorID=14823, VendorType=1)
 // * radius_username: this matches the ATTR-User-Name(1)
 // * radius_class: the matches the ATTR-Class(25)
@@ -29,13 +31,15 @@ type WxlanTag struct {
 	CreatedTime *float64 `json:"created_time,omitempty"`
 	// Whether this WxLAN tag is scoped to a site
 	ForSite *bool `json:"for_site,omitempty"`
+	// GBP tag numbers (1-65535) of the peer to match when `type`==`gbp_resource`. Empty/omitted matches any local peer
+	GbpTags []int `json:"gbp_tags,omitempty"`
 	// Unique ID of the object instance in the Mist Organization
 	Id *uuid.UUID `json:"id,omitempty"`
 	// Most recent IP addresses observed for a WxLAN tag
 	LastIps []string `json:"last_ips,omitempty"`
 	// If `type`==`client`, Client MAC address
 	Mac Optional[string] `json:"mac"`
-	// required if `type`==`match`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`
+	// required if `type`==`match`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`
 	Match *WxlanTagMatchEnum `json:"match,omitempty"`
 	// When the object has been modified for the last time, in epoch
 	ModifiedTime *float64 `json:"modified_time,omitempty"`
@@ -51,17 +55,18 @@ type WxlanTag struct {
 	Services []string `json:"services,omitempty"`
 	// Unique identifier of a Mist site
 	SiteId *uuid.UUID `json:"site_id,omitempty"`
-	// Traffic match specifications used when `type`==`spec`
+	// Traffic match specifications used when `type`==`spec` or `type`==`gbp_resource`. For `gbp_resource`, optional, narrows the peer flow (empty means any protocol / peer subnet / port)
 	Specs []WxlanTagSpec `json:"specs,omitempty"`
 	// CIDR subnet associated with this WxLAN tag when `type`==`subnet`
 	Subnet *string `json:"subnet,omitempty"`
-	// enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`
+	// enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`
 	Type WxlanTagTypeEnum `json:"type"`
 	// Required if `type`==`match` and
 	// * `match`==`ap_id`: list of AP IDs
 	// * `match`==`app`: list of Application Names
 	// * `match`==`asset_mac`: list of Asset MAC addresses
 	// * `match`==`client_mac`: list of Client MAC addresses
+	// * `match`==`gbp_tag`: list of GBP tag numbers (1-65535) assigned to the client (received from RADIUS)
 	// * `match`==`hostname`: list of Resources Hostnames
 	// * `match`==`ip_range_subnet`: list of IP addresses and/or CIDRs
 	// * `match`==`psk_name`: list of PSK Names
@@ -85,8 +90,8 @@ type WxlanTag struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (w WxlanTag) String() string {
 	return fmt.Sprintf(
-		"WxlanTag[CreatedTime=%v, ForSite=%v, Id=%v, LastIps=%v, Mac=%v, Match=%v, ModifiedTime=%v, Name=%v, Op=%v, OrgId=%v, ResourceMac=%v, Services=%v, SiteId=%v, Specs=%v, Subnet=%v, Type=%v, Values=%v, VlanId=%v, AdditionalProperties=%v]",
-		w.CreatedTime, w.ForSite, w.Id, w.LastIps, w.Mac, w.Match, w.ModifiedTime, w.Name, w.Op, w.OrgId, w.ResourceMac, w.Services, w.SiteId, w.Specs, w.Subnet, w.Type, w.Values, w.VlanId, w.AdditionalProperties)
+		"WxlanTag[CreatedTime=%v, ForSite=%v, GbpTags=%v, Id=%v, LastIps=%v, Mac=%v, Match=%v, ModifiedTime=%v, Name=%v, Op=%v, OrgId=%v, ResourceMac=%v, Services=%v, SiteId=%v, Specs=%v, Subnet=%v, Type=%v, Values=%v, VlanId=%v, AdditionalProperties=%v]",
+		w.CreatedTime, w.ForSite, w.GbpTags, w.Id, w.LastIps, w.Mac, w.Match, w.ModifiedTime, w.Name, w.Op, w.OrgId, w.ResourceMac, w.Services, w.SiteId, w.Specs, w.Subnet, w.Type, w.Values, w.VlanId, w.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for WxlanTag.
@@ -95,7 +100,7 @@ func (w WxlanTag) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(w.AdditionalProperties,
-		"created_time", "for_site", "id", "last_ips", "mac", "match", "modified_time", "name", "op", "org_id", "resource_mac", "services", "site_id", "specs", "subnet", "type", "values", "vlan_id"); err != nil {
+		"created_time", "for_site", "gbp_tags", "id", "last_ips", "mac", "match", "modified_time", "name", "op", "org_id", "resource_mac", "services", "site_id", "specs", "subnet", "type", "values", "vlan_id"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(w.toMap())
@@ -110,6 +115,9 @@ func (w WxlanTag) toMap() map[string]any {
 	}
 	if w.ForSite != nil {
 		structMap["for_site"] = w.ForSite
+	}
+	if w.GbpTags != nil {
+		structMap["gbp_tags"] = w.GbpTags
 	}
 	if w.Id != nil {
 		structMap["id"] = w.Id
@@ -178,7 +186,7 @@ func (w *WxlanTag) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "created_time", "for_site", "id", "last_ips", "mac", "match", "modified_time", "name", "op", "org_id", "resource_mac", "services", "site_id", "specs", "subnet", "type", "values", "vlan_id")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "created_time", "for_site", "gbp_tags", "id", "last_ips", "mac", "match", "modified_time", "name", "op", "org_id", "resource_mac", "services", "site_id", "specs", "subnet", "type", "values", "vlan_id")
 	if err != nil {
 		return err
 	}
@@ -186,6 +194,7 @@ func (w *WxlanTag) UnmarshalJSON(input []byte) error {
 
 	w.CreatedTime = temp.CreatedTime
 	w.ForSite = temp.ForSite
+	w.GbpTags = temp.GbpTags
 	w.Id = temp.Id
 	w.LastIps = temp.LastIps
 	w.Mac = temp.Mac
@@ -209,6 +218,7 @@ func (w *WxlanTag) UnmarshalJSON(input []byte) error {
 type tempWxlanTag struct {
 	CreatedTime  *float64               `json:"created_time,omitempty"`
 	ForSite      *bool                  `json:"for_site,omitempty"`
+	GbpTags      []int                  `json:"gbp_tags,omitempty"`
 	Id           *uuid.UUID             `json:"id,omitempty"`
 	LastIps      []string               `json:"last_ips,omitempty"`
 	Mac          Optional[string]       `json:"mac"`

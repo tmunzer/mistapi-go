@@ -16,6 +16,7 @@ type Configuration struct {
 	httpConfiguration    HttpConfiguration
 	apiTokenCredentials  ApiTokenCredentials
 	csrfTokenCredentials CsrfTokenCredentials
+	oauth2Credentials    Oauth2Credentials
 	loggerConfiguration  LoggerConfiguration
 }
 
@@ -72,6 +73,13 @@ func WithCsrfTokenCredentials(csrfTokenCredentials CsrfTokenCredentials) Configu
 	}
 }
 
+// WithOauth2Credentials is an option that sets the Oauth2Credentials in the Configuration.
+func WithOauth2Credentials(oauth2Credentials Oauth2Credentials) ConfigurationOptions {
+	return func(c *Configuration) {
+		c.oauth2Credentials = oauth2Credentials
+	}
+}
+
 // WithLoggerConfiguration is an option that sets the LoggerConfiguration in the Configuration.
 func WithLoggerConfiguration(options ...LoggerOptions) ConfigurationOptions {
 	return func(c *Configuration) {
@@ -104,6 +112,11 @@ func (c Configuration) CsrfTokenCredentials() CsrfTokenCredentials {
 	return c.csrfTokenCredentials
 }
 
+// Oauth2Credentials returns the oauth2Credentials from the Configuration.
+func (c Configuration) Oauth2Credentials() Oauth2Credentials {
+	return c.oauth2Credentials
+}
+
 // CreateConfigurationFromEnvironment creates a new Configuration with default settings.
 // It also configures various Configuration options.
 func CreateConfigurationFromEnvironment(options ...ConfigurationOptions) Configuration {
@@ -124,6 +137,18 @@ func CreateConfigurationFromEnvironment(options ...ConfigurationOptions) Configu
 	xCSRFToken := os.Getenv("MISTAPI_X_CSRF_TOKEN")
 	if xCSRFToken != "" {
 		config.csrfTokenCredentials.xCSRFToken = xCSRFToken
+	}
+	oAuthClientId := os.Getenv("MISTAPI_O_AUTH_CLIENT_ID")
+	if oAuthClientId != "" {
+		config.oauth2Credentials.oAuthClientId = oAuthClientId
+	}
+	oAuthClientSecret := os.Getenv("MISTAPI_O_AUTH_CLIENT_SECRET")
+	if oAuthClientSecret != "" {
+		config.oauth2Credentials.oAuthClientSecret = oAuthClientSecret
+	}
+	oAuthRedirectUri := os.Getenv("MISTAPI_O_AUTH_REDIRECT_URI")
+	if oAuthRedirectUri != "" {
+		config.oauth2Credentials.oAuthRedirectUri = oAuthRedirectUri
 	}
 	for _, option := range options {
 		option(&config)

@@ -48,7 +48,7 @@ CountOrgDeviceEvents(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -171,7 +171,7 @@ CountOrgDeviceLastConfigs(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -289,7 +289,7 @@ CountOrgDevices(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -431,7 +431,7 @@ GetOrgJuniperDevicesCommand(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -513,7 +513,7 @@ ListOrgApsMacs(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -611,7 +611,7 @@ ListOrgDevices(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -693,7 +693,7 @@ ListOrgDevicesSummary(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -789,7 +789,7 @@ SearchOrgDeviceEvents(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -915,7 +915,7 @@ if err != nil {
 
 # Search Org Device Last Configs
 
-Search device config history records across the organization with filters for device type, MAC address, name, software version, certificate-expiry duration, and time range.
+Search device config history records across the organization with filters for device type, MAC address, name, software version, certificate expiry, time range, and device-type specific attributes (AP SSIDs, channels, radio MACs and WLANs, switch EVPN topology, networks and VRFs, gateway services, networks, policies, zones and IDP profiles).
 
 ```go
 SearchOrgDeviceLastConfigs(
@@ -926,6 +926,32 @@ SearchOrgDeviceLastConfigs(
     name *string,
     version *string,
     certExpiryDuration *string,
+    certExpiry *int,
+    ssids *string,
+    ssids6 *string,
+    ssids5 *string,
+    ssids24 *string,
+    channel5 *int,
+    channel6 *int,
+    channel24 *int,
+    radioMacs *string,
+    secpolicyViolated *bool,
+    wlanIds *string,
+    mErrors *string,
+    usesMxtunnel *bool,
+    evpntopoId *string,
+    evpntopoRole *string,
+    evpntopoType *string,
+    evpntopoAs *int,
+    networks *string,
+    vrfs *string,
+    services *string,
+    lanNetworks *string,
+    servicepolicies *string,
+    securityzones *string,
+    zones *string,
+    zonepolicies *string,
+    idpprofiles *string,
     start *string,
     end *string,
     limit *int,
@@ -938,7 +964,7 @@ SearchOrgDeviceLastConfigs(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -950,6 +976,32 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `name` | `*string` | Query, Optional | Filter results by name. Accepts multiple comma-separated values. |
 | `version` | `*string` | Query, Optional | Filter results by software version. Accepts multiple comma-separated values. |
 | `certExpiryDuration` | `*string` | Query, Optional | Duration for expiring cert queries (format: 2d/3h/172800 seconds) |
+| `certExpiry` | `*int` | Query, Optional | Filter results by certificate expiry, in epoch seconds. Can be used with `cert_expiry_duration`. Available for all device types: `ap`, `gateway`, `switch`, `mxedge` |
+| `ssids` | `*string` | Query, Optional | AP only. Filter results by WLAN SSID. Accepts multiple comma-separated values. |
+| `ssids6` | `*string` | Query, Optional | AP only. Filter results by 6 GHz WLAN SSID. Accepts multiple comma-separated values. |
+| `ssids5` | `*string` | Query, Optional | AP only. Filter results by 5 GHz WLAN SSID. Accepts multiple comma-separated values. |
+| `ssids24` | `*string` | Query, Optional | AP only. Filter results by 2.4 GHz WLAN SSID. Accepts multiple comma-separated values. |
+| `channel5` | `*int` | Query, Optional | AP only. Filter results by 5 GHz channel |
+| `channel6` | `*int` | Query, Optional | AP only. Filter results by 6 GHz channel |
+| `channel24` | `*int` | Query, Optional | AP only. Filter results by 2.4 GHz channel |
+| `radioMacs` | `*string` | Query, Optional | AP only. Filter results by radio MAC address. Accepts multiple comma-separated values. |
+| `secpolicyViolated` | `*bool` | Query, Optional | AP only. Filter results by whether the configuration violated a security policy |
+| `wlanIds` | `*string` | Query, Optional | AP only. Filter results by WLAN identifier. Accepts multiple comma-separated values. |
+| `mErrors` | `*string` | Query, Optional | AP only. Filter results by configuration error. Accepts multiple comma-separated values. |
+| `usesMxtunnel` | `*bool` | Query, Optional | AP only. Filter results by whether the AP uses a Mist Edge tunnel |
+| `evpntopoId` | `*string` | Query, Optional | Switch only. Filter results by EVPN topology identifier. Accepts multiple comma-separated values. |
+| `evpntopoRole` | `*string` | Query, Optional | Switch only. Filter results by EVPN topology role. Accepts multiple comma-separated values. |
+| `evpntopoType` | `*string` | Query, Optional | Switch only. Filter results by EVPN topology type. Accepts multiple comma-separated values. |
+| `evpntopoAs` | `*int` | Query, Optional | Switch only. Filter results by EVPN topology AS number |
+| `networks` | `*string` | Query, Optional | Switch and gateway only. Filter results by network name. Accepts multiple comma-separated values. |
+| `vrfs` | `*string` | Query, Optional | Switch only. Filter results by VRF name. Accepts multiple comma-separated values. |
+| `services` | `*string` | Query, Optional | Gateway only. Filter results by service. Accepts multiple comma-separated values. |
+| `lanNetworks` | `*string` | Query, Optional | Gateway only. Filter results by LAN network name. Accepts multiple comma-separated values. |
+| `servicepolicies` | `*string` | Query, Optional | Gateway only. Filter results by service policy. Accepts multiple comma-separated values. |
+| `securityzones` | `*string` | Query, Optional | Gateway only. Filter results by security zone. Accepts multiple comma-separated values. |
+| `zones` | `*string` | Query, Optional | Gateway only. Filter results by zone. Accepts multiple comma-separated values. |
+| `zonepolicies` | `*string` | Query, Optional | Gateway only. Filter results by zone policy. Accepts multiple comma-separated values. |
+| `idpprofiles` | `*string` | Query, Optional | Gateway only. Filter results by IDP profile. Accepts multiple comma-separated values. |
 | `start` | `*string` | Query, Optional | Lower bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d` or `-1w` |
 | `end` | `*string` | Query, Optional | Upper bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d`, `-2h`, or `now` |
 | `limit` | `*int` | Query, Optional | Maximum number of results to return per page<br><br>**Default**: `100`<br><br>**Constraints**: `>= 0` |
@@ -980,13 +1032,43 @@ version := "apfw-0.15.34615-noro-0a3c,apfw-0.15.34436-noro-d810"
 
 certExpiryDuration := "2d"
 
+certExpiry := 1711557441
+
+ssids := "corp,guest"
+
+ssids6 := "corp,guest"
+
+ssids5 := "corp,guest"
+
+ssids24 := "corp,guest"
+
+channel5 := 36
+
+channel6 := 5
+
+channel24 := 6
+
+radioMacs := "5c5b53010101,5c5b53020202"
+
+secpolicyViolated := false
+
+wlanIds := "00000000-0000-0000-0000-000000000001,00000000-0000-0000-0000-000000000002"
+
+usesMxtunnel := true
+
+evpntopoId := "00000000-0000-0000-0000-000000000001"
+
+evpntopoAs := 65000
+
+networks := "corp,guest"
+
 limit := 100
 
 duration := "10m"
 
 sort := "-site_id"
 
-apiResponse, err := orgsDevices.SearchOrgDeviceLastConfigs(ctx, orgId, &deviceType, &mac, &name, &version, &certExpiryDuration, nil, nil, &limit, &duration, &sort, nil)
+apiResponse, err := orgsDevices.SearchOrgDeviceLastConfigs(ctx, orgId, &deviceType, &mac, &name, &version, &certExpiryDuration, &certExpiry, &ssids, &ssids6, &ssids5, &ssids24, &channel5, &channel6, &channel24, &radioMacs, &secpolicyViolated, &wlanIds, nil, &usesMxtunnel, &evpntopoId, nil, nil, &evpntopoAs, &networks, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &limit, &duration, &sort, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -1145,7 +1227,7 @@ SearchOrgDevices(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

@@ -19,6 +19,7 @@ In addition it is possible to use the `port_config_overwrite` to overwrite some 
 | `AdditionalConfigCmds` | `[]string` | Optional | additional CLI commands to append to the generated Junos config. **Note**: no check is done |
 | `AggregateRoutes` | [`map[string]models.AggregateRoute`](../../doc/models/aggregate-route.md) | Optional | Property key is the destination subnet (e.g. "172.16.3.0/24") |
 | `AggregateRoutes6` | [`map[string]models.AggregateRoute`](../../doc/models/aggregate-route.md) | Optional | Property key is the destination subnet (e.g. "2a02:1234:420a:10c9::/64") |
+| `AoscxInternalVlanRange` | `*string` | Optional | AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only<br><br>**Constraints**: *Pattern*: `^(\d{1,4}-\d{1,4})?$` |
 | `BgpConfig` | [`map[string]models.SwitchBgpConfig`](../../doc/models/switch-bgp-config.md) | Optional | BGP routing configuration for this switch. Property key is the BGP session name |
 | `CreatedTime` | `*float64` | Optional, Read-only | When the object has been created, in epoch |
 | `DefaultPortUsage` | `*string` | Optional | Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior<br><br>**Default**: `"default"` |
@@ -72,7 +73,7 @@ In addition it is possible to use the `port_config_overwrite` to overwrite some 
 | `UseRouterIdAsSourceIp` | `*bool` | Optional | Whether to use it for snmp / syslog / tacplus / radius<br><br>**Default**: `false` |
 | `Vars` | `map[string]string` | Optional | Dictionary of name->value, the vars can then be used in Wlans. This can overwrite those from Site Vars |
 | `VirtualChassis` | [`*models.SwitchVirtualChassis`](../../doc/models/switch-virtual-chassis.md) | Optional | Required for preprovisioned Virtual Chassis |
-| `VrfConfig` | [`*models.VrfConfig`](../../doc/models/vrf-config.md) | Optional | VRF enablement settings applied when supported on the device |
+| `VrfConfig` | [`*models.SwitchVrfConfig`](../../doc/models/switch-vrf-config.md) | Optional | Device-level VRF settings for a switch |
 | `VrfInstances` | [`map[string]models.SwitchVrfInstance`](../../doc/models/switch-vrf-instance.md) | Optional | Property key is the network name |
 | `VrrpConfig` | [`*models.VrrpConfig`](../../doc/models/vrrp-config.md) | Optional | Junos VRRP configuration applied to a switch or switch profile |
 | `X` | `*float64` | Optional | Horizontal map position of the switch, in pixels |
@@ -91,7 +92,7 @@ import (
 
 func main() {
     deviceSwitch := models.DeviceSwitch{
-        AclPolicies:           []models.AclPolicy{
+        AclPolicies:            []models.AclPolicy{
             models.AclPolicy{
                 Actions:              []models.AclPolicyAction{
                     models.AclPolicyAction{
@@ -121,7 +122,7 @@ func main() {
                 },
             },
         },
-        AclTags:               map[string]models.AclTag{
+        AclTags:                map[string]models.AclTag{
             "key0": models.AclTag{
                 EtherTypes:           []string{
                     "ether_types8",
@@ -136,27 +137,28 @@ func main() {
                 Type:                 models.AclTagTypeEnum_ANY,
             },
         },
-        AdditionalConfigCmds:  []string{
+        AdditionalConfigCmds:   []string{
             "additional_config_cmds2",
             "additional_config_cmds1",
         },
-        AggregateRoutes:       map[string]models.AggregateRoute{
+        AggregateRoutes:        map[string]models.AggregateRoute{
             "172.16.3.0/24": models.AggregateRoute{
                 Discard:              models.ToPointer(false),
                 Metric:               models.NewOptional(models.ToPointer(28)),
                 Preference:           models.NewOptional(models.ToPointer(30)),
             },
         },
-        AggregateRoutes6:      map[string]models.AggregateRoute{
+        AggregateRoutes6:       map[string]models.AggregateRoute{
             "2a02:1234:420a:10c9::/64": models.AggregateRoute{
                 Discard:              models.ToPointer(false),
                 Metric:               models.NewOptional(models.ToPointer(126)),
                 Preference:           models.NewOptional(models.ToPointer(30)),
             },
         },
-        DefaultPortUsage:      models.ToPointer("default"),
-        DisableAutoConfig:     models.ToPointer(false),
-        ExtraRoutes:           map[string]models.ExtraRoute{
+        AoscxInternalVlanRange: models.ToPointer("3000-3053"),
+        DefaultPortUsage:       models.ToPointer("default"),
+        DisableAutoConfig:      models.ToPointer(false),
+        ExtraRoutes:            map[string]models.ExtraRoute{
             "0.0.0.0/0": models.ExtraRoute{
                 Discard:              models.ToPointer(false),
                 Metric:               models.NewOptional(models.ToPointer(90)),
@@ -172,7 +174,7 @@ func main() {
                 Via:                  models.ToPointer(models.NextHopViaContainer.FromString("192.168.1.10")),
             },
         },
-        ExtraRoutes6:          map[string]models.ExtraRoute6{
+        ExtraRoutes6:           map[string]models.ExtraRoute6{
             "2a02:1234:420a:10c9::/64": models.ExtraRoute6{
                 Discard:              models.ToPointer(false),
                 Metric:               models.NewOptional(models.ToPointer(110)),
@@ -186,19 +188,19 @@ func main() {
                 Via:                  models.ToPointer(models.NextHopViaContainer.FromString("2a02:1234:200a::100")),
             },
         },
-        Id:                    models.ToPointer(uuid.MustParse("53f10664-3ce8-4c27-b382-0ef66432349f")),
-        Managed:               models.ToPointer(false),
-        MapId:                 models.ToPointer(uuid.MustParse("63eda950-c6da-11e4-a628-60f81dd250cc")),
-        OrgId:                 models.ToPointer(uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61")),
-        RouterId:              models.ToPointer("10.2.1.10"),
-        SiteId:                models.ToPointer(uuid.MustParse("441a1214-6928-442a-8e92-e1d34b8ec6a6")),
-        Type:                  "switch",
-        UseRouterIdAsSourceIp: models.ToPointer(false),
-        Vars:                  map[string]string{
+        Id:                     models.ToPointer(uuid.MustParse("53f10664-3ce8-4c27-b382-0ef66432349f")),
+        Managed:                models.ToPointer(false),
+        MapId:                  models.ToPointer(uuid.MustParse("63eda950-c6da-11e4-a628-60f81dd250cc")),
+        OrgId:                  models.ToPointer(uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61")),
+        RouterId:               models.ToPointer("10.2.1.10"),
+        SiteId:                 models.ToPointer(uuid.MustParse("441a1214-6928-442a-8e92-e1d34b8ec6a6")),
+        Type:                   "switch",
+        UseRouterIdAsSourceIp:  models.ToPointer(false),
+        Vars:                   map[string]string{
             "RADIUS_IP1": "172.31.2.5",
             "RADIUS_SECRET": "11s64632d",
         },
-        VrfInstances:          map[string]models.SwitchVrfInstance{
+        VrfInstances:           map[string]models.SwitchVrfInstance{
             "guest": models.SwitchVrfInstance{
                 AggregateRoutes:         map[string]models.AggregateRoute{
                     "key0": nil,
@@ -224,9 +226,9 @@ func main() {
                 },
             },
         },
-        X:                     models.ToPointer(float64(53.5)),
-        Y:                     models.ToPointer(float64(173.1)),
-        AdditionalProperties:  map[string]interface{}{
+        X:                      models.ToPointer(float64(53.5)),
+        Y:                      models.ToPointer(float64(173.1)),
+        AdditionalProperties:   map[string]interface{}{
             "exampleAdditionalProperty": interface{}("[key1, val1][key2, val2]"),
         },
     }

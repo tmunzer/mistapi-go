@@ -101,8 +101,8 @@ type OrgSetting struct {
 	Ssr *SettingSsr `json:"ssr,omitempty"`
 	// Configuration defaults for switches in this organization
 	Switch *OrgSettingSwitch `json:"switch,omitempty"`
-	// Organization-level switch management settings
-	SwitchMgmt *OrgSettingSwitchMgmt `json:"switch_mgmt,omitempty"`
+	// Switch management-plane access and proxy settings
+	SwitchMgmt *SwitchMgmt `json:"switch_mgmt,omitempty"`
 	// Enable threshold-based device down delivery for Switch devices only. When configured it takes effect for SW devices and `device_updown_threshold` is ignored.
 	SwitchUpdownThreshold Optional[int] `json:"switch_updown_threshold"`
 	// Synthetic test configuration for Marvis Minis
@@ -445,7 +445,7 @@ type tempOrgSetting struct {
 	SimpleAlert                  *SimpleAlert                           `json:"simple_alert,omitempty"`
 	Ssr                          *SettingSsr                            `json:"ssr,omitempty"`
 	Switch                       *OrgSettingSwitch                      `json:"switch,omitempty"`
-	SwitchMgmt                   *OrgSettingSwitchMgmt                  `json:"switch_mgmt,omitempty"`
+	SwitchMgmt                   *SwitchMgmt                            `json:"switch_mgmt,omitempty"`
 	SwitchUpdownThreshold        Optional[int]                          `json:"switch_updown_threshold"`
 	SyntheticTest                *SynthetictestConfig                   `json:"synthetic_test,omitempty"`
 	Tags                         []string                               `json:"tags,omitempty"`

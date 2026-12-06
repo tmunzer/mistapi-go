@@ -44,6 +44,7 @@ func (s *SitesStatsAssets) ListSiteAssetsStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -99,6 +100,7 @@ func (s *SitesStatsAssets) CountSiteAssets(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -125,7 +127,7 @@ func (s *SitesStatsAssets) CountSiteAssets(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchSiteAssets takes context, siteId, mac, mapId, ibeaconUuid, ibeaconMajor, ibeaconMinor, eddystoneUidNamespace, eddystoneUidInstance, eddystoneUrl, deviceName, by, name, apMac, beam, rssi, limit, start, end, duration, sort, searchAfter as parameters and
+// SearchSiteAssets takes context, siteId, mac, mapId, ibeaconUuid, ibeaconMajor, ibeaconMinor, altbeaconUuid, altbeaconMajor, altbeaconMinor, eddystoneUidNamespace, eddystoneUidInstance, eddystoneUrl, deviceName, by, name, apMac, beam, rssi, limit, start, end, duration, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseStatsAssets data and
 // an error if there was an issue with the request or response.
 // Search asset statistics for a site with filters for asset identifiers, device, map, beacon, AP, RSSI, and time range. Use [Search Org Assets]($e/Orgs%20Stats%20-%20Assets/searchOrgAssets) to search asset statistics across the organization.
@@ -137,6 +139,9 @@ func (s *SitesStatsAssets) SearchSiteAssets(
 	ibeaconUuid *string,
 	ibeaconMajor *int,
 	ibeaconMinor *int,
+	altbeaconUuid *string,
+	altbeaconMajor *int,
+	altbeaconMinor *int,
 	eddystoneUidNamespace *string,
 	eddystoneUidInstance *string,
 	eddystoneUrl *string,
@@ -160,6 +165,7 @@ func (s *SitesStatsAssets) SearchSiteAssets(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -183,6 +189,15 @@ func (s *SitesStatsAssets) SearchSiteAssets(
 	}
 	if ibeaconMinor != nil {
 		req.QueryParam("ibeacon_minor", *ibeaconMinor)
+	}
+	if altbeaconUuid != nil {
+		req.QueryParam("altbeacon_uuid", *altbeaconUuid)
+	}
+	if altbeaconMajor != nil {
+		req.QueryParam("altbeacon_major", *altbeaconMajor)
+	}
+	if altbeaconMinor != nil {
+		req.QueryParam("altbeacon_minor", *altbeaconMinor)
 	}
 	if eddystoneUidNamespace != nil {
 		req.QueryParam("eddystone_uid_namespace", *eddystoneUidNamespace)
@@ -259,6 +274,7 @@ func (s *SitesStatsAssets) GetSiteAssetStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -308,6 +324,7 @@ func (s *SitesStatsAssets) ListSiteDiscoveredAssets(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -363,6 +380,7 @@ func (s *SitesStatsAssets) GetSiteAssetsOfInterest(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -398,14 +416,15 @@ func (s *SitesStatsAssets) GetSiteAssetsOfInterest(
 	return models.NewApiResponse(result, resp), err
 }
 
-// GetSiteDiscoveredAssetByMap takes context, siteId, mapId as parameters and
+// GetSiteDiscoveredAssetByMap takes context, siteId, mapId, duration as parameters and
 // returns an models.ApiResponse with []models.StatsAsset data and
 // an error if there was an issue with the request or response.
 // Get a list of BLE beacons that we discovered (whether they’ re defined as assets or not)
 func (s *SitesStatsAssets) GetSiteDiscoveredAssetByMap(
 	ctx context.Context,
 	siteId uuid.UUID,
-	mapId uuid.UUID) (
+	mapId uuid.UUID,
+	duration *int) (
 	models.ApiResponse[[]models.StatsAsset],
 	error) {
 	req := s.prepareRequest(
@@ -418,6 +437,7 @@ func (s *SitesStatsAssets) GetSiteDiscoveredAssetByMap(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -427,6 +447,9 @@ func (s *SitesStatsAssets) GetSiteDiscoveredAssetByMap(
 		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
 		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
 	})
+	if duration != nil {
+		req.QueryParam("duration", *duration)
+	}
 
 	var result []models.StatsAsset
 	decoder, resp, err := req.CallAsJson()

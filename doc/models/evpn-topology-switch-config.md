@@ -40,6 +40,7 @@ func main() {
                 Isolation:            models.ToPointer(false),
                 IsolationVlanId:      models.ToPointer("isolation_vlan_id8"),
                 Multicast:            models.ToPointer(models.SwitchNetworkMulticast{
+                    DisablePim:           models.ToPointer(models.SwitchNetworkMulticastDisablePimContainer.FromBoolean(true)),
                     Enabled:              models.ToPointer(false),
                     IgmpVersion:          models.ToPointer(models.SwitchNetworkMulticastIgmpVersionEnum_ENUM2),
                 }),
@@ -51,6 +52,7 @@ func main() {
                 Isolation:            models.ToPointer(false),
                 IsolationVlanId:      models.ToPointer("isolation_vlan_id8"),
                 Multicast:            models.ToPointer(models.SwitchNetworkMulticast{
+                    DisablePim:           models.ToPointer(models.SwitchNetworkMulticastDisablePimContainer.FromBoolean(true)),
                     Enabled:              models.ToPointer(false),
                     IgmpVersion:          models.ToPointer(models.SwitchNetworkMulticastIgmpVersionEnum_ENUM2),
                 }),
@@ -62,6 +64,7 @@ func main() {
                 Isolation:            models.ToPointer(false),
                 IsolationVlanId:      models.ToPointer("isolation_vlan_id8"),
                 Multicast:            models.ToPointer(models.SwitchNetworkMulticast{
+                    DisablePim:           models.ToPointer(models.SwitchNetworkMulticastDisablePimContainer.FromBoolean(true)),
                     Enabled:              models.ToPointer(false),
                     IgmpVersion:          models.ToPointer(models.SwitchNetworkMulticastIgmpVersionEnum_ENUM2),
                 }),
