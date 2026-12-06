@@ -2,11 +2,6 @@
 // Copyright \xA9 2024 Juniper Networks, Inc. All rights reserved
 package mistapi
 
-import (
-	"context"
-	"fmt"
-)
-
 var admins Admins
 
 var adminsLogin AdminsLogin
@@ -449,21 +444,6 @@ func init() {
 	)
 
 	client := NewClient(config)
-
-	ctx := context.Background()
-
-	oauth2Token, err := client.Oauth2Manager().FetchToken(ctx, "authorizationCode")
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-
-	client = client.CloneWithConfiguration(
-		WithOauth2Credentials(
-			config.Oauth2Credentials().
-				WithOAuthToken(oauth2Token),
-		),
-	)
 	admins = *client.Admins()
 	adminsLogin = *client.AdminsLogin()
 	adminsLogout = *client.AdminsLogout()
