@@ -16,6 +16,10 @@ Zigbee radio and network settings applied to an AP or AP profile
 | `Enabled` | `*bool` | Optional | Whether to enable Zigbee on this AP<br><br>**Default**: `false` |
 | `ExtendedPanId` | `models.Optional[string]` | Optional | Extended PAN ID in hex string format; only applicable when `pan_id` is also specified |
 | `PanId` | `models.Optional[string]` | Optional | PAN ID in hex string format; if not specified, assigned automatically |
+| `Power` | `*int` | Optional | Zigbee transmit power. Only if `power_mode`==`custom` |
+| `PowerMode` | [`*models.ApZigbeePowerModeEnum`](../../doc/models/ap-zigbee-power-mode-enum.md) | Optional | enum: `custom`, `default`<br><br>**Default**: `"default"` |
+| `Type` | [`*models.ApZigbeeTypeEnum`](../../doc/models/ap-zigbee-type-enum.md) | Optional | enum: `visionline`, `vostio`<br><br>**Default**: `"visionline"` |
+| `VostioNetworkId` | `*string` | Optional | If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to |
 
 ## Example
 
@@ -33,6 +37,10 @@ func main() {
         Enabled:              models.ToPointer(false),
         ExtendedPanId:        models.NewOptional(models.ToPointer("extended_pan_id0")),
         PanId:                models.NewOptional(models.ToPointer("0x1234")),
+        Power:                models.ToPointer(10),
+        PowerMode:            models.ToPointer(models.ApZigbeePowerModeEnum_ENUMDEFAULT),
+        Type:                 models.ToPointer(models.ApZigbeeTypeEnum_VISIONLINE),
+        VostioNetworkId:      models.ToPointer("1234"),
     }
 
 }

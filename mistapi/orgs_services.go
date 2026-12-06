@@ -41,6 +41,7 @@ func (o *OrgsServices) ListOrgServices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -86,6 +87,7 @@ func (o *OrgsServices) CreateOrgService(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -126,6 +128,7 @@ func (o *OrgsServices) DeleteOrgService(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -159,6 +162,7 @@ func (o *OrgsServices) GetOrgService(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -196,6 +200,7 @@ func (o *OrgsServices) UpdateOrgService(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

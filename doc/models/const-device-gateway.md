@@ -22,6 +22,7 @@ Gateway model capability definition returned by the constants API
 | `HasHaControl` | `*bool` | Optional | Whether the gateway model has a dedicated HA control port<br><br>**Default**: `false` |
 | `HasHaData` | `*bool` | Optional | Whether the gateway model has dedicated HA data ports<br><br>**Default**: `false` |
 | `HasIrb` | `*bool` | Optional | Whether the gateway model supports IRB interfaces<br><br>**Default**: `false` |
+| `HasOob` | `*bool` | Optional | Optional (switch/gateway models). Whether the model has a dedicated out-of-band (OOB) management port. Omitted on models without one and treated as `false` when absent |
 | `HasPoeOut` | `*bool` | Optional | Whether the gateway model supports PoE output<br><br>**Default**: `true` |
 | `HasSnapshot` | `*bool` | Optional | Whether the gateway model supports configuration snapshots<br><br>**Default**: `true` |
 | `IrbDisabledByDefault` | `*bool` | Optional | Whether IRB interfaces are disabled by default on this gateway model<br><br>**Default**: `false` |

@@ -68,6 +68,7 @@ func (s *SitesStatsPorts) CountSiteSwOrGwPorts(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -178,7 +179,7 @@ func (s *SitesStatsPorts) CountSiteSwOrGwPorts(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchSiteSwOrGwPorts takes context, siteId, deviceType, authState, fullDuplex, lteImsi, lteIccid, lteImei, mac, neighborMac, neighborPortDesc, neighborSystemName, poeDisabled, poeMode, poeOn, poePriority, portId, portMac, speed, stpState, stpRole, up, xcvrPartNumber, limit, sort, searchAfter as parameters and
+// SearchSiteSwOrGwPorts takes context, siteId, deviceType, authState, fullDuplex, lteImsi, lteIccid, lteImei, mac, neighborMac, neighborPortDesc, neighborSystemName, poeDisabled, poeMode, poeOn, poePriority, portId, portIps, portMac, speed, stpState, stpRole, up, xcvrPartNumber, limit, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseSwitchPortSearch data and
 // an error if there was an issue with the request or response.
 // Search switch and gateway port statistics for a site.
@@ -202,6 +203,7 @@ func (s *SitesStatsPorts) SearchSiteSwOrGwPorts(
 	poeOn *bool,
 	poePriority *models.PoePriorityEnum,
 	portId *string,
+	portIps *string,
 	portMac *string,
 	speed *int,
 	stpState *models.PortStpStateEnum,
@@ -219,6 +221,7 @@ func (s *SitesStatsPorts) SearchSiteSwOrGwPorts(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -272,6 +275,9 @@ func (s *SitesStatsPorts) SearchSiteSwOrGwPorts(
 	}
 	if portId != nil {
 		req.QueryParam("port_id", *portId)
+	}
+	if portIps != nil {
+		req.QueryParam("port_ips", *portIps)
 	}
 	if portMac != nil {
 		req.QueryParam("port_mac", *portMac)

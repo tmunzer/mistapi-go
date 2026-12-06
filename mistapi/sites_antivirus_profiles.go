@@ -40,6 +40,7 @@ func (s *SitesAntivirusProfiles) ListSiteAntivirusProfilesDerived(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

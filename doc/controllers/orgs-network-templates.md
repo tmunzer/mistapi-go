@@ -35,7 +35,7 @@ CreateOrgNetworkTemplate(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -182,12 +182,12 @@ body := models.NetworkTemplate{
         },
     },
     SwitchMgmt:            models.ToPointer(models.SwitchMgmt{
-        ConfigRevertTimer:     models.ToPointer(10),
-        ProtectRe:             models.ToPointer(models.ProtectRe{
+        ConfigRevertTimer:       models.ToPointer(10),
+        ProtectRe:               models.ToPointer(models.ProtectRe{
             Enabled:              models.ToPointer(false),
         }),
-        RootPassword:          models.ToPointer("string"),
-        Tacacs:                models.ToPointer(models.Tacacs{
+        RootPassword:            models.ToPointer("string"),
+        Tacacs:                  models.ToPointer(models.Tacacs{
             AcctServers:          []models.TacacsAcctServer{
                 models.TacacsAcctServer{
                     Host:                 models.ToPointer("198.51.100.1"),
@@ -490,7 +490,7 @@ DeleteOrgNetworkTemplate(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -561,7 +561,7 @@ GetOrgNetworkTemplate(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -635,7 +635,7 @@ ListOrgNetworkTemplates(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1017,7 +1017,7 @@ UpdateOrgNetworkTemplate(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -1175,12 +1175,12 @@ body := models.NetworkTemplate{
         },
     },
     SwitchMgmt:            models.ToPointer(models.SwitchMgmt{
-        ConfigRevertTimer:     models.ToPointer(10),
-        ProtectRe:             models.ToPointer(models.ProtectRe{
+        ConfigRevertTimer:       models.ToPointer(10),
+        ProtectRe:               models.ToPointer(models.ProtectRe{
             Enabled:              models.ToPointer(false),
         }),
-        RootPassword:          models.ToPointer("string"),
-        Tacacs:                models.ToPointer(models.Tacacs{
+        RootPassword:            models.ToPointer("string"),
+        Tacacs:                  models.ToPointer(models.Tacacs{
             AcctServers:          []models.TacacsAcctServer{
                 models.TacacsAcctServer{
                     Host:                 models.ToPointer("198.51.100.1"),

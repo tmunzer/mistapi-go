@@ -23,6 +23,7 @@ CountOrgOspfStats(
     ctx context.Context,
     orgId uuid.UUID,
     distinct *models.OspfPeerStatsCountDistinctEnum,
+    state *string,
     start *string,
     end *string,
     limit *int,
@@ -34,7 +35,7 @@ CountOrgOspfStats(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -42,6 +43,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 |  --- | --- | --- | --- |
 | `orgId` | `uuid.UUID` | Template, Required | - |
 | `distinct` | [`*models.OspfPeerStatsCountDistinctEnum`](../../doc/models/ospf-peer-stats-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `site_id`, `org_id`, `mac`, `peer_ip`, `port_id`, `state`, `vrf_name` |
+| `state` | `*string` | Query, Optional | Filter results by OSPF neighbor state (e.g. `Full`) |
 | `start` | `*string` | Query, Optional | Lower bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d` or `-1w` |
 | `end` | `*string` | Query, Optional | Upper bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d`, `-2h`, or `now` |
 | `limit` | `*int` | Query, Optional | Maximum number of results to return per page<br><br>**Default**: `100`<br><br>**Constraints**: `>= 0` |
@@ -61,11 +63,13 @@ ctx := context.Background()
 
 orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
+state := "Full"
+
 limit := 100
 
 sort := "-site_id"
 
-apiResponse, err := orgsStatsOspf.CountOrgOspfStats(ctx, orgId, nil, nil, nil, &limit, &sort, nil)
+apiResponse, err := orgsStatsOspf.CountOrgOspfStats(ctx, orgId, nil, &state, nil, nil, &limit, &sort, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -140,7 +144,7 @@ SearchOrgOspfStats(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

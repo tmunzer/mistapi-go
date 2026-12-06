@@ -32,7 +32,7 @@ AddOrgOauthAppAccounts(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -55,13 +55,11 @@ ctx := context.Background()
 
 orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
-appName := models.OauthAppNameEnum_JAMF
+appName := models.OauthAppNameEnum_CROWDSTRIKE
 
-body := models.AccountOauthAddContainer.FromAccountJamfConfig(models.AccountJamfConfig{
-    ClientId:             "client_id0",
-    ClientSecret:         "client_secret6",
-    InstanceUrl:          "junipertest.jamfcloud.com",
-    SmartgroupName:       "CompliantGroup1",
+body := models.AccountOauthAddContainer.FromAccountInfobloxConfig(models.AccountInfobloxConfig{
+    ApiKey:               "dasvn9784ty309qijds184f1445",
+    CloudName:            models.ToPointer(models.AccountInfobloxCloudNameEnum_US),
 })
 
 apiResponse, err := orgsLinkedApplications.AddOrgOauthAppAccounts(ctx, orgId, appName, &body)
@@ -96,7 +94,12 @@ if err != nil {
       "last_sync": 1665465339000,
       "linked_by": "Testname1",
       "linked_timestamp": 1728275689.284758,
-      "name": "Test Company1 Ltd"
+      "name": "Test Company1 Ltd",
+      "region": "us-1",
+      "webhook_auth_type": "Bearer",
+      "webhook_enabled": true,
+      "webhook_secret": "secret-value",
+      "webhook_url": "https://websync.nac-staging.mistsys.com/v1/S_org-8dcbe9005/ae9dee49-69e7-4710-a114-5b827a777738/crowdstrike/edr"
     },
     {
       "account_id": "845a23bf-bed9-e43c-4c86-6fa474be7ae5",
@@ -105,7 +108,9 @@ if err != nil {
       "last_sync": 1234567890123,
       "linked_by": "Testname2",
       "linked_timestamp": 1728275689.284758,
-      "name": "Test Company2 Ltd"
+      "name": "Test Company2 Ltd",
+      "region": "eu-1",
+      "webhook_enabled": true
     }
   ],
   "linked": true
@@ -116,7 +121,7 @@ if err != nil {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 400 | Unsuccessful | `ApiError` |
+| 400 | Unsuccessful. For VMware, `{"detail": "Invalid cloud_name"}` is returned when `cloud_name` is not a supported datacenter. For Infoblox, `detail` is one of `Missing infoblox credentials`, `Invalid cloud_name`, `Account already added`, `Invalid API Key` or `infoblox integration disabled` | `ApiError` |
 | 401 | Unauthorized | [`ResponseHttp401Exception`](../../doc/models/response-http-401-exception.md) |
 | 403 | Permission Denied | [`ResponseHttp403Exception`](../../doc/models/response-http-403-exception.md) |
 | 404 | Not found. The API endpoint doesn’t exist or resource doesn’ t exist | [`ResponseHttp404Exception`](../../doc/models/response-http-404-exception.md) |
@@ -139,7 +144,7 @@ DeleteOrgOauthAppAuthorization(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -162,7 +167,7 @@ ctx := context.Background()
 
 orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
-appName := models.OauthAppNameEnum_JAMF
+appName := models.OauthAppNameEnum_CROWDSTRIKE
 
 accountId := "iojzXIJWEuiD73ZvydOfg"
 
@@ -189,7 +194,7 @@ if err != nil {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 400 | Unsuccessful | `ApiError` |
+| 400 | Unsuccessful. For Infoblox, `detail` is `Account id is required to unlink the infoblox app` or `infoblox integration disabled` | `ApiError` |
 | 401 | Unauthorized | [`ResponseHttp401Exception`](../../doc/models/response-http-401-exception.md) |
 | 403 | Permission Denied | [`ResponseHttp403Exception`](../../doc/models/response-http-403-exception.md) |
 | 404 | Not found. The API endpoint doesn’t exist or resource doesn’ t exist | [`ResponseHttp404Exception`](../../doc/models/response-http-404-exception.md) |
@@ -212,7 +217,7 @@ GetOrgOauthAppLinkedStatus(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -235,7 +240,7 @@ ctx := context.Background()
 
 orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
-appName := models.OauthAppNameEnum_JAMF
+appName := models.OauthAppNameEnum_CROWDSTRIKE
 
 forward := "forward6"
 
@@ -273,7 +278,12 @@ if err != nil {
       "last_sync": 1665465339000,
       "linked_by": "Testname1",
       "linked_timestamp": 1728275689.284758,
-      "name": "Test Company1 Ltd"
+      "name": "Test Company1 Ltd",
+      "region": "us-1",
+      "webhook_auth_type": "Bearer",
+      "webhook_enabled": true,
+      "webhook_secret": "secret-value",
+      "webhook_url": "https://websync.nac-staging.mistsys.com/v1/S_org-8dcbe9005/ae9dee49-69e7-4710-a114-5b827a777738/crowdstrike/edr"
     },
     {
       "account_id": "845a23bf-bed9-e43c-4c86-6fa474be7ae5",
@@ -282,7 +292,9 @@ if err != nil {
       "last_sync": 1234567890123,
       "linked_by": "Testname2",
       "linked_timestamp": 1728275689.284758,
-      "name": "Test Company2 Ltd"
+      "name": "Test Company2 Ltd",
+      "region": "eu-1",
+      "webhook_enabled": true
     }
   ],
   "linked": true
@@ -302,7 +314,7 @@ if err != nil {
 
 # Update Org Oauth App Account
 
-Update app-specific settings for a linked OAuth application account, such as Zoom or Teams guest redaction settings or a Zoom daily API request quota.
+Update app-specific settings for a linked OAuth application account, such as Zoom or Teams guest redaction settings, a Zoom daily API request quota, or the Infoblox API key and region. For Infoblox, the account is identified by the `account_id` path parameter, the response is the updated account only, and a `400` is returned with `detail` set to `Account id not found to update the app settings`, `No updatable fields provided`, `Invalid cloud_name`, `Invalid API Key` or `infoblox integration disabled`.
 
 ```go
 UpdateOrgOauthAppAccount(
@@ -310,14 +322,14 @@ UpdateOrgOauthAppAccount(
     orgId uuid.UUID,
     appName models.OauthAppNameEnum,
     accountId string,
-    body *models.AccountOauthConfig) (
-    http.Response,
+    body *models.AccountOauthUpdate) (
+    models.ApiResponse[models.AccountInfobloxUpdateResponse],
     error)
 ```
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -326,13 +338,13 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `orgId` | `uuid.UUID` | Template, Required | - |
 | `appName` | [`models.OauthAppNameEnum`](../../doc/models/oauth-app-name-enum.md) | Template, Required | OAuth application name |
 | `accountId` | `string` | Template, Required | - |
-| `body` | [`*models.AccountOauthConfig`](../../doc/models/account-oauth-config.md) | Body, Optional | - |
+| `body` | [`*models.AccountOauthUpdate`](../../doc/models/containers/account-oauth-update.md) | Body, Optional | Account settings payload for updating a linked OAuth application account. Infoblox accounts use `api_key` and `cloud_name` (the account is identified by the path); other apps use `account_id` and their app-specific settings |
 
 ## Response Type
 
-**200**: OK
+**200**: OK. For Infoblox, returns only the account that was updated
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance.
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `Data` property of this instance returns the response data which is of type [models.AccountInfobloxUpdateResponse](../../doc/models/account-infoblox-update-response.md).
 
 ## Example Usage
 
@@ -341,16 +353,16 @@ ctx := context.Background()
 
 orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
-appName := models.OauthAppNameEnum_JAMF
+appName := models.OauthAppNameEnum_CROWDSTRIKE
 
 accountId := "iojzXIJWEuiD73ZvydOfg"
 
-body := models.AccountOauthConfig{
+body := models.AccountOauthUpdateContainer.FromAccountOauthConfig(models.AccountOauthConfig{
     AccountId:            "iojzXIJWEuiD73ZvydOfg",
     MaxDailyApiRequests:  models.ToPointer(5000),
-}
+})
 
-resp, err := orgsLinkedApplications.UpdateOrgOauthAppAccount(ctx, orgId, appName, accountId, &body)
+apiResponse, err := orgsLinkedApplications.UpdateOrgOauthAppAccount(ctx, orgId, appName, accountId, &body)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -367,7 +379,25 @@ if err != nil {
             log.Fatalln(err)
     }
 } else {
-    fmt.Println(resp.StatusCode)
+    // Printing the result and response
+    fmt.Println(apiResponse.Data)
+    fmt.Println(apiResponse.Response.StatusCode)
+}
+```
+
+## Example Response *(as JSON)*
+
+```json
+{
+  "account_id": "1c9f2e5a-0b6d-4e7f-9a10-2b3c4d5e6f70",
+  "cloud_name": "eu",
+  "csp_id": "2033122",
+  "expires_at": 1789768800,
+  "infoblox_account_id": "ef5740cc-63db-4c3f-a348-43fa55d159c0",
+  "linked": true,
+  "linked_by": "admin@acme.com",
+  "linked_timestamp": 1789765200,
+  "name": "Juniper-1"
 }
 ```
 

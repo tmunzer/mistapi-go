@@ -14,7 +14,7 @@ import (
 type ApUsb struct {
 	// Only if `type`==`imagotag`. CA certificate used to validate the Imagotag service certificate
 	Cacert Optional[string] `json:"cacert"`
-	// Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+	// Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
 	Channel *int `json:"channel,omitempty"`
 	// Whether to enable any usb config
 	Enabled *bool `json:"enabled,omitempty"`
@@ -22,11 +22,11 @@ type ApUsb struct {
 	Host *string `json:"host,omitempty"`
 	// Only if `type`==`imagotag`. TCP port used to reach the Imagotag service
 	Port *int `json:"port,omitempty"`
-	// usb config type. enum: `hanshow`, `imagotag`, `solum`
+	// usb config type. enum: `hanshow`, `imagotag`, `solum`, `vusion`
 	Type *ApUsbTypeEnum `json:"type,omitempty"`
 	// Only if `type`==`imagotag`, whether to turn on SSL verification
 	VerifyCert *bool `json:"verify_cert,omitempty"`
-	// Only if `type`==`solum` or `type`==`hanshow`
+	// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 	VlanId               *int                   `json:"vlan_id,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"_"`
 }

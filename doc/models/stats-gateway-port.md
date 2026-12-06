@@ -31,6 +31,7 @@ Gateway port statistics record returned by stats APIs
 | `PoeMode` | [`*models.StatsSwitchPortPoeModeEnum`](../../doc/models/stats-switch-port-poe-mode-enum.md) | Optional | enum: `802.3af`, `802.3at`, `802.3bt` |
 | `PoeOn` | `*bool` | Optional, Read-only | Is the device attached to POE |
 | `PortId` | `string` | Required, Read-only | Identifier of the port reporting these statistics |
+| `PortIps` | `[]string` | Optional, Read-only | IP addresses on this interface |
 | `PortMac` | `string` | Required, Read-only | MAC address assigned to the interface |
 | `PortUsage` | `*string` | Optional | Logical usage assigned to the port |
 | `PowerDraw` | `*float64` | Optional, Read-only | Amount of power being used by the interface at the time the command is executed. Unit in watts. |
@@ -73,6 +74,10 @@ func main() {
         NeighborPortDesc:     models.ToPointer("GigabitEthernet1/0/21"),
         NeighborSystemName:   models.ToPointer("CORP-D-SW-2"),
         PortId:               "ge-0/0/0",
+        PortIps:              []string{
+            "10.0.0.10",
+            "fe80::1",
+        },
         PortMac:              "5c4527a96580",
         PortUsage:            models.ToPointer("lan"),
         RxBps:                models.NewOptional(models.ToPointer(int64(60003))),

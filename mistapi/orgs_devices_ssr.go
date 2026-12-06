@@ -41,6 +41,7 @@ func (o *OrgsDevicesSSR) GetOrg128TRegistrationCommands(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -83,6 +84,7 @@ func (o *OrgsDevicesSSR) ExportOrgSsrIdTokens(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -124,6 +126,7 @@ func (o *OrgsDevicesSSR) GetOrgSsrRegistrationCommands(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

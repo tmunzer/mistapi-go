@@ -128,13 +128,14 @@ func TestOrgsClientsNACTestSearchOrgNacClientEvents(t *testing.T) {
 	username := "john.doe,jane.doe"
 
 	nasIp := "192.0.2.10,192.0.2.11"
+	nasIp6 := "2001:db8::10,2001:db8::11"
 
 	limit := int(100)
 
 	duration := "1d"
 	sort := "wxid"
 
-	apiResponse, err := orgsClientsNac.SearchOrgNacClientEvents(ctx, orgId, &mType, nil, nil, nil, nil, &authType, nil, nil, nil, nil, nil, nil, respAttrs, nil, &username, nil, nil, nil, nil, nil, nil, &nasIp, nil, &limit, nil, nil, &duration, &sort, nil)
+	apiResponse, err := orgsClientsNac.SearchOrgNacClientEvents(ctx, orgId, &mType, nil, nil, nil, nil, &authType, nil, nil, nil, nil, nil, nil, respAttrs, nil, &username, nil, nil, nil, nil, nil, nil, &nasIp, &nasIp6, nil, &limit, nil, nil, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -163,13 +164,14 @@ func TestOrgsClientsNACTestSearchOrgNacClientEvents1(t *testing.T) {
 	username := "john.doe,jane.doe"
 
 	nasIp := "192.0.2.10,192.0.2.11"
+	nasIp6 := "2001:db8::10,2001:db8::11"
 
 	limit := int(100)
 
 	duration := "1d"
 	sort := "wxid"
 
-	apiResponse, err := orgsClientsNac.SearchOrgNacClientEvents(ctx, orgId, &mType, nil, nil, nil, nil, &authType, nil, nil, nil, nil, nil, nil, respAttrs, nil, &username, nil, nil, nil, nil, nil, nil, &nasIp, nil, &limit, nil, nil, &duration, &sort, nil)
+	apiResponse, err := orgsClientsNac.SearchOrgNacClientEvents(ctx, orgId, &mType, nil, nil, nil, nil, &authType, nil, nil, nil, nil, nil, nil, respAttrs, nil, &username, nil, nil, nil, nil, nil, nil, &nasIp, &nasIp6, nil, &limit, nil, nil, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -201,6 +203,7 @@ func TestOrgsClientsNACTestSearchOrgNacClients(t *testing.T) {
 	mfg := "Raspberry Pi Trading Ltd,Raspberry Pi*"
 
 	nasIp := "192.0.2.10,192.0.2.11"
+	nasIp6 := "2001:db8::10,2001:db8::11"
 
 	status := models.NacClientLastStatusEnum("permitted")
 
@@ -211,7 +214,7 @@ func TestOrgsClientsNACTestSearchOrgNacClients(t *testing.T) {
 	duration := "1d"
 	sort := "wxid"
 
-	apiResponse, err := orgsClientsNac.SearchOrgNacClients(ctx, orgId, nil, &authType, &certExpiryDuration, nil, nil, nil, &family, &hostname, nil, &mac, nil, nil, nil, &mfg, nil, nil, nil, nil, nil, &nasIp, nil, nil, nil, &status, nil, &mType, nil, nil, nil, nil, &limit, nil, nil, &duration, &sort, nil)
+	apiResponse, err := orgsClientsNac.SearchOrgNacClients(ctx, orgId, nil, &authType, &certExpiryDuration, nil, nil, nil, &family, &hostname, nil, &mac, nil, nil, nil, &mfg, nil, nil, nil, nil, nil, &nasIp, &nasIp6, nil, nil, nil, &status, nil, &mType, nil, nil, nil, nil, &limit, nil, nil, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -243,6 +246,7 @@ func TestOrgsClientsNACTestSearchOrgNacClients1(t *testing.T) {
 	mfg := "Raspberry Pi Trading Ltd,Raspberry Pi*"
 
 	nasIp := "192.0.2.10,192.0.2.11"
+	nasIp6 := "2001:db8::10,2001:db8::11"
 
 	status := models.NacClientLastStatusEnum("permitted")
 
@@ -253,7 +257,7 @@ func TestOrgsClientsNACTestSearchOrgNacClients1(t *testing.T) {
 	duration := "1d"
 	sort := "wxid"
 
-	apiResponse, err := orgsClientsNac.SearchOrgNacClients(ctx, orgId, nil, &authType, &certExpiryDuration, nil, nil, nil, &family, &hostname, nil, &mac, nil, nil, nil, &mfg, nil, nil, nil, nil, nil, &nasIp, nil, nil, nil, &status, nil, &mType, nil, nil, nil, nil, &limit, nil, nil, &duration, &sort, nil)
+	apiResponse, err := orgsClientsNac.SearchOrgNacClients(ctx, orgId, nil, &authType, &certExpiryDuration, nil, nil, nil, &family, &hostname, nil, &mac, nil, nil, nil, &mfg, nil, nil, nil, nil, nil, &nasIp, &nasIp6, nil, nil, nil, &status, nil, &mType, nil, nil, nil, nil, &limit, nil, nil, &duration, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

@@ -55,6 +55,11 @@ func main() {
                 models.SwRoutingPolicyTermMatchingProtocolEnum_BGP,
                 models.SwRoutingPolicyTermMatchingProtocolEnum_DIRECT,
             },
+            Tag:                  []int{
+                190,
+                191,
+                192,
+            },
         }),
         Name:                 "name0",
     }

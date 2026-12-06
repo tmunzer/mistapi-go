@@ -173,7 +173,8 @@ func TestConstantsDefinitionsTestListAppSubCategoryDefinitions1(t *testing.T) {
 // TestConstantsDefinitionsTestListApplications tests the behavior of the ConstantsDefinitions
 func TestConstantsDefinitionsTestListApplications(t *testing.T) {
 	ctx := context.Background()
-	apiResponse, err := constantsDefinitions.ListApplications(ctx)
+
+	apiResponse, err := constantsDefinitions.ListApplications(ctx, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -189,7 +190,8 @@ func TestConstantsDefinitionsTestListApplications(t *testing.T) {
 // TestConstantsDefinitionsTestListApplications1 tests the behavior of the ConstantsDefinitions
 func TestConstantsDefinitionsTestListApplications1(t *testing.T) {
 	ctx := context.Background()
-	apiResponse, err := constantsDefinitions.ListApplications(ctx)
+
+	apiResponse, err := constantsDefinitions.ListApplications(ctx, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

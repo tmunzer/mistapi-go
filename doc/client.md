@@ -11,6 +11,7 @@ The following parameters are configurable for the API Client:
 | loggerConfiguration | [`LoggerConfiguration`](../doc/logger-configuration.md) | Represents the logger configurations for API calls |
 | apiTokenCredentials | [`ApiTokenCredentials`](auth/custom-header-signature.md) | The Credentials Setter for Custom Header Signature |
 | csrfTokenCredentials | [`CsrfTokenCredentials`](auth/custom-header-signature-1.md) | The Credentials Setter for Custom Header Signature |
+| oauth2Credentials | [`Oauth2Credentials`](auth/oauth-2-authorization-code-grant.md) | The Credentials Setter for OAuth 2 Authorization Code Grant |
 
 The API client can be initialized as follows:
 
@@ -35,6 +36,13 @@ func main() {
             ),
             mistapi.WithCsrfTokenCredentials(
                 mistapi.NewCsrfTokenCredentials("X-CSRFToken"),
+            ),
+            mistapi.WithOauth2Credentials(
+                mistapi.NewOauth2Credentials(
+                    "OAuthClientId",
+                    "OAuthClientSecret",
+                    "OAuthRedirectUri",
+                ),
             ),
             mistapi.WithAccept("application/json, application/vnd.api+json"),
             mistapi.WithLoggerConfiguration(
@@ -70,6 +78,7 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | MSPsAdmins() | Gets MSPsAdmins |
 | OrgsSecIntelProfiles() | Gets OrgsSecIntelProfiles |
 | SitesSecIntelProfiles() | Gets SitesSecIntelProfiles |
+| SitesSecurityZones() | Gets SitesSecurityZones |
 | MSPsInventory() | Gets MSPsInventory |
 | MSPsLogo() | Gets MSPsLogo |
 | MSPsLogs() | Gets MSPsLogs |
@@ -143,9 +152,11 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | OrgsStatsSites() | Gets OrgsStatsSites |
 | OrgsStatsTunnels() | Gets OrgsStatsTunnels |
 | OrgsStatsVPNPeers() | Gets OrgsStatsVPNPeers |
+| OrgsStatsVTEPPeers() | Gets OrgsStatsVTEPPeers |
 | OrgsNACRules() | Gets OrgsNACRules |
 | OrgsNetworkTemplates() | Gets OrgsNetworkTemplates |
 | OrgsNetworks() | Gets OrgsNetworks |
+| OrgsOAuth2() | Gets OrgsOAuth2 |
 | OrgsPremiumAnalytics() | Gets OrgsPremiumAnalytics |
 | OrgsPsks() | Gets OrgsPsks |
 | OrgsPskPortals() | Gets OrgsPskPortals |
@@ -174,6 +185,7 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | OrgsWxRules() | Gets OrgsWxRules |
 | OrgsWxTags() | Gets OrgsWxTags |
 | OrgsWxTunnels() | Gets OrgsWxTunnels |
+| OrgsZonePolicies() | Gets OrgsZonePolicies |
 | SitesSpectrumAnalysis() | Gets SitesSpectrumAnalysis |
 | Sites() | Gets Sites |
 | SitesAlarms() | Gets SitesAlarms |
@@ -239,6 +251,7 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | SitesWxTags() | Gets SitesWxTags |
 | SitesWxTunnels() | Gets SitesWxTunnels |
 | SitesZones() | Gets SitesZones |
+| SitesZonePolicies() | Gets SitesZonePolicies |
 | SitesStats() | Gets SitesStats |
 | SitesStatsApps() | Gets SitesStatsApps |
 | SitesStatsAssets() | Gets SitesStatsAssets |
@@ -251,6 +264,7 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | SitesStatsMxEdges() | Gets SitesStatsMxEdges |
 | SitesStatsOspf() | Gets SitesStatsOspf |
 | SitesStatsPorts() | Gets SitesStatsPorts |
+| SitesStatsVTEPPeers() | Gets SitesStatsVTEPPeers |
 | SitesStatsWxRules() | Gets SitesStatsWxRules |
 | SitesStatsZones() | Gets SitesStatsZones |
 | SitesStatsDiscoveredSwitches() | Gets SitesStatsDiscoveredSwitches |
@@ -272,4 +286,5 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | UtilitiesLocation() | Gets UtilitiesLocation |
 | UtilitiesMxEdge() | Gets UtilitiesMxEdge |
 | UtilitiesUpgrade() | Gets UtilitiesUpgrade |
+| OAuthAuthorization() | Gets OAuthAuthorization |
 

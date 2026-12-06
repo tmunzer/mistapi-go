@@ -24,6 +24,7 @@ package main
 
 import (
     "mistapi/models"
+    "github.com/google/uuid"
 )
 
 func main() {
@@ -34,6 +35,7 @@ func main() {
         Results:              []models.RrmEvent{
             models.RrmEvent{
                 Ap:                   "5c5b350e0001",
+                AuditId:              models.ToPointer(uuid.MustParse("9a3e40c4-cfe6-4498-ba90-f54ac775dc1c")),
                 Band:                 models.Dot11BandEnum_ENUM5,
                 Bandwidth:            models.Dot11BandwidthEnum_ENUM20,
                 Channel:              30,

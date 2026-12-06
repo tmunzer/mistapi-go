@@ -46,7 +46,7 @@ Gateway port configuration for LAN, WAN, tunnel, and HA interfaces
 | `SsrNoVirtualMac` | `*bool` | Optional | When SSR is running as VM, this is required on certain hosting platforms<br><br>**Default**: `false` |
 | `SvrPortRange` | `*string` | Optional | For SSR only. Port range configured on the interface<br><br>**Default**: `"none"` |
 | `TrafficShaping` | [`*models.GatewayTrafficShaping`](../../doc/models/gateway-traffic-shaping.md) | Optional | Traffic shaping settings for a gateway interface or VPN path |
-| `Usage` | [`models.GatewayPortUsageEnum`](../../doc/models/gateway-port-usage-enum.md) | Required | port usage name. enum: `ha_control`, `ha_data`, `lan`, `wan` |
+| `Usage` | [`models.GatewayPortUsageEnum`](../../doc/models/gateway-port-usage-enum.md) | Required | port usage name. enum: `ha_control`, `ha_data`, `ha_link`, `lan`, `wan` |
 | `VlanId` | [`*models.GatewayPortVlanIdWithVariable`](../../doc/models/containers/gateway-port-vlan-id-with-variable.md) | Optional | If WAN interface is on a VLAN. Can be the VLAN ID (i.e. "10") or a Variable (i.e. "{{myvar}}") |
 | `VpnPaths` | [`map[string]models.GatewayPortVpnPath`](../../doc/models/gateway-port-vpn-path.md) | Optional | Property key is the VPN name |
 | `WanArpPolicer` | [`*models.GatewayPortWanArpPolicerEnum`](../../doc/models/gateway-port-wan-arp-policer-enum.md) | Optional | Only when `wan_type`==`broadband`. enum: `default`, `max`, `recommended`<br><br>**Default**: `"default"` |
@@ -93,7 +93,7 @@ func main() {
         Speed:                  models.ToPointer("1g"),
         SsrNoVirtualMac:        models.ToPointer(false),
         SvrPortRange:           models.ToPointer("60000-60005"),
-        Usage:                  models.GatewayPortUsageEnum_LAN,
+        Usage:                  models.GatewayPortUsageEnum_WAN,
         WanArpPolicer:          models.ToPointer(models.GatewayPortWanArpPolicerEnum_ENUMDEFAULT),
         WanExtIp:               models.ToPointer("64.2.4.3"),
         WanExtIp6:              models.ToPointer("2601:1700:43c0:dc0::10"),

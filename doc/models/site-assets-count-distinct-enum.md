@@ -1,7 +1,7 @@
 
 # Site Assets Count Distinct Enum
 
-enum: `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`
+enum: `altbeacon_major`, `altbeacon_minor`, `altbeacon_uuid`, `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`, `site_id`
 
 ## Enumeration
 
@@ -11,6 +11,9 @@ enum: `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, 
 
 | Name |
 |  --- |
+| `altbeacon_major` |
+| `altbeacon_minor` |
+| `altbeacon_uuid` |
 | `by` |
 | `device_name` |
 | `eddystone_uid_instance` |
@@ -22,6 +25,7 @@ enum: `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, 
 | `mac` |
 | `map_id` |
 | `name` |
+| `site_id` |
 
 ## Example
 
@@ -33,7 +37,7 @@ import (
 )
 
 func main() {
-    siteAssetsCountDistinct := models.SiteAssetsCountDistinctEnum_IBEACONMAJOR
+    siteAssetsCountDistinct := models.SiteAssetsCountDistinctEnum_MAC
 
 }
 ```

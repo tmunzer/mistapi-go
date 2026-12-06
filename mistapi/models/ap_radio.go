@@ -18,7 +18,7 @@ type ApRadio struct {
 	AntGain5 *int `json:"ant_gain_5,omitempty"`
 	// Antenna gain for 6G - for models with external antenna only
 	AntGain6 *int `json:"ant_gain_6,omitempty"`
-	// enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`
+	// enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`
 	AntennaMode *ApRadioAntennaModeEnum `json:"antenna_mode,omitempty"`
 	// Antenna Mode for AP which supports selectable antennas. enum: `""` (default), `external`, `internal`
 	AntennaSelect *AntennaSelectEnum `json:"antenna_select,omitempty"`

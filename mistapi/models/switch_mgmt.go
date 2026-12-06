@@ -22,6 +22,8 @@ type SwitchMgmt struct {
 	DhcpOptionFqdn *bool `json:"dhcp_option_fqdn,omitempty"`
 	// Whether to suppress alarms when the switch out-of-band management interface is down
 	DisableOobDownAlarm *bool `json:"disable_oob_down_alarm,omitempty"`
+	// Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+	EnableHwResourceMonitor *bool `json:"enable_hw_resource_monitor,omitempty"`
 	// Whether FIPS mode is enabled on the switch
 	FipsEnabled *bool `json:"fips_enabled,omitempty"`
 	// Property key is the user name. For Local user authentication
@@ -51,8 +53,8 @@ type SwitchMgmt struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s SwitchMgmt) String() string {
 	return fmt.Sprintf(
-		"SwitchMgmt[ApAffinityThreshold=%v, CliBanner=%v, CliIdleTimeout=%v, ConfigRevertTimer=%v, DhcpOptionFqdn=%v, DisableOobDownAlarm=%v, FipsEnabled=%v, LocalAccounts=%v, MxedgeProxyHost=%v, MxedgeProxyPort=%v, ProtectRe=%v, Radius=%v, RemoveExistingConfigs=%v, RootPassword=%v, Tacacs=%v, UseMxedgeProxy=%v, AdditionalProperties=%v]",
-		s.ApAffinityThreshold, s.CliBanner, s.CliIdleTimeout, s.ConfigRevertTimer, s.DhcpOptionFqdn, s.DisableOobDownAlarm, s.FipsEnabled, s.LocalAccounts, s.MxedgeProxyHost, s.MxedgeProxyPort, s.ProtectRe, s.Radius, s.RemoveExistingConfigs, s.RootPassword, s.Tacacs, s.UseMxedgeProxy, s.AdditionalProperties)
+		"SwitchMgmt[ApAffinityThreshold=%v, CliBanner=%v, CliIdleTimeout=%v, ConfigRevertTimer=%v, DhcpOptionFqdn=%v, DisableOobDownAlarm=%v, EnableHwResourceMonitor=%v, FipsEnabled=%v, LocalAccounts=%v, MxedgeProxyHost=%v, MxedgeProxyPort=%v, ProtectRe=%v, Radius=%v, RemoveExistingConfigs=%v, RootPassword=%v, Tacacs=%v, UseMxedgeProxy=%v, AdditionalProperties=%v]",
+		s.ApAffinityThreshold, s.CliBanner, s.CliIdleTimeout, s.ConfigRevertTimer, s.DhcpOptionFqdn, s.DisableOobDownAlarm, s.EnableHwResourceMonitor, s.FipsEnabled, s.LocalAccounts, s.MxedgeProxyHost, s.MxedgeProxyPort, s.ProtectRe, s.Radius, s.RemoveExistingConfigs, s.RootPassword, s.Tacacs, s.UseMxedgeProxy, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for SwitchMgmt.
@@ -61,7 +63,7 @@ func (s SwitchMgmt) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"ap_affinity_threshold", "cli_banner", "cli_idle_timeout", "config_revert_timer", "dhcp_option_fqdn", "disable_oob_down_alarm", "fips_enabled", "local_accounts", "mxedge_proxy_host", "mxedge_proxy_port", "protect_re", "radius", "remove_existing_configs", "root_password", "tacacs", "use_mxedge_proxy"); err != nil {
+		"ap_affinity_threshold", "cli_banner", "cli_idle_timeout", "config_revert_timer", "dhcp_option_fqdn", "disable_oob_down_alarm", "enable_hw_resource_monitor", "fips_enabled", "local_accounts", "mxedge_proxy_host", "mxedge_proxy_port", "protect_re", "radius", "remove_existing_configs", "root_password", "tacacs", "use_mxedge_proxy"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -88,6 +90,9 @@ func (s SwitchMgmt) toMap() map[string]any {
 	}
 	if s.DisableOobDownAlarm != nil {
 		structMap["disable_oob_down_alarm"] = s.DisableOobDownAlarm
+	}
+	if s.EnableHwResourceMonitor != nil {
+		structMap["enable_hw_resource_monitor"] = s.EnableHwResourceMonitor
 	}
 	if s.FipsEnabled != nil {
 		structMap["fips_enabled"] = s.FipsEnabled
@@ -130,7 +135,7 @@ func (s *SwitchMgmt) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "ap_affinity_threshold", "cli_banner", "cli_idle_timeout", "config_revert_timer", "dhcp_option_fqdn", "disable_oob_down_alarm", "fips_enabled", "local_accounts", "mxedge_proxy_host", "mxedge_proxy_port", "protect_re", "radius", "remove_existing_configs", "root_password", "tacacs", "use_mxedge_proxy")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "ap_affinity_threshold", "cli_banner", "cli_idle_timeout", "config_revert_timer", "dhcp_option_fqdn", "disable_oob_down_alarm", "enable_hw_resource_monitor", "fips_enabled", "local_accounts", "mxedge_proxy_host", "mxedge_proxy_port", "protect_re", "radius", "remove_existing_configs", "root_password", "tacacs", "use_mxedge_proxy")
 	if err != nil {
 		return err
 	}
@@ -142,6 +147,7 @@ func (s *SwitchMgmt) UnmarshalJSON(input []byte) error {
 	s.ConfigRevertTimer = temp.ConfigRevertTimer
 	s.DhcpOptionFqdn = temp.DhcpOptionFqdn
 	s.DisableOobDownAlarm = temp.DisableOobDownAlarm
+	s.EnableHwResourceMonitor = temp.EnableHwResourceMonitor
 	s.FipsEnabled = temp.FipsEnabled
 	s.LocalAccounts = temp.LocalAccounts
 	s.MxedgeProxyHost = temp.MxedgeProxyHost
@@ -157,20 +163,21 @@ func (s *SwitchMgmt) UnmarshalJSON(input []byte) error {
 
 // tempSwitchMgmt is a temporary struct used for validating the fields of SwitchMgmt.
 type tempSwitchMgmt struct {
-	ApAffinityThreshold   *int                                     `json:"ap_affinity_threshold,omitempty"`
-	CliBanner             *string                                  `json:"cli_banner,omitempty"`
-	CliIdleTimeout        *int                                     `json:"cli_idle_timeout,omitempty"`
-	ConfigRevertTimer     *int                                     `json:"config_revert_timer,omitempty"`
-	DhcpOptionFqdn        *bool                                    `json:"dhcp_option_fqdn,omitempty"`
-	DisableOobDownAlarm   *bool                                    `json:"disable_oob_down_alarm,omitempty"`
-	FipsEnabled           *bool                                    `json:"fips_enabled,omitempty"`
-	LocalAccounts         map[string]ConfigSwitchLocalAccountsUser `json:"local_accounts,omitempty"`
-	MxedgeProxyHost       *string                                  `json:"mxedge_proxy_host,omitempty"`
-	MxedgeProxyPort       *SwitchMgmtMxedgeProxyPort               `json:"mxedge_proxy_port,omitempty"`
-	ProtectRe             *ProtectRe                               `json:"protect_re,omitempty"`
-	Radius                *SwitchRadius                            `json:"radius,omitempty"`
-	RemoveExistingConfigs *bool                                    `json:"remove_existing_configs,omitempty"`
-	RootPassword          *string                                  `json:"root_password,omitempty"`
-	Tacacs                *Tacacs                                  `json:"tacacs,omitempty"`
-	UseMxedgeProxy        *bool                                    `json:"use_mxedge_proxy,omitempty"`
+	ApAffinityThreshold     *int                                     `json:"ap_affinity_threshold,omitempty"`
+	CliBanner               *string                                  `json:"cli_banner,omitempty"`
+	CliIdleTimeout          *int                                     `json:"cli_idle_timeout,omitempty"`
+	ConfigRevertTimer       *int                                     `json:"config_revert_timer,omitempty"`
+	DhcpOptionFqdn          *bool                                    `json:"dhcp_option_fqdn,omitempty"`
+	DisableOobDownAlarm     *bool                                    `json:"disable_oob_down_alarm,omitempty"`
+	EnableHwResourceMonitor *bool                                    `json:"enable_hw_resource_monitor,omitempty"`
+	FipsEnabled             *bool                                    `json:"fips_enabled,omitempty"`
+	LocalAccounts           map[string]ConfigSwitchLocalAccountsUser `json:"local_accounts,omitempty"`
+	MxedgeProxyHost         *string                                  `json:"mxedge_proxy_host,omitempty"`
+	MxedgeProxyPort         *SwitchMgmtMxedgeProxyPort               `json:"mxedge_proxy_port,omitempty"`
+	ProtectRe               *ProtectRe                               `json:"protect_re,omitempty"`
+	Radius                  *SwitchRadius                            `json:"radius,omitempty"`
+	RemoveExistingConfigs   *bool                                    `json:"remove_existing_configs,omitempty"`
+	RootPassword            *string                                  `json:"root_password,omitempty"`
+	Tacacs                  *Tacacs                                  `json:"tacacs,omitempty"`
+	UseMxedgeProxy          *bool                                    `json:"use_mxedge_proxy,omitempty"`
 }

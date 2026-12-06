@@ -44,6 +44,7 @@ func (s *SelfAuditLogs) ListSelfAuditLogs(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

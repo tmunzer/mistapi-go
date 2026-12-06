@@ -52,6 +52,7 @@ func (s *SitesMarvisConfigs) CountSiteMarvisConfigActions(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -138,6 +139,7 @@ func (s *SitesMarvisConfigs) SearchSiteMarvisConfigActions(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -210,6 +212,7 @@ func (s *SitesMarvisConfigs) DeleteSiteMarvisConfigAction(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -248,6 +251,7 @@ func (s *SitesMarvisConfigs) SubmitSiteMarvisConfigFeedback(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

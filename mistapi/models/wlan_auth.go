@@ -14,6 +14,8 @@ import (
 type WlanAuth struct {
 	// SAE anti-clogging token threshold
 	AnticlogThreshold *int `json:"anticlog_threshold,omitempty"`
+	// Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+	DisableGtkRekey *bool `json:"disable_gtk_rekey,omitempty"`
 	// Whether to trigger EAP reauth when the session ends
 	EapReauth *bool `json:"eap_reauth,omitempty"`
 	// Enable Beacon Protection; default is false for better compatibility
@@ -47,8 +49,8 @@ type WlanAuth struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (w WlanAuth) String() string {
 	return fmt.Sprintf(
-		"WlanAuth[AnticlogThreshold=%v, EapReauth=%v, EnableBeaconProtection=%v, EnableGcmp256=%v, EnableMacAuth=%v, KeyIdx=%v, Keys=%v, MultiPskOnly=%v, Owe=%v, Pairwise=%v, PrivateWlan=%v, Psk=%v, Type=%v, WepAsSecondaryAuth=%v, AdditionalProperties=%v]",
-		w.AnticlogThreshold, w.EapReauth, w.EnableBeaconProtection, w.EnableGcmp256, w.EnableMacAuth, w.KeyIdx, w.Keys, w.MultiPskOnly, w.Owe, w.Pairwise, w.PrivateWlan, w.Psk, w.Type, w.WepAsSecondaryAuth, w.AdditionalProperties)
+		"WlanAuth[AnticlogThreshold=%v, DisableGtkRekey=%v, EapReauth=%v, EnableBeaconProtection=%v, EnableGcmp256=%v, EnableMacAuth=%v, KeyIdx=%v, Keys=%v, MultiPskOnly=%v, Owe=%v, Pairwise=%v, PrivateWlan=%v, Psk=%v, Type=%v, WepAsSecondaryAuth=%v, AdditionalProperties=%v]",
+		w.AnticlogThreshold, w.DisableGtkRekey, w.EapReauth, w.EnableBeaconProtection, w.EnableGcmp256, w.EnableMacAuth, w.KeyIdx, w.Keys, w.MultiPskOnly, w.Owe, w.Pairwise, w.PrivateWlan, w.Psk, w.Type, w.WepAsSecondaryAuth, w.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for WlanAuth.
@@ -57,7 +59,7 @@ func (w WlanAuth) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(w.AdditionalProperties,
-		"anticlog_threshold", "eap_reauth", "enable_beacon_protection", "enable_gcmp256", "enable_mac_auth", "key_idx", "keys", "multi_psk_only", "owe", "pairwise", "private_wlan", "psk", "type", "wep_as_secondary_auth"); err != nil {
+		"anticlog_threshold", "disable_gtk_rekey", "eap_reauth", "enable_beacon_protection", "enable_gcmp256", "enable_mac_auth", "key_idx", "keys", "multi_psk_only", "owe", "pairwise", "private_wlan", "psk", "type", "wep_as_secondary_auth"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(w.toMap())
@@ -69,6 +71,9 @@ func (w WlanAuth) toMap() map[string]any {
 	MergeAdditionalProperties(structMap, w.AdditionalProperties)
 	if w.AnticlogThreshold != nil {
 		structMap["anticlog_threshold"] = w.AnticlogThreshold
+	}
+	if w.DisableGtkRekey != nil {
+		structMap["disable_gtk_rekey"] = w.DisableGtkRekey
 	}
 	if w.EapReauth != nil {
 		structMap["eap_reauth"] = w.EapReauth
@@ -126,13 +131,14 @@ func (w *WlanAuth) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "anticlog_threshold", "eap_reauth", "enable_beacon_protection", "enable_gcmp256", "enable_mac_auth", "key_idx", "keys", "multi_psk_only", "owe", "pairwise", "private_wlan", "psk", "type", "wep_as_secondary_auth")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "anticlog_threshold", "disable_gtk_rekey", "eap_reauth", "enable_beacon_protection", "enable_gcmp256", "enable_mac_auth", "key_idx", "keys", "multi_psk_only", "owe", "pairwise", "private_wlan", "psk", "type", "wep_as_secondary_auth")
 	if err != nil {
 		return err
 	}
 	w.AdditionalProperties = additionalProperties
 
 	w.AnticlogThreshold = temp.AnticlogThreshold
+	w.DisableGtkRekey = temp.DisableGtkRekey
 	w.EapReauth = temp.EapReauth
 	w.EnableBeaconProtection = temp.EnableBeaconProtection
 	w.EnableGcmp256 = temp.EnableGcmp256
@@ -152,6 +158,7 @@ func (w *WlanAuth) UnmarshalJSON(input []byte) error {
 // tempWlanAuth is a temporary struct used for validating the fields of WlanAuth.
 type tempWlanAuth struct {
 	AnticlogThreshold      *int                       `json:"anticlog_threshold,omitempty"`
+	DisableGtkRekey        *bool                      `json:"disable_gtk_rekey,omitempty"`
 	EapReauth              *bool                      `json:"eap_reauth,omitempty"`
 	EnableBeaconProtection *bool                      `json:"enable_beacon_protection,omitempty"`
 	EnableGcmp256          *bool                      `json:"enable_gcmp256,omitempty"`

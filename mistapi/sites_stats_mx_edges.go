@@ -43,6 +43,7 @@ func (s *SitesStatsMxEdges) ListSiteMxEdgesStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -97,6 +98,7 @@ func (s *SitesStatsMxEdges) GetSiteMxEdgeStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

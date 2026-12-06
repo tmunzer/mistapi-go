@@ -12,6 +12,8 @@ import (
 // ConstAlarmDefinition represents a ConstAlarmDefinition struct.
 // Alarm type definition returned by the constants API
 type ConstAlarmDefinition struct {
+	// Whether the alarm type is enabled by default (e.g. the Switch PEM alarm `sw_alarm_chassis_pem` is enabled by default)
+	DefaultEnabled *bool `json:"default_enabled,omitempty"`
 	// Description of the alarm type
 	Display string `json:"display"`
 	// Sample alarm payload returned for this alarm type
@@ -33,8 +35,8 @@ type ConstAlarmDefinition struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (c ConstAlarmDefinition) String() string {
 	return fmt.Sprintf(
-		"ConstAlarmDefinition[Display=%v, Example=%v, Fields=%v, Group=%v, Key=%v, MarvisSuggestionCategory=%v, Severity=%v, AdditionalProperties=%v]",
-		c.Display, c.Example, c.Fields, c.Group, c.Key, c.MarvisSuggestionCategory, c.Severity, c.AdditionalProperties)
+		"ConstAlarmDefinition[DefaultEnabled=%v, Display=%v, Example=%v, Fields=%v, Group=%v, Key=%v, MarvisSuggestionCategory=%v, Severity=%v, AdditionalProperties=%v]",
+		c.DefaultEnabled, c.Display, c.Example, c.Fields, c.Group, c.Key, c.MarvisSuggestionCategory, c.Severity, c.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for ConstAlarmDefinition.
@@ -43,7 +45,7 @@ func (c ConstAlarmDefinition) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(c.AdditionalProperties,
-		"display", "example", "fields", "group", "key", "marvis_suggestion_category", "severity"); err != nil {
+		"default_enabled", "display", "example", "fields", "group", "key", "marvis_suggestion_category", "severity"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(c.toMap())
@@ -53,6 +55,9 @@ func (c ConstAlarmDefinition) MarshalJSON() (
 func (c ConstAlarmDefinition) toMap() map[string]any {
 	structMap := make(map[string]any)
 	MergeAdditionalProperties(structMap, c.AdditionalProperties)
+	if c.DefaultEnabled != nil {
+		structMap["default_enabled"] = c.DefaultEnabled
+	}
 	structMap["display"] = c.Display
 	if c.Example != nil {
 		structMap["example"] = c.Example
@@ -79,12 +84,13 @@ func (c *ConstAlarmDefinition) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "display", "example", "fields", "group", "key", "marvis_suggestion_category", "severity")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "default_enabled", "display", "example", "fields", "group", "key", "marvis_suggestion_category", "severity")
 	if err != nil {
 		return err
 	}
 	c.AdditionalProperties = additionalProperties
 
+	c.DefaultEnabled = temp.DefaultEnabled
 	c.Display = *temp.Display
 	c.Example = temp.Example
 	c.Fields = *temp.Fields
@@ -97,6 +103,7 @@ func (c *ConstAlarmDefinition) UnmarshalJSON(input []byte) error {
 
 // tempConstAlarmDefinition is a temporary struct used for validating the fields of ConstAlarmDefinition.
 type tempConstAlarmDefinition struct {
+	DefaultEnabled           *bool        `json:"default_enabled,omitempty"`
 	Display                  *string      `json:"display"`
 	Example                  *interface{} `json:"example,omitempty"`
 	Fields                   *[]string    `json:"fields"`

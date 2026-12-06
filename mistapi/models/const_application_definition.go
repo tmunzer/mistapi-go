@@ -10,11 +10,11 @@ import (
 // ConstApplicationDefinition represents a ConstApplicationDefinition struct.
 // Application definition recognized by Juniper Devices
 type ConstApplicationDefinition struct {
-	// Whether an AppID is defined for this application
+	// Whether it can be used as an app in Service for gateways
 	AppId *bool `json:"app_id,omitempty"`
 	// URL of the application icon image, when one is available
 	AppImageUrl *string `json:"app_image_url,omitempty"`
-	// Whether an application probe is available for this application
+	// Whether it can be used for app_probing for SRX
 	AppProbe *bool `json:"app_probe,omitempty"`
 	// Application category key associated with this application
 	Category *string `json:"category,omitempty"`

@@ -41,6 +41,7 @@ func (o *OrgsGatewayTemplates) ListOrgGatewayTemplates(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -85,6 +86,7 @@ func (o *OrgsGatewayTemplates) CreateOrgGatewayTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -125,6 +127,7 @@ func (o *OrgsGatewayTemplates) DeleteOrgGatewayTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -158,6 +161,7 @@ func (o *OrgsGatewayTemplates) GetOrgGatewayTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -195,6 +199,7 @@ func (o *OrgsGatewayTemplates) UpdateOrgGatewayTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

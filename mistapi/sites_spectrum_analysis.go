@@ -38,6 +38,7 @@ func (s *SitesSpectrumAnalysis) GetSiteRunningSpectrumAnalysis(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -75,6 +76,8 @@ func (s *SitesSpectrumAnalysis) GetSiteRunningSpectrumAnalysis(
 // "channel": "/sites/4ac1dcf4-9d8b-7211-65c4-057819f0862b/analyze_spectrum",
 // "data": {
 // "session": "session_id",
+// "device_id": "00000000-0000-0000-1000-5c5b35000000",
+// "sweep": 1,
 // "fft_samples": [
 // {
 // "frequency": 2437.0,
@@ -94,6 +97,7 @@ func (s *SitesSpectrumAnalysis) GetSiteRunningSpectrumAnalysis(
 // }
 // }
 // ```
+// `device_id` is the device running the analysis and `sweep` is the sweep number of the analysis the samples belong to
 func (s *SitesSpectrumAnalysis) InitiateSiteAnalyzeSpectrum(
 	ctx context.Context,
 	siteId uuid.UUID,
@@ -106,6 +110,7 @@ func (s *SitesSpectrumAnalysis) InitiateSiteAnalyzeSpectrum(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -149,6 +154,7 @@ func (s *SitesSpectrumAnalysis) ListSiteSpectrumAnalysis(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

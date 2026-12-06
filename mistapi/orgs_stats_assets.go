@@ -43,6 +43,7 @@ func (o *OrgsStatsAssets) ListOrgAssetsStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -81,7 +82,7 @@ func (o *OrgsStatsAssets) ListOrgAssetsStats(
 // CountOrgAssetsByDistanceField takes context, orgId, distinct, limit as parameters and
 // returns an models.ApiResponse with models.ResponseCount data and
 // an error if there was an issue with the request or response.
-// Count organization asset statistics grouped by a distinct asset attribute, such as MAC address, site, map, iBeacon UUID, iBeacon major, or iBeacon minor.
+// Count organization asset statistics grouped by a distinct asset attribute, such as MAC address, site, map, iBeacon, AltBeacon or Eddystone identifiers, asset name, device name, or the source that identified the asset. Defaults to `site_id`.
 func (o *OrgsStatsAssets) CountOrgAssetsByDistanceField(
 	ctx context.Context,
 	orgId uuid.UUID,
@@ -95,6 +96,7 @@ func (o *OrgsStatsAssets) CountOrgAssetsByDistanceField(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -121,10 +123,10 @@ func (o *OrgsStatsAssets) CountOrgAssetsByDistanceField(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchOrgAssets takes context, orgId, siteId, mac, deviceName, name, mapId, ibeaconUuid, ibeaconMajor, ibeaconMinor, eddystoneUidNamespace, eddystoneUidInstance, eddystoneUrl, apMac, beam, rssi, limit, start, end, duration, sort, searchAfter as parameters and
+// SearchOrgAssets takes context, orgId, siteId, mac, deviceName, name, mapId, ibeaconUuid, ibeaconMajor, ibeaconMinor, altbeaconUuid, altbeaconMajor, altbeaconMinor, eddystoneUidNamespace, eddystoneUidInstance, eddystoneUrl, by, apMac, beam, rssi, limit, start, end, duration, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseStatsAssets data and
 // an error if there was an issue with the request or response.
-// Search BLE asset statistics with filters for site, MAC address, asset name, map, iBeacon or Eddystone identifiers, reporting AP MAC address, RSSI, beam, and time range. Supports pagination and sorting.
+// Search BLE asset statistics with filters for site, MAC address, asset name, map, iBeacon, AltBeacon or Eddystone identifiers, the source that identified the asset, reporting AP MAC address, RSSI, beam, and time range. Supports pagination and sorting.
 func (o *OrgsStatsAssets) SearchOrgAssets(
 	ctx context.Context,
 	orgId uuid.UUID,
@@ -136,9 +138,13 @@ func (o *OrgsStatsAssets) SearchOrgAssets(
 	ibeaconUuid *string,
 	ibeaconMajor *string,
 	ibeaconMinor *string,
+	altbeaconUuid *string,
+	altbeaconMajor *string,
+	altbeaconMinor *string,
 	eddystoneUidNamespace *string,
 	eddystoneUidInstance *string,
 	eddystoneUrl *string,
+	by *string,
 	apMac *string,
 	beam *int,
 	rssi *int,
@@ -156,6 +162,7 @@ func (o *OrgsStatsAssets) SearchOrgAssets(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -189,6 +196,15 @@ func (o *OrgsStatsAssets) SearchOrgAssets(
 	if ibeaconMinor != nil {
 		req.QueryParam("ibeacon_minor", *ibeaconMinor)
 	}
+	if altbeaconUuid != nil {
+		req.QueryParam("altbeacon_uuid", *altbeaconUuid)
+	}
+	if altbeaconMajor != nil {
+		req.QueryParam("altbeacon_major", *altbeaconMajor)
+	}
+	if altbeaconMinor != nil {
+		req.QueryParam("altbeacon_minor", *altbeaconMinor)
+	}
 	if eddystoneUidNamespace != nil {
 		req.QueryParam("eddystone_uid_namespace", *eddystoneUidNamespace)
 	}
@@ -197,6 +213,9 @@ func (o *OrgsStatsAssets) SearchOrgAssets(
 	}
 	if eddystoneUrl != nil {
 		req.QueryParam("eddystone_url", *eddystoneUrl)
+	}
+	if by != nil {
+		req.QueryParam("by", *by)
 	}
 	if apMac != nil {
 		req.QueryParam("ap_mac", *apMac)

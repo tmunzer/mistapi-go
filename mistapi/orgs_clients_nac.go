@@ -58,6 +58,7 @@ func (o *OrgsClientsNAC) CountOrgNacClients(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -159,6 +160,7 @@ func (o *OrgsClientsNAC) CountOrgNacClientEvents(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -197,7 +199,7 @@ func (o *OrgsClientsNAC) CountOrgNacClientEvents(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchOrgNacClientEvents takes context, orgId, mType, nacruleId, nacruleMatched, dryrunNacruleId, dryrunNacruleMatched, authType, vlan, nasVendor, bssid, idpId, idpRole, idpUsername, respAttrs, ssid, username, siteId, ap, randomMac, mac, usermacLabel, text, nasIp, ingressVlan, limit, start, end, duration, sort, searchAfter as parameters and
+// SearchOrgNacClientEvents takes context, orgId, mType, nacruleId, nacruleMatched, dryrunNacruleId, dryrunNacruleMatched, authType, vlan, nasVendor, bssid, idpId, idpRole, idpUsername, respAttrs, ssid, username, siteId, ap, randomMac, mac, usermacLabel, text, nasIp, nasIp6, ingressVlan, limit, start, end, duration, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseEventsNacClientSearch data and
 // an error if there was an issue with the request or response.
 // Search NAC client authentication event records across the organization with filters for authentication, NAC rule, identity provider, RADIUS, network, endpoint, site, and time attributes.
@@ -226,6 +228,7 @@ func (o *OrgsClientsNAC) SearchOrgNacClientEvents(
 	usermacLabel *string,
 	text *string,
 	nasIp *string,
+	nasIp6 *string,
 	ingressVlan *string,
 	limit *int,
 	start *string,
@@ -241,6 +244,7 @@ func (o *OrgsClientsNAC) SearchOrgNacClientEvents(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -316,6 +320,9 @@ func (o *OrgsClientsNAC) SearchOrgNacClientEvents(
 	if nasIp != nil {
 		req.QueryParam("nas_ip", *nasIp)
 	}
+	if nasIp6 != nil {
+		req.QueryParam("nas_ip6", *nasIp6)
+	}
 	if ingressVlan != nil {
 		req.QueryParam("ingress_vlan", *ingressVlan)
 	}
@@ -348,7 +355,7 @@ func (o *OrgsClientsNAC) SearchOrgNacClientEvents(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchOrgNacClients takes context, orgId, ap, authType, certExpiryDuration, edrManaged, edrProviders, edrStatus, family, hostname, idpId, mac, mdmCompliance, mdmProvider, mdmManaged, mfg, model, nacruleName, nacruleId, nacruleMatched, nasVendor, nasIp, ingressVlan, os, ssid, status, text, mType, usermacLabel, username, vlan, siteId, limit, start, end, duration, sort, searchAfter as parameters and
+// SearchOrgNacClients takes context, orgId, ap, authType, certExpiryDuration, edrManaged, edrProviders, edrStatus, family, hostname, idpId, mac, mdmCompliance, mdmProvider, mdmManaged, mfg, model, nacruleName, nacruleId, nacruleMatched, nasVendor, nasIp, nasIp6, ingressVlan, os, ssid, status, text, mType, usermacLabel, username, vlan, siteId, limit, start, end, duration, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseClientNacSearch data and
 // an error if there was an issue with the request or response.
 // Search NAC client records across the organization with filters for authentication, endpoint posture, identity, network, NAC rule, site, and time attributes.
@@ -375,6 +382,7 @@ func (o *OrgsClientsNAC) SearchOrgNacClients(
 	nacruleMatched *bool,
 	nasVendor *string,
 	nasIp *string,
+	nasIp6 *string,
 	ingressVlan *string,
 	os *string,
 	ssid *string,
@@ -399,6 +407,7 @@ func (o *OrgsClientsNAC) SearchOrgNacClients(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -467,6 +476,9 @@ func (o *OrgsClientsNAC) SearchOrgNacClients(
 	}
 	if nasIp != nil {
 		req.QueryParam("nas_ip", *nasIp)
+	}
+	if nasIp6 != nil {
+		req.QueryParam("nas_ip6", *nasIp6)
 	}
 	if ingressVlan != nil {
 		req.QueryParam("ingress_vlan", *ingressVlan)
@@ -544,6 +556,7 @@ func (o *OrgsClientsNAC) SendOrgNacClientCoA(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

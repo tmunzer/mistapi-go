@@ -40,6 +40,7 @@ func (s *SitesDevicesWireless) ListSiteDeviceRadioChannels(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -79,6 +80,7 @@ func (s *SitesDevicesWireless) GetSiteDeviceIotPort(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -118,6 +120,7 @@ func (s *SitesDevicesWireless) SetSiteDeviceIotPort(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -162,6 +165,7 @@ func (s *SitesDevicesWireless) StartSiteDeviceZigbeeEventTrail(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -198,6 +202,7 @@ func (s *SitesDevicesWireless) StopSiteDeviceZigbeeJoin(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -254,6 +259,7 @@ func (s *SitesDevicesWireless) EnableSiteDeviceZigbeeJoin(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -295,6 +301,7 @@ func (s *SitesDevicesWireless) KickSiteDeviceZigbeeClients(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -336,6 +343,7 @@ func (s *SitesDevicesWireless) StartSiteDeviceZigbeePacketTrail(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

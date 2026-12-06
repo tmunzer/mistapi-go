@@ -19,7 +19,15 @@ type ApZigbee struct {
 	// Extended PAN ID in hex string format; only applicable when `pan_id` is also specified
 	ExtendedPanId Optional[string] `json:"extended_pan_id"`
 	// PAN ID in hex string format; if not specified, assigned automatically
-	PanId                Optional[string]       `json:"pan_id"`
+	PanId Optional[string] `json:"pan_id"`
+	// Zigbee transmit power. Only if `power_mode`==`custom`
+	Power *int `json:"power,omitempty"`
+	// enum: `custom`, `default`
+	PowerMode *ApZigbeePowerModeEnum `json:"power_mode,omitempty"`
+	// enum: `visionline`, `vostio`
+	Type *ApZigbeeTypeEnum `json:"type,omitempty"`
+	// If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+	VostioNetworkId      *string                `json:"vostio_network_id,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"_"`
 }
 
@@ -27,8 +35,8 @@ type ApZigbee struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (a ApZigbee) String() string {
 	return fmt.Sprintf(
-		"ApZigbee[AllowJoin=%v, Channel=%v, Enabled=%v, ExtendedPanId=%v, PanId=%v, AdditionalProperties=%v]",
-		a.AllowJoin, a.Channel, a.Enabled, a.ExtendedPanId, a.PanId, a.AdditionalProperties)
+		"ApZigbee[AllowJoin=%v, Channel=%v, Enabled=%v, ExtendedPanId=%v, PanId=%v, Power=%v, PowerMode=%v, Type=%v, VostioNetworkId=%v, AdditionalProperties=%v]",
+		a.AllowJoin, a.Channel, a.Enabled, a.ExtendedPanId, a.PanId, a.Power, a.PowerMode, a.Type, a.VostioNetworkId, a.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for ApZigbee.
@@ -37,7 +45,7 @@ func (a ApZigbee) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(a.AdditionalProperties,
-		"allow_join", "channel", "enabled", "extended_pan_id", "pan_id"); err != nil {
+		"allow_join", "channel", "enabled", "extended_pan_id", "pan_id", "power", "power_mode", "type", "vostio_network_id"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(a.toMap())
@@ -70,6 +78,18 @@ func (a ApZigbee) toMap() map[string]any {
 			structMap["pan_id"] = nil
 		}
 	}
+	if a.Power != nil {
+		structMap["power"] = a.Power
+	}
+	if a.PowerMode != nil {
+		structMap["power_mode"] = a.PowerMode
+	}
+	if a.Type != nil {
+		structMap["type"] = a.Type
+	}
+	if a.VostioNetworkId != nil {
+		structMap["vostio_network_id"] = a.VostioNetworkId
+	}
 	return structMap
 }
 
@@ -81,7 +101,7 @@ func (a *ApZigbee) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "allow_join", "channel", "enabled", "extended_pan_id", "pan_id")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "allow_join", "channel", "enabled", "extended_pan_id", "pan_id", "power", "power_mode", "type", "vostio_network_id")
 	if err != nil {
 		return err
 	}
@@ -92,14 +112,22 @@ func (a *ApZigbee) UnmarshalJSON(input []byte) error {
 	a.Enabled = temp.Enabled
 	a.ExtendedPanId = temp.ExtendedPanId
 	a.PanId = temp.PanId
+	a.Power = temp.Power
+	a.PowerMode = temp.PowerMode
+	a.Type = temp.Type
+	a.VostioNetworkId = temp.VostioNetworkId
 	return nil
 }
 
 // tempApZigbee is a temporary struct used for validating the fields of ApZigbee.
 type tempApZigbee struct {
-	AllowJoin     *ApZigbeeAllowJoinEnum `json:"allow_join,omitempty"`
-	Channel       *int                   `json:"channel,omitempty"`
-	Enabled       *bool                  `json:"enabled,omitempty"`
-	ExtendedPanId Optional[string]       `json:"extended_pan_id"`
-	PanId         Optional[string]       `json:"pan_id"`
+	AllowJoin       *ApZigbeeAllowJoinEnum `json:"allow_join,omitempty"`
+	Channel         *int                   `json:"channel,omitempty"`
+	Enabled         *bool                  `json:"enabled,omitempty"`
+	ExtendedPanId   Optional[string]       `json:"extended_pan_id"`
+	PanId           Optional[string]       `json:"pan_id"`
+	Power           *int                   `json:"power,omitempty"`
+	PowerMode       *ApZigbeePowerModeEnum `json:"power_mode,omitempty"`
+	Type            *ApZigbeeTypeEnum      `json:"type,omitempty"`
+	VostioNetworkId *string                `json:"vostio_network_id,omitempty"`
 }

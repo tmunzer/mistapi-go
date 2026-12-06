@@ -66,6 +66,7 @@ func (s *SitesSyntheticTests) StartSiteSwitchRadiusSyntheticTest(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -106,6 +107,7 @@ func (s *SitesSyntheticTests) GetSiteDeviceSyntheticTest(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -147,6 +149,7 @@ func (s *SitesSyntheticTests) TriggerSiteDeviceSyntheticTest(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -184,6 +187,7 @@ func (s *SitesSyntheticTests) TriggerSiteSyntheticTest(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -236,6 +240,7 @@ func (s *SitesSyntheticTests) SearchSiteSyntheticTest(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

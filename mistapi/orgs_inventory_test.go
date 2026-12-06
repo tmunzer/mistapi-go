@@ -400,3 +400,53 @@ func TestOrgsInventoryTestSearchOrgInventory1(t *testing.T) {
 	expected := `{"limit":1000,"results":[{"last_disconnected":1616109044,"last_name_change":1784007045.409,"mac":"f01c2df166e0","magic":"WVTFBLTNPXD23H2","master":true,"members":[{"mac":"f01c2df166e0","model":"EX4300-48P","serial":"PD3714460200"}],"model":"EX4300-48P","name":"mist-wa-ex4300-VC","org_id":"9b853544-51e4-45fb-81ac-a442e4a111d0","serial":"PD3714460200","site_id":"01dc141d-b6af-4baa-b00f-0e31ef954c4f","sku":"EX4300-48P","status":"disconnected","timestamp":1616108044,"type":"switch","vc_mac":"f01c2df166e0","version":"21.4R3.5"}],"total":1}`
 	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
 }
+
+// TestOrgsInventoryTestUpdateOrgInventoryModel tests the behavior of the OrgsInventory
+func TestOrgsInventoryTestUpdateOrgInventoryModel(t *testing.T) {
+	ctx := context.Background()
+	orgId, errUUID := uuid.Parse("000000ab-00ab-00ab-00ab-0000000000ab")
+	if errUUID != nil {
+		t.Error(errUUID)
+	}
+	var body []models.InventoryUpdateModel
+	errBody := json.Unmarshal([]byte(`[{"mac":"aff827549235","model":"MX304"},{"mac":"8396cd006c8c","model":"PTX10004"}]`), &body)
+	if errBody != nil {
+		t.Errorf("Cannot parse the model object.")
+	}
+	apiResponse, err := orgsInventory.UpdateOrgInventoryModel(ctx, orgId, body)
+	if err != nil {
+		t.Errorf("Endpoint call failed: %v", err)
+	}
+	testHelper.CheckResponseStatusCode(t, apiResponse.Response.StatusCode, 200)
+	expectedHeaders := []testHelper.TestHeader{
+		testHelper.NewTestHeader(true, "Content-Type", "application/json"),
+	}
+	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
+	expected := `{"error":["8396cd006c8c"],"reason":["invalid model for JNP10004-CHAS"],"success":["aff827549235"]}`
+	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
+}
+
+// TestOrgsInventoryTestUpdateOrgInventoryModel1 tests the behavior of the OrgsInventory
+func TestOrgsInventoryTestUpdateOrgInventoryModel1(t *testing.T) {
+	ctx := context.Background()
+	orgId, errUUID := uuid.Parse("000000ab-00ab-00ab-00ab-0000000000ab")
+	if errUUID != nil {
+		t.Error(errUUID)
+	}
+	var body []models.InventoryUpdateModel
+	errBody := json.Unmarshal([]byte(`[{"mac":"aff827549235","model":"MX304"},{"mac":"8396cd006c8c","model":"PTX10004"}]`), &body)
+	if errBody != nil {
+		t.Errorf("Cannot parse the model object.")
+	}
+	apiResponse, err := orgsInventory.UpdateOrgInventoryModel(ctx, orgId, body)
+	if err != nil {
+		t.Errorf("Endpoint call failed: %v", err)
+	}
+	testHelper.CheckResponseStatusCode(t, apiResponse.Response.StatusCode, 200)
+	expectedHeaders := []testHelper.TestHeader{
+		testHelper.NewTestHeader(true, "Content-Type", "application/vnd.api+json"),
+	}
+	testHelper.CheckResponseHeaders(t, apiResponse.Response.Header, expectedHeaders, true)
+	expected := `{"error":["8396cd006c8c"],"reason":["invalid model for JNP10004-CHAS"],"success":["aff827549235"]}`
+	testHelper.KeysBodyMatcher(t, expected, apiResponse.Response.Body, false, false)
+}

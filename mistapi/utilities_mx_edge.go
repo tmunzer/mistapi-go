@@ -39,6 +39,7 @@ func (u *UtilitiesMxEdge) PreemptSitesMxTunnel(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

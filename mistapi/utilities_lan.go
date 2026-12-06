@@ -40,6 +40,7 @@ func (u *UtilitiesLAN) ReauthOrgDot1xWiredClient(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -80,6 +81,7 @@ func (u *UtilitiesLAN) ClearSiteMultipleDevicePendingVersion(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -121,6 +123,7 @@ func (u *UtilitiesLAN) RestoreSiteMultipleDeviceBackupVersion(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -158,6 +161,7 @@ func (u *UtilitiesLAN) UpgradeSiteDevicesBios(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -195,6 +199,7 @@ func (u *UtilitiesLAN) UpgradeSiteDevicesFpga(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -214,6 +219,55 @@ func (u *UtilitiesLAN) UpgradeSiteDevicesFpga(
 		return httpCtx.Response, err
 	}
 	return httpCtx.Response, err
+}
+
+// AddSiteDeviceGbpTag takes context, siteId, deviceId, body as parameters and
+// returns an models.ApiResponse with map[string]int data and
+// an error if there was an issue with the request or response.
+// Incrementally add GBP (Group Based Policy) tags for wired-client MACs on a specific switch. The request is a `{mac: gbp_tag}` map, so many MACs can be batched in one call and each MAC carries exactly one tag. The switch resolves each MAC to its port from live state and owns the lifecycle/cleanup (e.g. removal when the client leaves). This is an incremental operation, send only the MACs to add, not the full desired list.
+// The batch is all-or-nothing: if any entry is invalid, nothing is sent to the switch and the response lists every invalid entry.
+// **Validation**
+// * MACs must be valid, any common format is accepted (e.g. `b0:c4:e7:00:15:43`) and normalized to lowercase hex
+// * The GBP tag must be an integer in `[1, 65535]`
+// * Two keys normalizing to the same MAC with different tags are rejected
+// * At most 8000 MACs per request
+// The response is the normalized map forwarded to the switch as the `add-gbp-tag` device command.
+func (u *UtilitiesLAN) AddSiteDeviceGbpTag(
+	ctx context.Context,
+	siteId uuid.UUID,
+	deviceId uuid.UUID,
+	body map[string]int) (
+	models.ApiResponse[map[string]int],
+	error) {
+	req := u.prepareRequest(ctx, "POST", "/api/v1/sites/%v/devices/%v/add_gbp_tag")
+	req.AppendTemplateParams(siteId, deviceId)
+	req.Authenticate(
+		NewOrAuth(
+			NewAuth("apiToken"),
+			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
+		),
+	)
+	req.AppendErrors(map[string]https.ErrorBuilder[error]{
+		"400": {Message: "Bad Request, the batch contains invalid entries", Unmarshaller: errors.NewResponseDeviceGbpTagInvalid},
+		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
+		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
+		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
+		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
+	})
+	req.Header("Content-Type", "application/json")
+	if body != nil {
+		req.Json(body)
+	}
+
+	var result map[string]int
+	decoder, resp, err := req.CallAsJson()
+	if err != nil {
+		return models.NewApiResponse(result, resp), err
+	}
+
+	result, err = utilities.DecodeResults[map[string]int](decoder)
+	return models.NewApiResponse(result, resp), err
 }
 
 // CableTestFromSwitch takes context, siteId, deviceId, body as parameters and
@@ -251,6 +305,7 @@ func (u *UtilitiesLAN) CableTestFromSwitch(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -296,6 +351,7 @@ func (u *UtilitiesLAN) ClearBpduErrorsFromPortsOnSwitch(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -334,6 +390,7 @@ func (u *UtilitiesLAN) ClearSiteDeviceDot1xSession(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -375,6 +432,7 @@ func (u *UtilitiesLAN) ClearAllLearnedMacsFromPortOnSwitch(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -416,6 +474,7 @@ func (u *UtilitiesLAN) ClearSiteDevicePendingVersion(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -433,12 +492,12 @@ func (u *UtilitiesLAN) ClearSiteDevicePendingVersion(
 	return httpCtx.Response, err
 }
 
-// SearchSiteDeviceFlowRecords takes context, siteId, deviceId, start, end, limit, sort, srcIp, dstIp, srcPort, dstPort, protocol, state, direction, searchAfter as parameters and
+// SearchSiteDeviceFlows takes context, siteId, deviceId, start, end, limit, sort, srcIp, dstIp, srcPort, dstPort, protocol, state, direction, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseDeviceFlowRecordsSearch data and
 // an error if there was an issue with the request or response.
-// Search network flow records for a specific device within a site.
+// Search network flows for a specific device within a site.
 // Note: Only supported for switch devices. The device must be manageable. The `device_mac` is automatically scoped to the device in the URL path and cannot be overridden by query parameter.
-func (u *UtilitiesLAN) SearchSiteDeviceFlowRecords(
+func (u *UtilitiesLAN) SearchSiteDeviceFlows(
 	ctx context.Context,
 	siteId uuid.UUID,
 	deviceId uuid.UUID,
@@ -456,16 +515,13 @@ func (u *UtilitiesLAN) SearchSiteDeviceFlowRecords(
 	searchAfter *string) (
 	models.ApiResponse[models.ResponseDeviceFlowRecordsSearch],
 	error) {
-	req := u.prepareRequest(
-		ctx,
-		"GET",
-		"/api/v1/sites/%v/devices/%v/flow_records/search",
-	)
+	req := u.prepareRequest(ctx, "GET", "/api/v1/sites/%v/devices/%v/flows/search")
 	req.AppendTemplateParams(siteId, deviceId)
 	req.Authenticate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -538,6 +594,7 @@ func (u *UtilitiesLAN) PollSiteSwitchStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -553,6 +610,57 @@ func (u *UtilitiesLAN) PollSiteSwitchStats(
 		return httpCtx.Response, err
 	}
 	return httpCtx.Response, err
+}
+
+// RemoveSiteDeviceGbpTag takes context, siteId, deviceId, body as parameters and
+// returns an models.ApiResponse with map[string]interface{} data and
+// an error if there was an issue with the request or response.
+// Incrementally remove GBP (Group Based Policy) tags for wired-client MACs on a specific switch. The request is a map of MAC to `null` (the tag is not needed to remove, any value is ignored), so many MACs can be batched in one call. The switch resolves each MAC to its port from live state and owns the lifecycle/cleanup. This is an incremental operation, send only the MACs to remove, not the full desired list.
+// The batch is all-or-nothing: if any entry is invalid, nothing is sent to the switch and the response lists every invalid entry.
+// **Validation**
+// * MACs must be valid, any common format is accepted (e.g. `b0:c4:e7:00:15:43`) and normalized to lowercase hex
+// * At most 8000 MACs per request
+// The response is the normalized map forwarded to the switch as the `remove-gbp-tag` device command.
+func (u *UtilitiesLAN) RemoveSiteDeviceGbpTag(
+	ctx context.Context,
+	siteId uuid.UUID,
+	deviceId uuid.UUID,
+	body map[string]interface{}) (
+	models.ApiResponse[map[string]interface{}],
+	error) {
+	req := u.prepareRequest(
+		ctx,
+		"POST",
+		"/api/v1/sites/%v/devices/%v/remove_gbp_tag",
+	)
+	req.AppendTemplateParams(siteId, deviceId)
+	req.Authenticate(
+		NewOrAuth(
+			NewAuth("apiToken"),
+			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
+		),
+	)
+	req.AppendErrors(map[string]https.ErrorBuilder[error]{
+		"400": {Message: "Bad Request, the batch contains invalid entries", Unmarshaller: errors.NewResponseDeviceGbpTagInvalid},
+		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
+		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
+		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
+		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
+	})
+	req.Header("Content-Type", "application/json")
+	if body != nil {
+		req.Json(body)
+	}
+
+	var result map[string]interface{}
+	decoder, resp, err := req.CallAsJson()
+	if err != nil {
+		return models.NewApiResponse(result, resp), err
+	}
+
+	result, err = utilities.DecodeResults[map[string]interface{}](decoder)
+	return models.NewApiResponse(result, resp), err
 }
 
 // RestoreSiteDeviceBackupVersion takes context, siteId, deviceId as parameters and
@@ -575,6 +683,7 @@ func (u *UtilitiesLAN) RestoreSiteDeviceBackupVersion(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -617,6 +726,7 @@ func (u *UtilitiesLAN) ShowSiteDeviceArpTable(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -657,6 +767,7 @@ func (u *UtilitiesLAN) CreateSiteDeviceSnapshot(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -691,6 +802,7 @@ func (u *UtilitiesLAN) UpgradeDeviceBios(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -732,6 +844,7 @@ func (u *UtilitiesLAN) UpgradeDeviceFPGA(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -776,6 +889,7 @@ func (u *UtilitiesLAN) ToogleSiteDeviceVcRoutingEnginesRole(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -791,6 +905,94 @@ func (u *UtilitiesLAN) ToogleSiteDeviceVcRoutingEnginesRole(
 		return httpCtx.Response, err
 	}
 	return httpCtx.Response, err
+}
+
+// SearchSiteFlows takes context, siteId, start, end, limit, sort, deviceMac, srcIp, dstIp, srcPort, dstPort, protocol, state, direction, searchAfter as parameters and
+// returns an models.ApiResponse with models.ResponseDeviceFlowRecordsSearch data and
+// an error if there was an issue with the request or response.
+// Search network flows across all switch devices in a site
+func (u *UtilitiesLAN) SearchSiteFlows(
+	ctx context.Context,
+	siteId uuid.UUID,
+	start *string,
+	end *string,
+	limit *int,
+	sort *string,
+	deviceMac *string,
+	srcIp *string,
+	dstIp *string,
+	srcPort *string,
+	dstPort *string,
+	protocol *string,
+	state *string,
+	direction *string,
+	searchAfter *string) (
+	models.ApiResponse[models.ResponseDeviceFlowRecordsSearch],
+	error) {
+	req := u.prepareRequest(ctx, "GET", "/api/v1/sites/%v/flows/search")
+	req.AppendTemplateParams(siteId)
+	req.Authenticate(
+		NewOrAuth(
+			NewAuth("apiToken"),
+			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
+		),
+	)
+	req.AppendErrors(map[string]https.ErrorBuilder[error]{
+		"400": {Message: "Bad Syntax", Unmarshaller: errors.NewResponseHttp400},
+		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
+		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
+		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
+		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
+	})
+	if start != nil {
+		req.QueryParam("start", *start)
+	}
+	if end != nil {
+		req.QueryParam("end", *end)
+	}
+	if limit != nil {
+		req.QueryParam("limit", *limit)
+	}
+	if sort != nil {
+		req.QueryParam("sort", *sort)
+	}
+	if deviceMac != nil {
+		req.QueryParam("device_mac", *deviceMac)
+	}
+	if srcIp != nil {
+		req.QueryParam("src_ip", *srcIp)
+	}
+	if dstIp != nil {
+		req.QueryParam("dst_ip", *dstIp)
+	}
+	if srcPort != nil {
+		req.QueryParam("src_port", *srcPort)
+	}
+	if dstPort != nil {
+		req.QueryParam("dst_port", *dstPort)
+	}
+	if protocol != nil {
+		req.QueryParam("protocol", *protocol)
+	}
+	if state != nil {
+		req.QueryParam("state", *state)
+	}
+	if direction != nil {
+		req.QueryParam("direction", *direction)
+	}
+	if searchAfter != nil {
+		req.QueryParam("search_after", *searchAfter)
+	}
+
+	var result models.ResponseDeviceFlowRecordsSearch
+	decoder, resp, err := req.CallAsJson()
+	if err != nil {
+		return models.NewApiResponse(result, resp), err
+	}
+
+	result, err = utilities.DecodeResults[models.ResponseDeviceFlowRecordsSearch](decoder)
+	return models.NewApiResponse(result, resp), err
 }
 
 // ReauthSiteDot1xWiredClient takes context, siteId, clientMac as parameters and
@@ -809,6 +1011,7 @@ func (u *UtilitiesLAN) ReauthSiteDot1xWiredClient(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

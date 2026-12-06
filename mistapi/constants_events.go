@@ -36,6 +36,7 @@ func (c *ConstantsEvents) ListAlarmDefinitions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -68,6 +69,7 @@ func (c *ConstantsEvents) ListClientEventsDefinitions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -100,6 +102,7 @@ func (c *ConstantsEvents) ListDeviceEventsDefinitions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -132,6 +135,7 @@ func (c *ConstantsEvents) ListMxEdgeEventsDefinitions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -164,6 +168,7 @@ func (c *ConstantsEvents) ListNacEventsDefinitions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -196,6 +201,7 @@ func (c *ConstantsEvents) ListOtherDeviceEventsDefinitions(ctx context.Context) 
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -228,6 +234,7 @@ func (c *ConstantsEvents) ListSystemEventsDefinitions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

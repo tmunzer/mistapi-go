@@ -20,6 +20,7 @@ Summary row for call troubleshooting metrics
 | `ClientRadioBand` | `*float64` | Optional | Summary troubleshooting metric value for the client radio band |
 | `ClientRssi` | `*float64` | Optional | Summary troubleshooting metric value for client RSSI |
 | `ClientRxBytes` | `*float64` | Optional | Summary troubleshooting metric value for bytes received by the client |
+| `ClientRxExhausted` | `*float64` | Optional | Summary troubleshooting metric value for client receive resource exhaustion |
 | `ClientRxRates` | `*float64` | Optional | Summary troubleshooting metric value for client receive data rates |
 | `ClientRxRetries` | `*float64` | Optional | Summary troubleshooting metric value for client receive retries |
 | `ClientTxBytes` | `*float64` | Optional | Summary troubleshooting metric value for bytes transmitted by the client |
@@ -31,6 +32,7 @@ Summary row for call troubleshooting metrics
 | `RadioApChange` | `*float64` | Optional | Summary troubleshooting metric value for AP changes on the radio path |
 | `RadioBandwidth` | `*float64` | Optional | Summary troubleshooting metric value for radio channel bandwidth |
 | `RadioChannel` | `*float64` | Optional | Summary troubleshooting metric value for the radio channel |
+| `RadioNoiseFloor` | `*float64` | Optional | Summary troubleshooting metric value for the radio noise floor |
 | `RadioRxFailed` | `*float64` | Optional | Summary troubleshooting metric value for failed radio receive attempts |
 | `RadioTxPower` | `*float64` | Optional | Summary troubleshooting metric value for radio transmit power |
 | `RadioUtil` | `*float64` | Optional | Summary troubleshooting metric value for radio utilization |
@@ -42,6 +44,8 @@ Summary row for call troubleshooting metrics
 | `SiteWanJitter` | `*float64` | Optional | Summary troubleshooting metric value for site WAN jitter |
 | `SiteWanRtt` | `*float64` | Optional | Summary troubleshooting metric value for site WAN round-trip time |
 | `SiteWanUploadMbps` | `*float64` | Optional | Summary troubleshooting metric value for site WAN upload throughput |
+| `SwitchIfFlap` | `*float64` | Optional | Summary troubleshooting metric value for switch interface flaps |
+| `SwitchIfRxErrorsPerGb` | `*float64` | Optional | Summary troubleshooting metric value for switch interface receive errors per GB |
 | `Timestamp` | `*float64` | Optional, Read-only | Epoch timestamp, in seconds |
 | `VideoIn` | [`*models.CallTroubleshootSummaryData`](../../doc/models/call-troubleshoot-summary-data.md) | Optional | Media-direction call troubleshooting metrics in a summary response |
 | `VideoOut` | [`*models.CallTroubleshootSummaryData`](../../doc/models/call-troubleshoot-summary-data.md) | Optional | Media-direction call troubleshooting metrics in a summary response |
@@ -78,6 +82,7 @@ func main() {
         ClientRadioBand:        models.ToPointer(float64(0.5841414928436279)),
         ClientRssi:             models.ToPointer(float64(0.7594696879386902)),
         ClientRxBytes:          models.ToPointer(float64(2.365511655807E-05)),
+        ClientRxExhausted:      models.ToPointer(float64(1.000000205667019)),
         ClientRxRates:          models.ToPointer(float64(0.02441493794322014)),
         ClientRxRetries:        models.ToPointer(float64(-0.14325742423534393)),
         ClientTxBytes:          models.ToPointer(float64(0.00102365511655807)),
@@ -89,6 +94,7 @@ func main() {
         RadioApChange:          models.ToPointer(float64(0.01850946433842182)),
         RadioBandwidth:         models.ToPointer(float64(-0.021175479516386986)),
         RadioChannel:           models.ToPointer(float64(0.11686426401138306)),
+        RadioNoiseFloor:        models.ToPointer(float64(0.01005060607001889)),
         RadioRxFailed:          models.ToPointer(float64(1.1782013177871704)),
         RadioTxPower:           models.ToPointer(float64(0.121039018034935)),
         RadioUtil:              models.ToPointer(float64(0.2452986091375351)),
@@ -100,6 +106,8 @@ func main() {
         SiteWanJitter:          models.ToPointer(float64(0.7875519659784105)),
         SiteWanRtt:             models.ToPointer(float64(15.094849904378256)),
         SiteWanUploadMbps:      models.ToPointer(float64(2.0566701889E-07)),
+        SwitchIfFlap:           models.ToPointer(float64(0.01930020566701889)),
+        SwitchIfRxErrorsPerGb:  models.ToPointer(float64(5.66701889E-09)),
     }
 
 }

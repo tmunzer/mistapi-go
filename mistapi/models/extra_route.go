@@ -20,6 +20,8 @@ type ExtraRoute struct {
 	NoResolve *bool `json:"no_resolve,omitempty"`
 	// Route preference for the IPv4 static route
 	Preference Optional[int] `json:"preference"`
+	// Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+	Tag Optional[int] `json:"tag"`
 	// Next-hop IP address. Can be a single IP address or an array of IP addresses for ECMP (Equal-Cost Multi-Path) load balancing across multiple next-hops.
 	Via                  *NextHopVia            `json:"via,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"_"`
@@ -29,8 +31,8 @@ type ExtraRoute struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (e ExtraRoute) String() string {
 	return fmt.Sprintf(
-		"ExtraRoute[Discard=%v, Metric=%v, NextQualified=%v, NoResolve=%v, Preference=%v, Via=%v, AdditionalProperties=%v]",
-		e.Discard, e.Metric, e.NextQualified, e.NoResolve, e.Preference, e.Via, e.AdditionalProperties)
+		"ExtraRoute[Discard=%v, Metric=%v, NextQualified=%v, NoResolve=%v, Preference=%v, Tag=%v, Via=%v, AdditionalProperties=%v]",
+		e.Discard, e.Metric, e.NextQualified, e.NoResolve, e.Preference, e.Tag, e.Via, e.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for ExtraRoute.
@@ -39,7 +41,7 @@ func (e ExtraRoute) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(e.AdditionalProperties,
-		"discard", "metric", "next_qualified", "no_resolve", "preference", "via"); err != nil {
+		"discard", "metric", "next_qualified", "no_resolve", "preference", "tag", "via"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(e.toMap())
@@ -72,6 +74,13 @@ func (e ExtraRoute) toMap() map[string]any {
 			structMap["preference"] = nil
 		}
 	}
+	if e.Tag.IsValueSet() {
+		if e.Tag.Value() != nil {
+			structMap["tag"] = e.Tag.Value()
+		} else {
+			structMap["tag"] = nil
+		}
+	}
 	if e.Via != nil {
 		structMap["via"] = e.Via.toMap()
 	}
@@ -86,7 +95,7 @@ func (e *ExtraRoute) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "discard", "metric", "next_qualified", "no_resolve", "preference", "via")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "discard", "metric", "next_qualified", "no_resolve", "preference", "tag", "via")
 	if err != nil {
 		return err
 	}
@@ -97,6 +106,7 @@ func (e *ExtraRoute) UnmarshalJSON(input []byte) error {
 	e.NextQualified = temp.NextQualified
 	e.NoResolve = temp.NoResolve
 	e.Preference = temp.Preference
+	e.Tag = temp.Tag
 	e.Via = temp.Via
 	return nil
 }
@@ -108,5 +118,6 @@ type tempExtraRoute struct {
 	NextQualified map[string]ExtraRouteNextQualifiedProperties `json:"next_qualified,omitempty"`
 	NoResolve     *bool                                        `json:"no_resolve,omitempty"`
 	Preference    Optional[int]                                `json:"preference"`
+	Tag           Optional[int]                                `json:"tag"`
 	Via           *NextHopVia                                  `json:"via,omitempty"`
 }

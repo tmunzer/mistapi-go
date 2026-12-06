@@ -142,11 +142,12 @@ func TestOrgsLogsTestListOrgAuditLogs(t *testing.T) {
 	siteId := "00000000-0000-0000-0000-000000000001,00000000-0000-0000-0000-000000000002"
 	adminName := "John Doe"
 	message := "Created a new site"
+	category := "wireless_config_change"
 
 	duration := "1d"
 	limit := int(100)
 	page := int(1)
-	apiResponse, err := orgsLogs.ListOrgAuditLogs(ctx, orgId, &siteId, &adminName, &message, nil, nil, nil, &duration, &limit, &page)
+	apiResponse, err := orgsLogs.ListOrgAuditLogs(ctx, orgId, &siteId, &adminName, &message, &category, nil, nil, nil, &duration, &limit, &page)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -169,11 +170,12 @@ func TestOrgsLogsTestListOrgAuditLogs1(t *testing.T) {
 	siteId := "00000000-0000-0000-0000-000000000001,00000000-0000-0000-0000-000000000002"
 	adminName := "John Doe"
 	message := "Created a new site"
+	category := "wireless_config_change"
 
 	duration := "1d"
 	limit := int(100)
 	page := int(1)
-	apiResponse, err := orgsLogs.ListOrgAuditLogs(ctx, orgId, &siteId, &adminName, &message, nil, nil, nil, &duration, &limit, &page)
+	apiResponse, err := orgsLogs.ListOrgAuditLogs(ctx, orgId, &siteId, &adminName, &message, &category, nil, nil, nil, &duration, &limit, &page)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

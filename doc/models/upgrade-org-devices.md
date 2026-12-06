@@ -15,7 +15,7 @@ Organization-wide device upgrade request
 |  --- | --- | --- | --- |
 | `AllSites` | `*bool` | Optional | If `true`, will upgrade all sites in this org; overrides `site_ids`<br><br>**Default**: `false` |
 | `CanaryPhases` | `[]int` | Optional | Only if `strategy`==`canary`. Phases for canary deployment. Each phase represents percentage of devices that need to be upgraded in that phase. default is [1, 10, 50, 100] |
-| `DeviceType` | [`*models.DeviceTypeEnum`](../../doc/models/device-type-enum.md) | Optional | enum: `ap`, `gateway`, `switch` |
+| `DeviceType` | [`*models.UpgradeOrgDevicesDeviceTypeEnum`](../../doc/models/upgrade-org-devices-device-type-enum.md) | Optional | Device family selected for the organization upgrade. `router` is for Junos MX devices. enum: `ap`, `gateway`, `router`, `switch` |
 | `DownloadStrategy` | [`*models.UpgradeOrgDevicesDownloadStrategyEnum`](../../doc/models/upgrade-org-devices-download-strategy-enum.md) | Optional | enum:<br><br>* `big_bang`: download all at once, no orchestration<br>* `serial`: one at a time'<br>* `canary`: upgrade in phases<br><br>**Default**: `"big_bang"` |
 | `EnableP2p` | `*bool` | Optional | For APs only. Whether to allow local AP-to-AP firmware upgrade |
 | `MaxFailurePercentage` | `*int` | Optional | If `strategy`!=`big_bang`. percentage of failures allowed across the entire upgrade<br><br>**Default**: `5`<br><br>**Constraints**: `>= 0`, `<= 100` |
@@ -54,7 +54,7 @@ func main() {
     upgradeOrgDevices := models.UpgradeOrgDevices{
         AllSites:                models.ToPointer(false),
         CanaryPhases:            nil,
-        DeviceType:              models.ToPointer(models.DeviceTypeEnum_AP),
+        DeviceType:              models.ToPointer(models.UpgradeOrgDevicesDeviceTypeEnum_AP),
         DownloadStrategy:        models.ToPointer(models.UpgradeOrgDevicesDownloadStrategyEnum_BIGBANG),
         EnableP2p:               models.ToPointer(false),
         MaxFailurePercentage:    models.ToPointer(5),

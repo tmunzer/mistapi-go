@@ -22,7 +22,7 @@ type ConstDeviceAp struct {
 	Band6 *ConstDeviceApBand6 `json:"band6,omitempty"`
 	// Supported 2.4 GHz radio usage modes for AP models
 	Band24Usages []ConstDeviceApBand24UsageEnum `json:"band_24_usages,omitempty"`
-	// Whether DFS operation is allowed for this AP model under CE rules
+	// EU-only. Whether DFS channels are allowed in EU countries for the AP model
 	CeDfsOk *bool `json:"ce_dfs_ok,omitempty"`
 	// Whether the AP model supports Cisco PACE interoperability
 	CiscoPace *bool `json:"cisco_pace,omitempty"`
@@ -34,7 +34,7 @@ type ConstDeviceAp struct {
 	Display *string `json:"display,omitempty"`
 	// Property key is the GPIO port name (e.g. "D0", "A1")
 	Extio map[string]ConstDeviceApExtios `json:"extio,omitempty"`
-	// Whether DFS operation is allowed for this AP model under FCC rules
+	// US-only. Whether DFS channels are allowed in the US for the AP model
 	FccDfsOk *bool `json:"fcc_dfs_ok,omitempty"`
 	// Whether the AP model supports 802.11ax
 	Has11ax *bool `json:"has_11ax,omitempty"`
@@ -70,7 +70,7 @@ type ConstDeviceAp struct {
 	MaxWlans *int `json:"max_wlans,omitempty"`
 	// AP model identifier for this capability definition
 	Model *string `json:"model,omitempty"`
-	// Whether DFS operation is allowed for this AP model in other regulatory domains
+	// JP + all other countries. Whether DFS channels are allowed in JP and other remaining countries for the AP model
 	OtherDfsOk *bool `json:"other_dfs_ok,omitempty"`
 	// Whether the AP model is rated for outdoor deployment
 	Outdoor *bool `json:"outdoor,omitempty"`

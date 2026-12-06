@@ -52,8 +52,8 @@ func (c *ConstDeviceModel) toMap() any {
 func (c *ConstDeviceModel) UnmarshalJSON(input []byte) error {
 	result, err := UnmarshallOneOfWithDiscriminator(input, "type",
 		NewTypeHolderDiscriminator(&ConstDeviceAp{}, false, &c.isConstDeviceAp, "ap"),
-		NewTypeHolderDiscriminator(&ConstDeviceSwitch{}, false, &c.isConstDeviceSwitch, "gateway"),
-		NewTypeHolderDiscriminator(&ConstDeviceGateway{}, false, &c.isConstDeviceGateway, "switch"),
+		NewTypeHolderDiscriminator(&ConstDeviceSwitch{}, false, &c.isConstDeviceSwitch, "switch"),
+		NewTypeHolderDiscriminator(&ConstDeviceGateway{}, false, &c.isConstDeviceGateway, "gateway"),
 	)
 
 	c.value = result

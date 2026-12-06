@@ -19,6 +19,7 @@ orgsInventory := client.OrgsInventory()
 * [Replace Org Devices](../../doc/controllers/orgs-inventory.md#replace-org-devices)
 * [Search Org Inventory](../../doc/controllers/orgs-inventory.md#search-org-inventory)
 * [Update Org Inventory Assignment](../../doc/controllers/orgs-inventory.md#update-org-inventory-assignment)
+* [Update Org Inventory Model](../../doc/controllers/orgs-inventory.md#update-org-inventory-model)
 
 
 # Add Org Inventory
@@ -36,7 +37,7 @@ AddOrgInventory(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -155,7 +156,7 @@ CountOrgInventory(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -258,7 +259,7 @@ CreateOrgGatewayHaCluster(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -343,7 +344,7 @@ DeleteOrgGatewayHaCluster(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -450,7 +451,7 @@ GetOrgInventory(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -458,7 +459,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 |  --- | --- | --- | --- |
 | `orgId` | `uuid.UUID` | Template, Required | - |
 | `serial` | `*string` | Query, Optional | Filter results by device serial number. Accepts multiple comma-separated values. |
-| `model` | `*string` | Query, Optional | Filter results by device model. Accepts multiple comma-separated values. |
+| `model` | `*string` | Query, Optional | Filter results by device model. Accepts multiple comma-separated values. Use the special value `mutable` to list the common-hardware devices whose model can still be changed with [Update Inventory Model](../../doc/controllers/orgs-inventory.md#update-org-inventory-model). |
 | `mType` | `*string` | Query, Optional | Filter results by type. enum: `ap`, `gateway`, `switch`. Accepts multiple comma-separated values. |
 | `mac` | `*string` | Query, Optional | Filter results by MAC address. Accepts multiple comma-separated values. |
 | `siteId` | `*uuid.UUID` | Query, Optional | Filter results by one site identifier. Use a single value; comma-separated values are not supported |
@@ -576,7 +577,7 @@ ReevaluateOrgAutoAssignment(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -650,7 +651,7 @@ ReplaceOrgDevices(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -760,7 +761,7 @@ SearchOrgInventory(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -919,7 +920,7 @@ UpdateOrgInventoryAssignment(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -983,6 +984,106 @@ if err != nil {
   "reason": [],
   "success": [
     "5c5b350e0001"
+  ]
+}
+```
+
+## Errors
+
+| HTTP Status Code | Error Description | Exception Class |
+|  --- | --- | --- |
+| 400 | Bad Syntax | [`ResponseHttp400Exception`](../../doc/models/response-http-400-exception.md) |
+| 401 | Unauthorized | [`ResponseHttp401Exception`](../../doc/models/response-http-401-exception.md) |
+| 403 | Permission Denied | [`ResponseHttp403Exception`](../../doc/models/response-http-403-exception.md) |
+| 404 | Not found. The API endpoint doesn’t exist or resource doesn’ t exist | [`ResponseHttp404Exception`](../../doc/models/response-http-404-exception.md) |
+| 429 | Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold | [`ResponseHttp429Exception`](../../doc/models/response-http-429-exception.md) |
+
+
+# Update Org Inventory Model
+
+Update Inventory Model Set the intended model (and resulting device type) of common hardware **before** the device onboards. This ensures that the device is displayed under the correct device type category in the UI. Once the device onboards, its reported model is authoritative and can no longer be changed with this API.
+Only devices whose current model is a common-hardware chassis can be updated, and only to a model supported by the chassis. Use [Get Org Inventory](../../doc/controllers/orgs-inventory.md#get-org-inventory) with the `model=mutable` query parameter to list eligible devices.
+The response is a per-MAC result: `reason` is parallel to `error` and gives the failure reason for each failed MAC address.
+
+```go
+UpdateOrgInventoryModel(
+    ctx context.Context,
+    orgId uuid.UUID,
+    body []models.InventoryUpdateModel) (
+    models.ApiResponse[models.ResponseInventoryUpdateModel],
+    error)
+```
+
+## Authentication
+
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
+
+## Parameters
+
+| Parameter | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `orgId` | `uuid.UUID` | Template, Required | - |
+| `body` | [`[]models.InventoryUpdateModel`](../../doc/models/inventory-update-model.md) | Body, Optional | Request Body |
+
+## Response Type
+
+**200**: OK
+
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `Data` property of this instance returns the response data which is of type [models.ResponseInventoryUpdateModel](../../doc/models/response-inventory-update-model.md).
+
+## Example Usage
+
+```go
+ctx := context.Background()
+
+orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
+
+body := []models.InventoryUpdateModel{
+    models.InventoryUpdateModel{
+        Mac:                  "aff827549235",
+        Model:                "MX304",
+    },
+    models.InventoryUpdateModel{
+        Mac:                  "8396cd006c8c",
+        Model:                "PTX10004",
+    },
+}
+
+apiResponse, err := orgsInventory.UpdateOrgInventoryModel(ctx, orgId, body)
+if err != nil {
+    switch typedErr := err.(type) {
+        case *errors.ResponseHttp400:
+            log.Fatalln("ResponseHttp400Exception: ", typedErr)
+        case *errors.ResponseHttp401:
+            log.Fatalln("ResponseHttp401Exception: ", typedErr)
+        case *errors.ResponseHttp403:
+            log.Fatalln("ResponseHttp403Exception: ", typedErr)
+        case *errors.ResponseHttp404:
+            log.Fatalln("ResponseHttp404Exception: ", typedErr)
+        case *errors.ResponseHttp429:
+            log.Fatalln("ResponseHttp429Exception: ", typedErr)
+        default:
+            log.Fatalln(err)
+    }
+} else {
+    // Printing the result and response
+    fmt.Println(apiResponse.Data)
+    fmt.Println(apiResponse.Response.StatusCode)
+}
+```
+
+## Example Response *(as JSON)*
+
+```json
+{
+  "error": [
+    "8396cd006c8c"
+  ],
+  "reason": [
+    "invalid model for JNP10004-CHAS"
+  ],
+  "success": [
+    "aff827549235"
   ]
 }
 ```

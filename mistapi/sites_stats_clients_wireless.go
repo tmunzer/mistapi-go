@@ -43,6 +43,7 @@ func (s *SitesStatsClientsWireless) ListSiteWirelessClientsStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -95,6 +96,7 @@ func (s *SitesStatsClientsWireless) GetSiteWirelessClientStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -139,6 +141,7 @@ func (s *SitesStatsClientsWireless) GetSiteWirelessClientsStatsByMap(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -194,6 +197,7 @@ func (s *SitesStatsClientsWireless) ListSiteUnconnectedClientStats(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

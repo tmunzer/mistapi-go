@@ -69,6 +69,7 @@ func (o *OrgsStatsPorts) CountOrgSwOrGwPorts(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -224,6 +225,7 @@ func (o *OrgsStatsPorts) SearchOrgSwOrGwPorts(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

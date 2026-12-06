@@ -37,7 +37,7 @@ CountSiteNacClientEvents(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -153,7 +153,7 @@ CountSiteNacClients(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -280,6 +280,7 @@ SearchSiteNacClientEvents(
     usermacLabel *string,
     text *string,
     nasIp *string,
+    nasIp6 *string,
     ingressVlan *string,
     start *string,
     end *string,
@@ -293,7 +294,7 @@ SearchSiteNacClientEvents(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -321,6 +322,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `usermacLabel` | `*string` | Query, Optional | Labels derived from usermac entry |
 | `text` | `*string` | Query, Optional | Partial / full MAC address, username, device_mac or ap. Use `prefix*` for prefix search or `*substring*` for contains search (e.g. `aabbcc*` and `*bbcc*` match `aabbccddeeff`). Suffix-only wildcards (e.g. `*bccddeeff`) are not supported |
 | `nasIp` | `*string` | Query, Optional | IP address of NAS device |
+| `nasIp6` | `*string` | Query, Optional | IPv6 address of NAS device |
 | `ingressVlan` | `*string` | Query, Optional | Vendor specific VLAN ID in RADIUS requests |
 | `start` | `*string` | Query, Optional | Lower bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d` or `-1w` |
 | `end` | `*string` | Query, Optional | Upper bound of the time range, as an epoch timestamp in seconds or a relative value such as `-1d`, `-2h`, or `now` |
@@ -349,13 +351,15 @@ respAttrs := []string{
     "User-Name=anonymous",
 }
 
+nasIp6 := "2001:db8::10"
+
 duration := "10m"
 
 limit := 100
 
 sort := "-site_id"
 
-apiResponse, err := sitesClientsNAC.SearchSiteNacClientEvents(ctx, siteId, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, respAttrs, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &duration, &limit, &sort, nil)
+apiResponse, err := sitesClientsNAC.SearchSiteNacClientEvents(ctx, siteId, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, respAttrs, nil, nil, nil, nil, nil, nil, nil, nil, &nasIp6, nil, nil, nil, &duration, &limit, &sort, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -460,6 +464,7 @@ SearchSiteNacClients(
     nacruleMatched *bool,
     nasVendor *string,
     nasIp *string,
+    nasIp6 *string,
     ingressVlan *string,
     os *string,
     ssid *string,
@@ -481,7 +486,7 @@ SearchSiteNacClients(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -508,6 +513,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `nacruleMatched` | `*bool` | Query, Optional | NAC Policy Rule Matched |
 | `nasVendor` | `*string` | Query, Optional | Vendor of NAS device |
 | `nasIp` | `*string` | Query, Optional | IP address of NAS device |
+| `nasIp6` | `*string` | Query, Optional | IPv6 address of NAS device |
 | `ingressVlan` | `*string` | Query, Optional | Vendor specific VLAN ID in RADIUS requests |
 | `os` | `*string` | Query, Optional | Client OS, e.g. "iOS 18.1", "Android", "Windows", "Linux" |
 | `ssid` | `*string` | Query, Optional | Filter results by SSID |
@@ -547,6 +553,8 @@ mac := "aabbccddeeff"
 
 mfg := "Raspberry Pi Trading Ltd"
 
+nasIp6 := "2001:db8::10"
+
 status := models.NacClientLastStatusEnum_PERMITTED
 
 limit := 100
@@ -555,7 +563,7 @@ duration := "10m"
 
 sort := "-site_id"
 
-apiResponse, err := sitesClientsNAC.SearchSiteNacClients(ctx, siteId, nil, nil, &certExpiryDuration, nil, nil, nil, &family, &hostname, nil, &mac, nil, nil, nil, &mfg, nil, nil, nil, nil, nil, nil, nil, nil, nil, &status, nil, nil, nil, nil, nil, &limit, nil, nil, &duration, &sort, nil)
+apiResponse, err := sitesClientsNAC.SearchSiteNacClients(ctx, siteId, nil, nil, &certExpiryDuration, nil, nil, nil, &family, &hostname, nil, &mac, nil, nil, nil, &mfg, nil, nil, nil, nil, nil, nil, &nasIp6, nil, nil, nil, &status, nil, nil, nil, nil, nil, &limit, nil, nil, &duration, &sort, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -681,7 +689,7 @@ SendSiteNacClientCoA(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

@@ -28,21 +28,17 @@ func main() {
         Enable:               models.ToPointer(false),
         Rules:                []models.SwitchMatchingRule{
             models.SwitchMatchingRule{
-                AdditionalConfigCmds: []string{
+                AdditionalConfigCmds:   []string{
                     "additional_config_cmds8",
                 },
-                DefaultPortUsage:     models.ToPointer("default_port_usage4"),
-                IpConfig:             models.ToPointer(models.SwitchMatchingRuleIpConfig{
+                AoscxInternalVlanRange: models.ToPointer("aoscx_internal_vlan_range4"),
+                DefaultPortUsage:       models.ToPointer("default_port_usage4"),
+                IpConfig:               models.ToPointer(models.SwitchMatchingRuleIpConfig{
                     Network:              models.ToPointer("network6"),
                     Type:                 models.ToPointer(models.IpTypeEnum_DHCP),
                 }),
-                Name:                 models.ToPointer("name8"),
-                OobIpConfig:          models.ToPointer(models.SwitchMatchingRuleOobIpConfig{
-                    Type:                 models.ToPointer(models.IpTypeEnum_DHCP),
-                    UseMgmtVrf:           models.ToPointer(false),
-                    UseMgmtVrfForHostOut: models.ToPointer(false),
-                }),
-                AdditionalProperties: map[string]string{
+                Name:                   models.ToPointer("name8"),
+                AdditionalProperties:   map[string]string{
                     "exampleAdditionalProperty": "switch_matching_rule_additionalProperties2",
                 },
             },

@@ -35,7 +35,7 @@ Access point configuration and placement data
 | `IpConfig` | [`*models.ApIpConfig`](../../doc/models/ap-ip-config.md) | Optional | Management IP addressing settings for an access point |
 | `LacpConfig` | [`*models.DeviceApLacpConfig`](../../doc/models/device-ap-lacp-config.md) | Optional | LACP settings for supported AP Ethernet uplinks |
 | `Led` | [`*models.ApLed`](../../doc/models/ap-led.md) | Optional | Indicator light settings for an access point |
-| `Locked` | `*bool` | Optional | Whether this map is considered locked down |
+| `Locked` | `*bool` | Optional | Whether this AP is considered locked (placement / orientation has been vetted) |
 | `Mac` | `*string` | Optional, Read-only | Access point MAC address used to identify the device |
 | `MapId` | `*uuid.UUID` | Optional | Map where the device belongs to |
 | `Mesh` | [`*models.ApMesh`](../../doc/models/ap-mesh.md) | Optional | Wireless mesh settings for an access point |
@@ -58,6 +58,7 @@ Access point configuration and placement data
 | `UsbConfig` | [`*models.ApUsb`](../../doc/models/ap-usb.md) | Optional | Legacy USB integration settings for an access point<br><br>- Note: if native imagotag is enabled, BLE will be disabled automatically<br>- Note: legacy, new config moved to ESL Config. |
 | `UwbConfig` | [`*models.ApUwbConfig`](../../doc/models/ap-uwb-config.md) | Optional | Ultra-wideband (UWB) RTLS / OMLOX asset-visibility integration settings for an access point. The device-level value overrides the device profile value, which in turn overrides the site-level setting. |
 | `Vars` | `map[string]string` | Optional | Dictionary of name->value, the vars can then be used in Wlans. This can overwrite those from Site Vars |
+| `Vostio` | [`*models.ApVostio`](../../doc/models/ap-vostio.md) | Optional | Vostio (ASSA ABLOY) ZigBee networks. Only relevant when `zigbee_config.type`==`vostio`. After registering a network/building in the ASSA ABLOY Vostio portal, the admin provides its netId, broker and Network (mTLS) credential here, one entry per building |
 | `X` | `*float64` | Optional | Horizontal map position of the AP, in pixels |
 | `Y` | `*float64` | Optional | Vertical map position of the AP, in pixels |
 | `ZigbeeConfig` | [`*models.ApZigbee`](../../doc/models/ap-zigbee.md) | Optional | Zigbee radio and network settings applied to an AP or AP profile |
@@ -77,6 +78,7 @@ func main() {
         Aeroscout:            models.ToPointer(models.ApAeroscout{
             Enabled:              models.ToPointer(false),
             Host:                 models.NewOptional(models.ToPointer("host6")),
+            LocateBle:            models.ToPointer(false),
             LocateConnected:      models.ToPointer(false),
             Port:                 models.NewOptional(models.ToPointer(86)),
         }),

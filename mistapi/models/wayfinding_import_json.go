@@ -9,11 +9,12 @@ import (
 )
 
 // WayfindingImportJson represents a WayfindingImportJson struct.
-// Vendor wayfinding map metadata imported from Jibestream or Micello
+// Vendor wayfinding map metadata imported from Jibestream, Micello or MazeMap
 type WayfindingImportJson struct {
 	value           any
 	isMapJibestream bool
 	isMapMicello    bool
+	isMapMazeMap    bool
 }
 
 // String implements the fmt.Stringer interface for WayfindingImportJson,
@@ -40,6 +41,8 @@ func (w *WayfindingImportJson) toMap() any {
 		return obj.toMap()
 	case *MapMicello:
 		return obj.toMap()
+	case *MapMazeMap:
+		return obj.toMap()
 	}
 	return nil
 }
@@ -50,6 +53,7 @@ func (w *WayfindingImportJson) UnmarshalJSON(input []byte) error {
 	result, err := UnmarshallOneOf(input,
 		NewTypeHolder(&MapJibestream{}, false, &w.isMapJibestream),
 		NewTypeHolder(&MapMicello{}, false, &w.isMapMicello),
+		NewTypeHolder(&MapMazeMap{}, false, &w.isMapMazeMap),
 	)
 
 	w.value = result
@@ -74,8 +78,17 @@ func (w *WayfindingImportJson) AsMapMicello() (
 	return w.value.(*MapMicello), true
 }
 
+func (w *WayfindingImportJson) AsMapMazeMap() (
+	*MapMazeMap,
+	bool) {
+	if !w.isMapMazeMap {
+		return nil, false
+	}
+	return w.value.(*MapMazeMap), true
+}
+
 // internalWayfindingImportJson represents a wayfindingImportJson struct.
-// Vendor wayfinding map metadata imported from Jibestream or Micello
+// Vendor wayfinding map metadata imported from Jibestream, Micello or MazeMap
 type internalWayfindingImportJson struct{}
 
 var WayfindingImportJsonContainer internalWayfindingImportJson
@@ -87,5 +100,10 @@ func (w *internalWayfindingImportJson) FromMapJibestream(val MapJibestream) Wayf
 
 // The internalWayfindingImportJson instance, wrapping the provided MapMicello value.
 func (w *internalWayfindingImportJson) FromMapMicello(val MapMicello) WayfindingImportJson {
+	return WayfindingImportJson{value: &val}
+}
+
+// The internalWayfindingImportJson instance, wrapping the provided MapMazeMap value.
+func (w *internalWayfindingImportJson) FromMapMazeMap(val MapMazeMap) WayfindingImportJson {
 	return WayfindingImportJson{value: &val}
 }

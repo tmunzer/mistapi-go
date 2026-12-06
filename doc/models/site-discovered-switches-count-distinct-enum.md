@@ -1,7 +1,7 @@
 
 # Site Discovered Switches Count Distinct Enum
 
-enum: `mgmt_addr`, `model`, `system_name`, `version`
+enum: `device_type`, `hostname`, `mgmt_addr`, `model`, `system_name`, `vendor`, `version`
 
 ## Enumeration
 
@@ -11,9 +11,12 @@ enum: `mgmt_addr`, `model`, `system_name`, `version`
 
 | Name |
 |  --- |
+| `device_type` |
+| `hostname` |
 | `mgmt_addr` |
 | `model` |
 | `system_name` |
+| `vendor` |
 | `version` |
 
 ## Example
@@ -26,7 +29,7 @@ import (
 )
 
 func main() {
-    siteDiscoveredSwitchesCountDistinct := models.SiteDiscoveredSwitchesCountDistinctEnum_SYSTEMNAME
+    siteDiscoveredSwitchesCountDistinct := models.SiteDiscoveredSwitchesCountDistinctEnum_MGMTADDR
 
 }
 ```

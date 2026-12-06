@@ -45,6 +45,8 @@ type SwitchPortUsage struct {
 	InterIsolationNetworkLink *bool `json:"inter_isolation_network_link,omitempty"`
 	// Only if `mode`!=`dynamic`. `inter_switch_link` is used together with `isolation` under networks. NOTE: `inter_switch_link` works only between Juniper devices. This has to be applied to both ports connected together
 	InterSwitchLink *bool `json:"inter_switch_link,omitempty"`
+	// When `port_auth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+	KeepSessionForIdleClient *bool `json:"keep_session_for_idle_client,omitempty"`
 	// Only if `mode`!=`dynamic` and `enable_mac_auth`==`true`
 	MacAuthOnly *bool `json:"mac_auth_only,omitempty"`
 	// Only if `mode`!=`dynamic` + `enable_mac_auth`==`true` + `mac_auth_only`==`false`, dot1x will be given priority then mac_auth. Enable this to prefer mac_auth over dot1x.
@@ -53,6 +55,8 @@ type SwitchPortUsage struct {
 	MacAuthProtocol *SwitchPortUsageMacAuthProtocolEnum `json:"mac_auth_protocol,omitempty"`
 	// Only if `mode`!=`dynamic`, max number of MAC addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
 	MacLimit *SwitchPortUsageMacLimit `json:"mac_limit,omitempty"`
+	// For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+	McastRouterLink *bool `json:"mcast_router_link,omitempty"`
 	// `mode`==`dynamic` must only be used if the port usage name is `dynamic`. enum: `access`, `dynamic`, `inet`, `trunk`
 	Mode *SwitchPortUsageModeEnum `json:"mode,omitempty"`
 	// Only if `mode`!=`dynamic` media maximum transmission unit (MTU) is the largest data unit that can be forwarded without fragmentation. The default value is 1514.
@@ -73,7 +77,7 @@ type SwitchPortUsage struct {
 	PortAuth Optional[SwitchPortUsageDot1xEnum] `json:"port_auth"`
 	// Only if `mode`!=`dynamic`. Native network/vlan for untagged traffic
 	PortNetwork *string `json:"port_network,omitempty"`
-	// Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval range (min: 10, max: 65535, default: 3600). Set to 0 to disable reauthentication (no-reauthentication).
+	// Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval in seconds (`0` or min: 10, max: 65535, default: 3600). Set to 0 to disable reauthentication (no-reauthentication).
 	ReauthInterval *SwitchPortUsageReauthInterval `json:"reauth_interval,omitempty"`
 	// Only if `mode`==`dynamic` Control when the DPC port should be changed to the default port usage. enum: `link_down`, `none` (let the DPC port keep at the current port usage)
 	ResetDefaultWhen *SwitchPortUsageDynamicResetDefaultWhenEnum `json:"reset_default_when,omitempty"`
@@ -112,8 +116,8 @@ type SwitchPortUsage struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s SwitchPortUsage) String() string {
 	return fmt.Sprintf(
-		"SwitchPortUsage[AllNetworks=%v, AllowDhcpd=%v, AllowMultipleSupplicants=%v, BypassAuthWhenServerDown=%v, BypassAuthWhenServerDownForUnknownClient=%v, BypassAuthWhenServerDownForVoip=%v, CommunityVlanId=%v, Description=%v, DisableAutoneg=%v, Disabled=%v, Duplex=%v, DynamicVlanNetworks=%v, EnableMacAuth=%v, EnableQos=%v, GuestNetwork=%v, InterIsolationNetworkLink=%v, InterSwitchLink=%v, MacAuthOnly=%v, MacAuthPreferred=%v, MacAuthProtocol=%v, MacLimit=%v, Mode=%v, Mtu=%v, Networks=%v, NoLocalPortConfig=%v, PersistMac=%v, PoeDisabled=%v, PoeKeepStateWhenReboot=%v, PoePriority=%v, PortAuth=%v, PortNetwork=%v, ReauthInterval=%v, ResetDefaultWhen=%v, Rules=%v, ServerFailNetwork=%v, ServerFailRetryInterval=%v, ServerRejectNetwork=%v, Speed=%v, StormControl=%v, StpDisable=%v, StpEdge=%v, StpNoRootPort=%v, StpP2p=%v, StpRequired=%v, UiEvpntopoId=%v, UseVstp=%v, VoipNetwork=%v, AdditionalProperties=%v]",
-		s.AllNetworks, s.AllowDhcpd, s.AllowMultipleSupplicants, s.BypassAuthWhenServerDown, s.BypassAuthWhenServerDownForUnknownClient, s.BypassAuthWhenServerDownForVoip, s.CommunityVlanId, s.Description, s.DisableAutoneg, s.Disabled, s.Duplex, s.DynamicVlanNetworks, s.EnableMacAuth, s.EnableQos, s.GuestNetwork, s.InterIsolationNetworkLink, s.InterSwitchLink, s.MacAuthOnly, s.MacAuthPreferred, s.MacAuthProtocol, s.MacLimit, s.Mode, s.Mtu, s.Networks, s.NoLocalPortConfig, s.PersistMac, s.PoeDisabled, s.PoeKeepStateWhenReboot, s.PoePriority, s.PortAuth, s.PortNetwork, s.ReauthInterval, s.ResetDefaultWhen, s.Rules, s.ServerFailNetwork, s.ServerFailRetryInterval, s.ServerRejectNetwork, s.Speed, s.StormControl, s.StpDisable, s.StpEdge, s.StpNoRootPort, s.StpP2p, s.StpRequired, s.UiEvpntopoId, s.UseVstp, s.VoipNetwork, s.AdditionalProperties)
+		"SwitchPortUsage[AllNetworks=%v, AllowDhcpd=%v, AllowMultipleSupplicants=%v, BypassAuthWhenServerDown=%v, BypassAuthWhenServerDownForUnknownClient=%v, BypassAuthWhenServerDownForVoip=%v, CommunityVlanId=%v, Description=%v, DisableAutoneg=%v, Disabled=%v, Duplex=%v, DynamicVlanNetworks=%v, EnableMacAuth=%v, EnableQos=%v, GuestNetwork=%v, InterIsolationNetworkLink=%v, InterSwitchLink=%v, KeepSessionForIdleClient=%v, MacAuthOnly=%v, MacAuthPreferred=%v, MacAuthProtocol=%v, MacLimit=%v, McastRouterLink=%v, Mode=%v, Mtu=%v, Networks=%v, NoLocalPortConfig=%v, PersistMac=%v, PoeDisabled=%v, PoeKeepStateWhenReboot=%v, PoePriority=%v, PortAuth=%v, PortNetwork=%v, ReauthInterval=%v, ResetDefaultWhen=%v, Rules=%v, ServerFailNetwork=%v, ServerFailRetryInterval=%v, ServerRejectNetwork=%v, Speed=%v, StormControl=%v, StpDisable=%v, StpEdge=%v, StpNoRootPort=%v, StpP2p=%v, StpRequired=%v, UiEvpntopoId=%v, UseVstp=%v, VoipNetwork=%v, AdditionalProperties=%v]",
+		s.AllNetworks, s.AllowDhcpd, s.AllowMultipleSupplicants, s.BypassAuthWhenServerDown, s.BypassAuthWhenServerDownForUnknownClient, s.BypassAuthWhenServerDownForVoip, s.CommunityVlanId, s.Description, s.DisableAutoneg, s.Disabled, s.Duplex, s.DynamicVlanNetworks, s.EnableMacAuth, s.EnableQos, s.GuestNetwork, s.InterIsolationNetworkLink, s.InterSwitchLink, s.KeepSessionForIdleClient, s.MacAuthOnly, s.MacAuthPreferred, s.MacAuthProtocol, s.MacLimit, s.McastRouterLink, s.Mode, s.Mtu, s.Networks, s.NoLocalPortConfig, s.PersistMac, s.PoeDisabled, s.PoeKeepStateWhenReboot, s.PoePriority, s.PortAuth, s.PortNetwork, s.ReauthInterval, s.ResetDefaultWhen, s.Rules, s.ServerFailNetwork, s.ServerFailRetryInterval, s.ServerRejectNetwork, s.Speed, s.StormControl, s.StpDisable, s.StpEdge, s.StpNoRootPort, s.StpP2p, s.StpRequired, s.UiEvpntopoId, s.UseVstp, s.VoipNetwork, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for SwitchPortUsage.
@@ -122,7 +126,7 @@ func (s SwitchPortUsage) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"all_networks", "allow_dhcpd", "allow_multiple_supplicants", "bypass_auth_when_server_down", "bypass_auth_when_server_down_for_unknown_client", "bypass_auth_when_server_down_for_voip", "community_vlan_id", "description", "disable_autoneg", "disabled", "duplex", "dynamic_vlan_networks", "enable_mac_auth", "enable_qos", "guest_network", "inter_isolation_network_link", "inter_switch_link", "mac_auth_only", "mac_auth_preferred", "mac_auth_protocol", "mac_limit", "mode", "mtu", "networks", "no_local_port_config", "persist_mac", "poe_disabled", "poe_keep_state_when_reboot", "poe_priority", "port_auth", "port_network", "reauth_interval", "reset_default_when", "rules", "server_fail_network", "server_fail_retry_interval", "server_reject_network", "speed", "storm_control", "stp_disable", "stp_edge", "stp_no_root_port", "stp_p2p", "stp_required", "ui_evpntopo_id", "use_vstp", "voip_network"); err != nil {
+		"all_networks", "allow_dhcpd", "allow_multiple_supplicants", "bypass_auth_when_server_down", "bypass_auth_when_server_down_for_unknown_client", "bypass_auth_when_server_down_for_voip", "community_vlan_id", "description", "disable_autoneg", "disabled", "duplex", "dynamic_vlan_networks", "enable_mac_auth", "enable_qos", "guest_network", "inter_isolation_network_link", "inter_switch_link", "keep_session_for_idle_client", "mac_auth_only", "mac_auth_preferred", "mac_auth_protocol", "mac_limit", "mcast_router_link", "mode", "mtu", "networks", "no_local_port_config", "persist_mac", "poe_disabled", "poe_keep_state_when_reboot", "poe_priority", "port_auth", "port_network", "reauth_interval", "reset_default_when", "rules", "server_fail_network", "server_fail_retry_interval", "server_reject_network", "speed", "storm_control", "stp_disable", "stp_edge", "stp_no_root_port", "stp_p2p", "stp_required", "ui_evpntopo_id", "use_vstp", "voip_network"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -187,6 +191,9 @@ func (s SwitchPortUsage) toMap() map[string]any {
 	if s.InterSwitchLink != nil {
 		structMap["inter_switch_link"] = s.InterSwitchLink
 	}
+	if s.KeepSessionForIdleClient != nil {
+		structMap["keep_session_for_idle_client"] = s.KeepSessionForIdleClient
+	}
 	if s.MacAuthOnly != nil {
 		structMap["mac_auth_only"] = s.MacAuthOnly
 	}
@@ -198,6 +205,9 @@ func (s SwitchPortUsage) toMap() map[string]any {
 	}
 	if s.MacLimit != nil {
 		structMap["mac_limit"] = s.MacLimit.toMap()
+	}
+	if s.McastRouterLink != nil {
+		structMap["mcast_router_link"] = s.McastRouterLink
 	}
 	if s.Mode != nil {
 		structMap["mode"] = s.Mode
@@ -304,7 +314,7 @@ func (s *SwitchPortUsage) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "all_networks", "allow_dhcpd", "allow_multiple_supplicants", "bypass_auth_when_server_down", "bypass_auth_when_server_down_for_unknown_client", "bypass_auth_when_server_down_for_voip", "community_vlan_id", "description", "disable_autoneg", "disabled", "duplex", "dynamic_vlan_networks", "enable_mac_auth", "enable_qos", "guest_network", "inter_isolation_network_link", "inter_switch_link", "mac_auth_only", "mac_auth_preferred", "mac_auth_protocol", "mac_limit", "mode", "mtu", "networks", "no_local_port_config", "persist_mac", "poe_disabled", "poe_keep_state_when_reboot", "poe_priority", "port_auth", "port_network", "reauth_interval", "reset_default_when", "rules", "server_fail_network", "server_fail_retry_interval", "server_reject_network", "speed", "storm_control", "stp_disable", "stp_edge", "stp_no_root_port", "stp_p2p", "stp_required", "ui_evpntopo_id", "use_vstp", "voip_network")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "all_networks", "allow_dhcpd", "allow_multiple_supplicants", "bypass_auth_when_server_down", "bypass_auth_when_server_down_for_unknown_client", "bypass_auth_when_server_down_for_voip", "community_vlan_id", "description", "disable_autoneg", "disabled", "duplex", "dynamic_vlan_networks", "enable_mac_auth", "enable_qos", "guest_network", "inter_isolation_network_link", "inter_switch_link", "keep_session_for_idle_client", "mac_auth_only", "mac_auth_preferred", "mac_auth_protocol", "mac_limit", "mcast_router_link", "mode", "mtu", "networks", "no_local_port_config", "persist_mac", "poe_disabled", "poe_keep_state_when_reboot", "poe_priority", "port_auth", "port_network", "reauth_interval", "reset_default_when", "rules", "server_fail_network", "server_fail_retry_interval", "server_reject_network", "speed", "storm_control", "stp_disable", "stp_edge", "stp_no_root_port", "stp_p2p", "stp_required", "ui_evpntopo_id", "use_vstp", "voip_network")
 	if err != nil {
 		return err
 	}
@@ -327,10 +337,12 @@ func (s *SwitchPortUsage) UnmarshalJSON(input []byte) error {
 	s.GuestNetwork = temp.GuestNetwork
 	s.InterIsolationNetworkLink = temp.InterIsolationNetworkLink
 	s.InterSwitchLink = temp.InterSwitchLink
+	s.KeepSessionForIdleClient = temp.KeepSessionForIdleClient
 	s.MacAuthOnly = temp.MacAuthOnly
 	s.MacAuthPreferred = temp.MacAuthPreferred
 	s.MacAuthProtocol = temp.MacAuthProtocol
 	s.MacLimit = temp.MacLimit
+	s.McastRouterLink = temp.McastRouterLink
 	s.Mode = temp.Mode
 	s.Mtu = temp.Mtu
 	s.Networks = temp.Networks
@@ -379,10 +391,12 @@ type tempSwitchPortUsage struct {
 	GuestNetwork                             Optional[string]                            `json:"guest_network"`
 	InterIsolationNetworkLink                *bool                                       `json:"inter_isolation_network_link,omitempty"`
 	InterSwitchLink                          *bool                                       `json:"inter_switch_link,omitempty"`
+	KeepSessionForIdleClient                 *bool                                       `json:"keep_session_for_idle_client,omitempty"`
 	MacAuthOnly                              *bool                                       `json:"mac_auth_only,omitempty"`
 	MacAuthPreferred                         *bool                                       `json:"mac_auth_preferred,omitempty"`
 	MacAuthProtocol                          *SwitchPortUsageMacAuthProtocolEnum         `json:"mac_auth_protocol,omitempty"`
 	MacLimit                                 *SwitchPortUsageMacLimit                    `json:"mac_limit,omitempty"`
+	McastRouterLink                          *bool                                       `json:"mcast_router_link,omitempty"`
 	Mode                                     *SwitchPortUsageModeEnum                    `json:"mode,omitempty"`
 	Mtu                                      *SwitchPortUsageMtu                         `json:"mtu,omitempty"`
 	Networks                                 []string                                    `json:"networks,omitempty"`

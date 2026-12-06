@@ -58,7 +58,7 @@ CountSiteSwOrGwPorts(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -237,6 +237,7 @@ SearchSiteSwOrGwPorts(
     poeOn *bool,
     poePriority *models.PoePriorityEnum,
     portId *string,
+    portIps *string,
     portMac *string,
     speed *int,
     stpState *models.PortStpStateEnum,
@@ -252,7 +253,7 @@ SearchSiteSwOrGwPorts(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -274,6 +275,7 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `poeOn` | `*bool` | Query, Optional | Is the device attached to POE |
 | `poePriority` | [`*models.PoePriorityEnum`](../../doc/models/poe-priority-enum.md) | Query, Optional | PoE priority used to filter switch port results. enum: `low`, `high` |
 | `portId` | `*string` | Query, Optional | Filter results by port identifier |
+| `portIps` | `*string` | Query, Optional | Filter results by IP address on the interface. Accepts multiple comma-separated values. |
 | `portMac` | `*string` | Query, Optional | Filter results by port MAC address |
 | `speed` | `*int` | Query, Optional | Filter results by port speed |
 | `stpState` | [`*models.PortStpStateEnum`](../../doc/models/port-stp-state-enum.md) | Query, Optional | STP state used to filter port results when `up`==`true`. enum: `""`, `blocking`, `disabled`, `forwarding`, `learning`, `listening` |
@@ -305,13 +307,15 @@ lteIccid := "89014103211118510720"
 
 lteImei := "123456789012345"
 
+portIps := "10.0.0.10,fe80::1"
+
 xcvrPartNumber := "SFP-10G-SR"
 
 limit := 100
 
 sort := "-site_id"
 
-apiResponse, err := sitesStatsPorts.SearchSiteSwOrGwPorts(ctx, siteId, &deviceType, nil, nil, &lteImsi, &lteIccid, &lteImei, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &xcvrPartNumber, &limit, &sort, nil)
+apiResponse, err := sitesStatsPorts.SearchSiteSwOrGwPorts(ctx, siteId, &deviceType, nil, nil, &lteImsi, &lteIccid, &lteImei, nil, nil, nil, nil, nil, nil, nil, nil, nil, &portIps, nil, nil, nil, nil, nil, &xcvrPartNumber, &limit, &sort, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:

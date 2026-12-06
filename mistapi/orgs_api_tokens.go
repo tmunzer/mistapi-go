@@ -39,6 +39,7 @@ func (o *OrgsAPITokens) ListOrgApiTokens(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -62,7 +63,7 @@ func (o *OrgsAPITokens) ListOrgApiTokens(
 // CreateOrgApiToken takes context, orgId, body as parameters and
 // returns an models.ApiResponse with models.OrgApitoken data and
 // an error if there was an issue with the request or response.
-// Create an organization API token with a display name, scoped privileges, and optional source IP restrictions.
+// Create an organization API token with a display name, scoped privileges, and optional source IP restrictions and OAuth2 client settings.
 // Note that the full token key is only available at creation time.
 func (o *OrgsAPITokens) CreateOrgApiToken(
 	ctx context.Context,
@@ -76,6 +77,7 @@ func (o *OrgsAPITokens) CreateOrgApiToken(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -116,6 +118,7 @@ func (o *OrgsAPITokens) DeleteOrgApiToken(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -149,6 +152,7 @@ func (o *OrgsAPITokens) GetOrgApiToken(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -172,7 +176,7 @@ func (o *OrgsAPITokens) GetOrgApiToken(
 // UpdateOrgApiToken takes context, orgId, apitokenId, body as parameters and
 // returns an *Response and
 // an error if there was an issue with the request or response.
-// Update an organization API token's display name or scoped privileges. Source IP restrictions are defined when the token is created.
+// Update an organization API token's display name, scoped privileges, allowed source IPs, or OAuth2 client settings.
 func (o *OrgsAPITokens) UpdateOrgApiToken(
 	ctx context.Context,
 	orgId uuid.UUID,
@@ -186,6 +190,7 @@ func (o *OrgsAPITokens) UpdateOrgApiToken(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

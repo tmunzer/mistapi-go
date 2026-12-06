@@ -10,6 +10,8 @@ import (
 // SwitchNetworkMulticast represents a SwitchNetworkMulticast struct.
 // Multicast settings for a switch network (VLAN)
 type SwitchNetworkMulticast struct {
+	// Non-EVPN only. When `true` the IRB does IGMP/snooping but forms no PIM adjacency (stays intra-VLAN), ignored in EVPN/eOISM. Default is `false`. Accepts a var, e.g. `{{mcast_no_pim}}`, for per-device control
+	DisablePim *SwitchNetworkMulticastDisablePim `json:"disable_pim,omitempty"`
 	// Whether to enable IGMP snooping on this VLAN
 	Enabled *bool `json:"enabled,omitempty"`
 	// IGMP version. '2' (default, ASM/IGMPv2) / '3' (SSM/IGMPv3)
@@ -21,8 +23,8 @@ type SwitchNetworkMulticast struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s SwitchNetworkMulticast) String() string {
 	return fmt.Sprintf(
-		"SwitchNetworkMulticast[Enabled=%v, IgmpVersion=%v, AdditionalProperties=%v]",
-		s.Enabled, s.IgmpVersion, s.AdditionalProperties)
+		"SwitchNetworkMulticast[DisablePim=%v, Enabled=%v, IgmpVersion=%v, AdditionalProperties=%v]",
+		s.DisablePim, s.Enabled, s.IgmpVersion, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for SwitchNetworkMulticast.
@@ -31,7 +33,7 @@ func (s SwitchNetworkMulticast) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"enabled", "igmp_version"); err != nil {
+		"disable_pim", "enabled", "igmp_version"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -41,6 +43,9 @@ func (s SwitchNetworkMulticast) MarshalJSON() (
 func (s SwitchNetworkMulticast) toMap() map[string]any {
 	structMap := make(map[string]any)
 	MergeAdditionalProperties(structMap, s.AdditionalProperties)
+	if s.DisablePim != nil {
+		structMap["disable_pim"] = s.DisablePim.toMap()
+	}
 	if s.Enabled != nil {
 		structMap["enabled"] = s.Enabled
 	}
@@ -58,12 +63,13 @@ func (s *SwitchNetworkMulticast) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "enabled", "igmp_version")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "disable_pim", "enabled", "igmp_version")
 	if err != nil {
 		return err
 	}
 	s.AdditionalProperties = additionalProperties
 
+	s.DisablePim = temp.DisablePim
 	s.Enabled = temp.Enabled
 	s.IgmpVersion = temp.IgmpVersion
 	return nil
@@ -71,6 +77,7 @@ func (s *SwitchNetworkMulticast) UnmarshalJSON(input []byte) error {
 
 // tempSwitchNetworkMulticast is a temporary struct used for validating the fields of SwitchNetworkMulticast.
 type tempSwitchNetworkMulticast struct {
+	DisablePim  *SwitchNetworkMulticastDisablePim      `json:"disable_pim,omitempty"`
 	Enabled     *bool                                  `json:"enabled,omitempty"`
 	IgmpVersion *SwitchNetworkMulticastIgmpVersionEnum `json:"igmp_version,omitempty"`
 }

@@ -743,9 +743,10 @@ func TestUtilitiesUpgradeTestListSiteAvailableDeviceVersions(t *testing.T) {
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-	mType := models.DeviceTypeDefaultApEnum("ap")
+	mType := models.DeviceVersionsTypeEnum("ap")
+	family := "aoscx"
 
-	apiResponse, err := utilitiesUpgrade.ListSiteAvailableDeviceVersions(ctx, siteId, &mType, nil)
+	apiResponse, err := utilitiesUpgrade.ListSiteAvailableDeviceVersions(ctx, siteId, &mType, &family, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -765,9 +766,10 @@ func TestUtilitiesUpgradeTestListSiteAvailableDeviceVersions1(t *testing.T) {
 	if errUUID != nil {
 		t.Error(errUUID)
 	}
-	mType := models.DeviceTypeDefaultApEnum("ap")
+	mType := models.DeviceVersionsTypeEnum("ap")
+	family := "aoscx"
 
-	apiResponse, err := utilitiesUpgrade.ListSiteAvailableDeviceVersions(ctx, siteId, &mType, nil)
+	apiResponse, err := utilitiesUpgrade.ListSiteAvailableDeviceVersions(ctx, siteId, &mType, &family, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

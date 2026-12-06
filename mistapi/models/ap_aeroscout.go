@@ -14,6 +14,8 @@ type ApAeroscout struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// Required if enabled, aeroscout server host
 	Host Optional[string] `json:"host"`
+	// Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+	LocateBle *bool `json:"locate_ble,omitempty"`
 	// Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
 	LocateConnected *bool `json:"locate_connected,omitempty"`
 	// Optional if enabled, Aeroscout server port. Defaults to 1144
@@ -25,8 +27,8 @@ type ApAeroscout struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (a ApAeroscout) String() string {
 	return fmt.Sprintf(
-		"ApAeroscout[Enabled=%v, Host=%v, LocateConnected=%v, Port=%v, AdditionalProperties=%v]",
-		a.Enabled, a.Host, a.LocateConnected, a.Port, a.AdditionalProperties)
+		"ApAeroscout[Enabled=%v, Host=%v, LocateBle=%v, LocateConnected=%v, Port=%v, AdditionalProperties=%v]",
+		a.Enabled, a.Host, a.LocateBle, a.LocateConnected, a.Port, a.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for ApAeroscout.
@@ -35,7 +37,7 @@ func (a ApAeroscout) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(a.AdditionalProperties,
-		"enabled", "host", "locate_connected", "port"); err != nil {
+		"enabled", "host", "locate_ble", "locate_connected", "port"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(a.toMap())
@@ -54,6 +56,9 @@ func (a ApAeroscout) toMap() map[string]any {
 		} else {
 			structMap["host"] = nil
 		}
+	}
+	if a.LocateBle != nil {
+		structMap["locate_ble"] = a.LocateBle
 	}
 	if a.LocateConnected != nil {
 		structMap["locate_connected"] = a.LocateConnected
@@ -76,7 +81,7 @@ func (a *ApAeroscout) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "enabled", "host", "locate_connected", "port")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "enabled", "host", "locate_ble", "locate_connected", "port")
 	if err != nil {
 		return err
 	}
@@ -84,6 +89,7 @@ func (a *ApAeroscout) UnmarshalJSON(input []byte) error {
 
 	a.Enabled = temp.Enabled
 	a.Host = temp.Host
+	a.LocateBle = temp.LocateBle
 	a.LocateConnected = temp.LocateConnected
 	a.Port = temp.Port
 	return nil
@@ -93,6 +99,7 @@ func (a *ApAeroscout) UnmarshalJSON(input []byte) error {
 type tempApAeroscout struct {
 	Enabled         *bool            `json:"enabled,omitempty"`
 	Host            Optional[string] `json:"host"`
+	LocateBle       *bool            `json:"locate_ble,omitempty"`
 	LocateConnected *bool            `json:"locate_connected,omitempty"`
 	Port            Optional[int]    `json:"port"`
 }

@@ -1,7 +1,7 @@
 
 # Wayfinding Import Json
 
-Vendor wayfinding map metadata imported from Jibestream or Micello
+Vendor wayfinding map metadata imported from Jibestream, Micello or MazeMap
 
 ## Class Name
 
@@ -13,6 +13,7 @@ Vendor wayfinding map metadata imported from Jibestream or Micello
 |  --- | --- |
 | [`models.MapJibestream`](../../../doc/models/map-jibestream.md) | models.WayfindingImportJsonContainer.FromMapJibestream(models.MapJibestream mapJibestream) |
 | [`models.MapMicello`](../../../doc/models/map-micello.md) | models.WayfindingImportJsonContainer.FromMapMicello(models.MapMicello mapMicello) |
+| [`models.MapMazeMap`](../../../doc/models/map-maze-map.md) | models.WayfindingImportJsonContainer.FromMapMazeMap(models.MapMazeMap mapMazeMap) |
 
 ## models.MapJibestream
 
@@ -46,6 +47,23 @@ value := models.WayfindingImportJsonContainer.FromMapMicello(models.MapMicello{
     DefaultLevelId:       5,
     MapId:                uuid.MustParse("6f4bf402-45f9-2a56-6c8b-7f83d3bc98e9"),
     VendorName:           "micello",
+})
+```
+
+## models.MapMazeMap
+
+### Initialization Code
+
+#### Example
+
+```go
+value := models.WayfindingImportJsonContainer.FromMapMazeMap(models.MapMazeMap{
+    BuildingId:           models.ToPointer("1"),
+    CampusId:             models.ToPointer("1"),
+    Config:               models.ToPointer("HPELasVegas"),
+    FloorId:              "1",
+    Url:                  "https://use.mazemap.com",
+    VendorName:           "maze_map",
 })
 ```
 

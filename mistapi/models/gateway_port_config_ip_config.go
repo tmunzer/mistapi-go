@@ -22,6 +22,8 @@ type GatewayPortConfigIpConfig struct {
 	Ip *string `json:"ip,omitempty"`
 	// Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
 	Ip6 *string `json:"ip6,omitempty"`
+	// For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+	MnhaVip *string `json:"mnha_vip,omitempty"`
 	// Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
 	Netmask *string `json:"netmask,omitempty"`
 	// Used only if `subnet` is not specified in `networks`. Interface IPv6 Netmask (i.e. "/64") or a Variable (i.e. "{{myvar}}")
@@ -45,8 +47,8 @@ type GatewayPortConfigIpConfig struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (g GatewayPortConfigIpConfig) String() string {
 	return fmt.Sprintf(
-		"GatewayPortConfigIpConfig[Dns=%v, DnsSuffix=%v, Gateway=%v, Gateway6=%v, Ip=%v, Ip6=%v, Netmask=%v, Netmask6=%v, Network=%v, PoserPassword=%v, PppoeAuth=%v, PppoeUsername=%v, Type=%v, Type6=%v, AdditionalProperties=%v]",
-		g.Dns, g.DnsSuffix, g.Gateway, g.Gateway6, g.Ip, g.Ip6, g.Netmask, g.Netmask6, g.Network, g.PoserPassword, g.PppoeAuth, g.PppoeUsername, g.Type, g.Type6, g.AdditionalProperties)
+		"GatewayPortConfigIpConfig[Dns=%v, DnsSuffix=%v, Gateway=%v, Gateway6=%v, Ip=%v, Ip6=%v, MnhaVip=%v, Netmask=%v, Netmask6=%v, Network=%v, PoserPassword=%v, PppoeAuth=%v, PppoeUsername=%v, Type=%v, Type6=%v, AdditionalProperties=%v]",
+		g.Dns, g.DnsSuffix, g.Gateway, g.Gateway6, g.Ip, g.Ip6, g.MnhaVip, g.Netmask, g.Netmask6, g.Network, g.PoserPassword, g.PppoeAuth, g.PppoeUsername, g.Type, g.Type6, g.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for GatewayPortConfigIpConfig.
@@ -55,7 +57,7 @@ func (g GatewayPortConfigIpConfig) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(g.AdditionalProperties,
-		"dns", "dns_suffix", "gateway", "gateway6", "ip", "ip6", "netmask", "netmask6", "network", "poser_password", "pppoe_auth", "pppoe_username", "type", "type6"); err != nil {
+		"dns", "dns_suffix", "gateway", "gateway6", "ip", "ip6", "mnha_vip", "netmask", "netmask6", "network", "poser_password", "pppoe_auth", "pppoe_username", "type", "type6"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(g.toMap())
@@ -82,6 +84,9 @@ func (g GatewayPortConfigIpConfig) toMap() map[string]any {
 	}
 	if g.Ip6 != nil {
 		structMap["ip6"] = g.Ip6
+	}
+	if g.MnhaVip != nil {
+		structMap["mnha_vip"] = g.MnhaVip
 	}
 	if g.Netmask != nil {
 		structMap["netmask"] = g.Netmask
@@ -118,7 +123,7 @@ func (g *GatewayPortConfigIpConfig) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "dns", "dns_suffix", "gateway", "gateway6", "ip", "ip6", "netmask", "netmask6", "network", "poser_password", "pppoe_auth", "pppoe_username", "type", "type6")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "dns", "dns_suffix", "gateway", "gateway6", "ip", "ip6", "mnha_vip", "netmask", "netmask6", "network", "poser_password", "pppoe_auth", "pppoe_username", "type", "type6")
 	if err != nil {
 		return err
 	}
@@ -130,6 +135,7 @@ func (g *GatewayPortConfigIpConfig) UnmarshalJSON(input []byte) error {
 	g.Gateway6 = temp.Gateway6
 	g.Ip = temp.Ip
 	g.Ip6 = temp.Ip6
+	g.MnhaVip = temp.MnhaVip
 	g.Netmask = temp.Netmask
 	g.Netmask6 = temp.Netmask6
 	g.Network = temp.Network
@@ -149,6 +155,7 @@ type tempGatewayPortConfigIpConfig struct {
 	Gateway6      *string                 `json:"gateway6,omitempty"`
 	Ip            *string                 `json:"ip,omitempty"`
 	Ip6           *string                 `json:"ip6,omitempty"`
+	MnhaVip       *string                 `json:"mnha_vip,omitempty"`
 	Netmask       *string                 `json:"netmask,omitempty"`
 	Netmask6      *string                 `json:"netmask6,omitempty"`
 	Network       *string                 `json:"network,omitempty"`

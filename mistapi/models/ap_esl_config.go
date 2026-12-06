@@ -12,19 +12,19 @@ import (
 type ApEslConfig struct {
 	// Only if `type`==`imagotag` or `type`==`native`
 	Cacert *string `json:"cacert,omitempty"`
-	// Only if `type`==`imagotag` or `type`==`native`
+	// Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
 	Channel *int `json:"channel,omitempty"`
 	// usb_config is ignored if esl_config enabled
 	Enabled *bool `json:"enabled,omitempty"`
 	// Only if `type`==`imagotag` or `type`==`native`
 	Host *string `json:"host,omitempty"`
-	// Only if `type`==`imagotag` or `type`==`native`
+	// Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
 	Port *int `json:"port,omitempty"`
-	// note: ble_config will be ignored if esl_config is enabled and with native mode. enum: `hanshow`, `imagotag`, `native`, `solum`
+	// note: ble_config will be ignored if esl_config is enabled and with native mode. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`
 	Type *ApEslTypeEnum `json:"type,omitempty"`
 	// Only if `type`==`imagotag` or `type`==`native`
 	VerifyCert *bool `json:"verify_cert,omitempty"`
-	// Only if `type`==`solum` or `type`==`hanshow`
+	// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 	VlanId               *int                   `json:"vlan_id,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"_"`
 }

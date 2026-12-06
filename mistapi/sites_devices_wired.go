@@ -44,6 +44,7 @@ func (s *SitesDevicesWired) DeleteSiteLocalSwitchPortConfig(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -89,6 +90,7 @@ func (s *SitesDevicesWired) UpdateSiteLocalSwitchPortConfig(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

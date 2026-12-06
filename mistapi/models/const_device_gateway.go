@@ -34,6 +34,8 @@ type ConstDeviceGateway struct {
 	HasHaData *bool `json:"has_ha_data,omitempty"`
 	// Whether the gateway model supports IRB interfaces
 	HasIrb *bool `json:"has_irb,omitempty"`
+	// Optional (switch/gateway models). Whether the model has a dedicated out-of-band (OOB) management port. Omitted on models without one and treated as `false` when absent
+	HasOob *bool `json:"has_oob,omitempty"`
 	// Whether the gateway model supports PoE output
 	HasPoeOut *bool `json:"has_poe_out,omitempty"`
 	// Whether the gateway model supports configuration snapshots
@@ -63,8 +65,8 @@ type ConstDeviceGateway struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (c ConstDeviceGateway) String() string {
 	return fmt.Sprintf(
-		"ConstDeviceGateway[Defaults=%v, Description=%v, Experimental=%v, FansPluggable=%v, HaNode0Fpc=%v, HaNode1Fpc=%v, HasBgp=%v, HasFxp0=%v, HasHaControl=%v, HasHaData=%v, HasIrb=%v, HasPoeOut=%v, HasSnapshot=%v, IrbDisabledByDefault=%v, Model=%v, NumberFans=%v, OcDevice=%v, Pic=%v, Ports=%v, SubRequired=%v, T128Device=%v, Type=%v, AdditionalProperties=%v]",
-		c.Defaults, c.Description, c.Experimental, c.FansPluggable, c.HaNode0Fpc, c.HaNode1Fpc, c.HasBgp, c.HasFxp0, c.HasHaControl, c.HasHaData, c.HasIrb, c.HasPoeOut, c.HasSnapshot, c.IrbDisabledByDefault, c.Model, c.NumberFans, c.OcDevice, c.Pic, c.Ports, c.SubRequired, c.T128Device, c.Type, c.AdditionalProperties)
+		"ConstDeviceGateway[Defaults=%v, Description=%v, Experimental=%v, FansPluggable=%v, HaNode0Fpc=%v, HaNode1Fpc=%v, HasBgp=%v, HasFxp0=%v, HasHaControl=%v, HasHaData=%v, HasIrb=%v, HasOob=%v, HasPoeOut=%v, HasSnapshot=%v, IrbDisabledByDefault=%v, Model=%v, NumberFans=%v, OcDevice=%v, Pic=%v, Ports=%v, SubRequired=%v, T128Device=%v, Type=%v, AdditionalProperties=%v]",
+		c.Defaults, c.Description, c.Experimental, c.FansPluggable, c.HaNode0Fpc, c.HaNode1Fpc, c.HasBgp, c.HasFxp0, c.HasHaControl, c.HasHaData, c.HasIrb, c.HasOob, c.HasPoeOut, c.HasSnapshot, c.IrbDisabledByDefault, c.Model, c.NumberFans, c.OcDevice, c.Pic, c.Ports, c.SubRequired, c.T128Device, c.Type, c.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for ConstDeviceGateway.
@@ -73,7 +75,7 @@ func (c ConstDeviceGateway) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(c.AdditionalProperties,
-		"defaults", "description", "experimental", "fans_pluggable", "ha_node0_fpc", "ha_node1_fpc", "has_bgp", "has_fxp0", "has_ha_control", "has_ha_data", "has_irb", "has_poe_out", "has_snapshot", "irb_disabled_by_default", "model", "number_fans", "oc_device", "pic", "ports", "sub_required", "t128_device", "type"); err != nil {
+		"defaults", "description", "experimental", "fans_pluggable", "ha_node0_fpc", "ha_node1_fpc", "has_bgp", "has_fxp0", "has_ha_control", "has_ha_data", "has_irb", "has_oob", "has_poe_out", "has_snapshot", "irb_disabled_by_default", "model", "number_fans", "oc_device", "pic", "ports", "sub_required", "t128_device", "type"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(c.toMap())
@@ -115,6 +117,9 @@ func (c ConstDeviceGateway) toMap() map[string]any {
 	}
 	if c.HasIrb != nil {
 		structMap["has_irb"] = c.HasIrb
+	}
+	if c.HasOob != nil {
+		structMap["has_oob"] = c.HasOob
 	}
 	if c.HasPoeOut != nil {
 		structMap["has_poe_out"] = c.HasPoeOut
@@ -162,7 +167,7 @@ func (c *ConstDeviceGateway) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "defaults", "description", "experimental", "fans_pluggable", "ha_node0_fpc", "ha_node1_fpc", "has_bgp", "has_fxp0", "has_ha_control", "has_ha_data", "has_irb", "has_poe_out", "has_snapshot", "irb_disabled_by_default", "model", "number_fans", "oc_device", "pic", "ports", "sub_required", "t128_device", "type")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "defaults", "description", "experimental", "fans_pluggable", "ha_node0_fpc", "ha_node1_fpc", "has_bgp", "has_fxp0", "has_ha_control", "has_ha_data", "has_irb", "has_oob", "has_poe_out", "has_snapshot", "irb_disabled_by_default", "model", "number_fans", "oc_device", "pic", "ports", "sub_required", "t128_device", "type")
 	if err != nil {
 		return err
 	}
@@ -179,6 +184,7 @@ func (c *ConstDeviceGateway) UnmarshalJSON(input []byte) error {
 	c.HasHaControl = temp.HasHaControl
 	c.HasHaData = temp.HasHaData
 	c.HasIrb = temp.HasIrb
+	c.HasOob = temp.HasOob
 	c.HasPoeOut = temp.HasPoeOut
 	c.HasSnapshot = temp.HasSnapshot
 	c.IrbDisabledByDefault = temp.IrbDisabledByDefault
@@ -206,6 +212,7 @@ type tempConstDeviceGateway struct {
 	HasHaControl         *bool                    `json:"has_ha_control,omitempty"`
 	HasHaData            *bool                    `json:"has_ha_data,omitempty"`
 	HasIrb               *bool                    `json:"has_irb,omitempty"`
+	HasOob               *bool                    `json:"has_oob,omitempty"`
 	HasPoeOut            *bool                    `json:"has_poe_out,omitempty"`
 	HasSnapshot          *bool                    `json:"has_snapshot,omitempty"`
 	IrbDisabledByDefault *bool                    `json:"irb_disabled_by_default,omitempty"`

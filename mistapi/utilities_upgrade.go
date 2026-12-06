@@ -39,6 +39,7 @@ func (u *UtilitiesUpgrade) ListOrgDeviceUpgrades(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -75,6 +76,7 @@ func (u *UtilitiesUpgrade) UpgradeOrgDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -115,6 +117,7 @@ func (u *UtilitiesUpgrade) GetOrgDeviceUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -151,6 +154,7 @@ func (u *UtilitiesUpgrade) CancelOrgDeviceUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -185,6 +189,7 @@ func (u *UtilitiesUpgrade) ListOrgAvailableDeviceVersions(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -228,6 +233,7 @@ func (u *UtilitiesUpgrade) UpgradeOrgJsiDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -264,6 +270,7 @@ func (u *UtilitiesUpgrade) ListOrgMxEdgeUpgrades(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -300,6 +307,7 @@ func (u *UtilitiesUpgrade) UpgradeOrgMxEdges(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -337,6 +345,7 @@ func (u *UtilitiesUpgrade) GetOrgMxEdgeUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -374,6 +383,7 @@ func (u *UtilitiesUpgrade) UpdateOrgMxEdgeUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -414,6 +424,7 @@ func (u *UtilitiesUpgrade) CancelOrgMxEdgeUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -446,6 +457,7 @@ func (u *UtilitiesUpgrade) ListOrgSsrUpgrades(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -482,6 +494,7 @@ func (u *UtilitiesUpgrade) UpgradeOrgSsrs(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -522,6 +535,7 @@ func (u *UtilitiesUpgrade) GetOrgSsrUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -558,6 +572,7 @@ func (u *UtilitiesUpgrade) CancelOrgSsrUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -592,6 +607,7 @@ func (u *UtilitiesUpgrade) ListOrgAvailableSsrVersions(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -634,6 +650,7 @@ func (u *UtilitiesUpgrade) ListSiteDeviceUpgrades(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -674,6 +691,7 @@ func (u *UtilitiesUpgrade) UpgradeSiteDevices(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -714,6 +732,7 @@ func (u *UtilitiesUpgrade) GetSiteDeviceUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -754,6 +773,7 @@ func (u *UtilitiesUpgrade) CancelSiteDeviceUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -771,14 +791,15 @@ func (u *UtilitiesUpgrade) CancelSiteDeviceUpgrade(
 	return httpCtx.Response, err
 }
 
-// ListSiteAvailableDeviceVersions takes context, siteId, mType, model as parameters and
+// ListSiteAvailableDeviceVersions takes context, siteId, mType, family, model as parameters and
 // returns an models.ApiResponse with []models.DeviceVersionItem data and
 // an error if there was an issue with the request or response.
-// List firmware versions available for devices in a site, optionally filtered by device type and model. Use [List Org Available Device Versions]($e/Utilities%20Upgrade/listOrgAvailableDeviceVersions) to retrieve available device versions across the organization.
+// List firmware versions available for devices in a site, optionally filtered by device type, device family and model. Use [List Org Available Device Versions]($e/Utilities%20Upgrade/listOrgAvailableDeviceVersions) to retrieve available device versions across the organization.
 func (u *UtilitiesUpgrade) ListSiteAvailableDeviceVersions(
 	ctx context.Context,
 	siteId uuid.UUID,
-	mType *models.DeviceTypeDefaultApEnum,
+	mType *models.DeviceVersionsTypeEnum,
+	family *string,
 	model *string) (
 	models.ApiResponse[[]models.DeviceVersionItem],
 	error) {
@@ -788,6 +809,7 @@ func (u *UtilitiesUpgrade) ListSiteAvailableDeviceVersions(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -799,6 +821,9 @@ func (u *UtilitiesUpgrade) ListSiteAvailableDeviceVersions(
 	})
 	if mType != nil {
 		req.QueryParam("type", *mType)
+	}
+	if family != nil {
+		req.QueryParam("family", *family)
 	}
 	if model != nil {
 		req.QueryParam("model", *model)
@@ -831,6 +856,7 @@ func (u *UtilitiesUpgrade) UpgradeDevice(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -870,6 +896,7 @@ func (u *UtilitiesUpgrade) ListSiteMxEdgeUpgrades(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -908,6 +935,7 @@ func (u *UtilitiesUpgrade) UpgradeSiteMxEdges(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -945,6 +973,7 @@ func (u *UtilitiesUpgrade) GetSiteMxEdgeUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -982,6 +1011,7 @@ func (u *UtilitiesUpgrade) UpdateSiteMxEdgeUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -1026,6 +1056,7 @@ func (u *UtilitiesUpgrade) CancelSiteMxEdgeUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -1059,6 +1090,7 @@ func (u *UtilitiesUpgrade) GetSiteSsrUpgrade(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -1096,6 +1128,7 @@ func (u *UtilitiesUpgrade) UpgradeSsr(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

@@ -48,6 +48,7 @@ func (o *OrgsLogs) ListOrgAuditLogsLegacy(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -119,6 +120,7 @@ func (o *OrgsLogs) CountOrgAuditLogs(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -166,7 +168,7 @@ func (o *OrgsLogs) CountOrgAuditLogs(
 	return models.NewApiResponse(result, resp), err
 }
 
-// ListOrgAuditLogs takes context, orgId, siteId, adminName, message, sort, start, end, duration, limit, page as parameters and
+// ListOrgAuditLogs takes context, orgId, siteId, adminName, message, category, sort, start, end, duration, limit, page as parameters and
 // returns an models.ApiResponse with models.ResponseLogSearch data and
 // an error if there was an issue with the request or response.
 // Get a list of change logs for the current Org
@@ -176,6 +178,7 @@ func (o *OrgsLogs) ListOrgAuditLogs(
 	siteId *string,
 	adminName *string,
 	message *string,
+	category *string,
 	sort *models.ListOrgLogsSortEnum,
 	start *string,
 	end *string,
@@ -190,6 +193,7 @@ func (o *OrgsLogs) ListOrgAuditLogs(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -207,6 +211,9 @@ func (o *OrgsLogs) ListOrgAuditLogs(
 	}
 	if message != nil {
 		req.QueryParam("message", *message)
+	}
+	if category != nil {
+		req.QueryParam("category", *category)
 	}
 	if sort != nil {
 		req.QueryParam("sort", *sort)

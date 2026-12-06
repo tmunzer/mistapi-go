@@ -55,38 +55,10 @@ func main() {
                         models.SwRoutingPolicyTermMatchingProtocolEnum_BGP,
                         models.SwRoutingPolicyTermMatchingProtocolEnum_DIRECT,
                     },
-                }),
-                Name:                 "name8",
-            },
-            models.SwRoutingPolicyTerm{
-                Actions:              models.ToPointer(models.SwRoutingPolicyTermAction{
-                    Accept:               models.ToPointer(false),
-                    Community:            []string{
-                        "community4",
-                        "community5",
-                    },
-                    LocalPreference:      models.ToPointer(models.RoutingPolicyLocalPreferenceContainer.FromString("String5")),
-                    PrependAsPath:        []string{
-                        "prepend_as_path9",
-                        "prepend_as_path8",
-                        "prepend_as_path7",
-                    },
-                }),
-                Matching:             models.ToPointer(models.SwRoutingPolicyTermMatching{
-                    AsPath:               []models.BgpAs{
-                        models.BgpAsContainer.FromString("String3"),
-                    },
-                    Community:            []string{
-                        "community4",
-                    },
-                    Prefix:               []string{
-                        "prefix5",
-                        "prefix6",
-                        "prefix7",
-                    },
-                    Protocol:             []models.SwRoutingPolicyTermMatchingProtocolEnum{
-                        models.SwRoutingPolicyTermMatchingProtocolEnum_BGP,
-                        models.SwRoutingPolicyTermMatchingProtocolEnum_DIRECT,
+                    Tag:                  []int{
+                        190,
+                        191,
+                        192,
                     },
                 }),
                 Name:                 "name8",
@@ -120,6 +92,49 @@ func main() {
                     Protocol:             []models.SwRoutingPolicyTermMatchingProtocolEnum{
                         models.SwRoutingPolicyTermMatchingProtocolEnum_BGP,
                         models.SwRoutingPolicyTermMatchingProtocolEnum_DIRECT,
+                    },
+                    Tag:                  []int{
+                        190,
+                        191,
+                        192,
+                    },
+                }),
+                Name:                 "name8",
+            },
+            models.SwRoutingPolicyTerm{
+                Actions:              models.ToPointer(models.SwRoutingPolicyTermAction{
+                    Accept:               models.ToPointer(false),
+                    Community:            []string{
+                        "community4",
+                        "community5",
+                    },
+                    LocalPreference:      models.ToPointer(models.RoutingPolicyLocalPreferenceContainer.FromString("String5")),
+                    PrependAsPath:        []string{
+                        "prepend_as_path9",
+                        "prepend_as_path8",
+                        "prepend_as_path7",
+                    },
+                }),
+                Matching:             models.ToPointer(models.SwRoutingPolicyTermMatching{
+                    AsPath:               []models.BgpAs{
+                        models.BgpAsContainer.FromString("String3"),
+                    },
+                    Community:            []string{
+                        "community4",
+                    },
+                    Prefix:               []string{
+                        "prefix5",
+                        "prefix6",
+                        "prefix7",
+                    },
+                    Protocol:             []models.SwRoutingPolicyTermMatchingProtocolEnum{
+                        models.SwRoutingPolicyTermMatchingProtocolEnum_BGP,
+                        models.SwRoutingPolicyTermMatchingProtocolEnum_DIRECT,
+                    },
+                    Tag:                  []int{
+                        190,
+                        191,
+                        192,
                     },
                 }),
                 Name:                 "name8",

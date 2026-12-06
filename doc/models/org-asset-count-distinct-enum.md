@@ -1,7 +1,7 @@
 
 # Org Asset Count Distinct Enum
 
-enum: `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `site_id`
+enum: `altbeacon_major`, `altbeacon_minor`, `altbeacon_uuid`, `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`, `site_id`
 
 ## Enumeration
 
@@ -11,11 +11,20 @@ enum: `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `site_i
 
 | Name |
 |  --- |
+| `altbeacon_major` |
+| `altbeacon_minor` |
+| `altbeacon_uuid` |
+| `by` |
+| `device_name` |
+| `eddystone_uid_instance` |
+| `eddystone_uid_namespace` |
+| `eddystone_url` |
 | `ibeacon_major` |
 | `ibeacon_minor` |
 | `ibeacon_uuid` |
 | `mac` |
 | `map_id` |
+| `name` |
 | `site_id` |
 
 ## Example
@@ -28,7 +37,7 @@ import (
 )
 
 func main() {
-    orgAssetCountDistinct := models.OrgAssetCountDistinctEnum_IBEACONMAJOR
+    orgAssetCountDistinct := models.OrgAssetCountDistinctEnum_ALTBEACONMAJOR
 
 }
 ```

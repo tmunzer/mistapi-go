@@ -16,7 +16,7 @@ type ApRadioBand5 struct {
 	AntGain Optional[int] `json:"ant_gain"`
 	// enum: `narrow`, `medium`, `wide`
 	AntennaBeamPattern *RadioBandAntennaBeamPatternEnum `json:"antenna_beam_pattern,omitempty"`
-	// enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`
+	// enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`
 	AntennaMode *RadioBandAntennaModeEnum `json:"antenna_mode,omitempty"`
 	// channel width for the 5GHz band. enum: `0`(disabled, response only), `20`, `40`, `80`
 	Bandwidth *Dot11Bandwidth5Enum `json:"bandwidth,omitempty"`

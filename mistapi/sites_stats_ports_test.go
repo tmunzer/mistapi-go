@@ -117,11 +117,13 @@ func TestSitesStatsPortsTestSearchSiteSwOrGwPorts(t *testing.T) {
 	lteIccid := "89014103211118510720"
 	lteImei := "123456789012345"
 
+	portIps := "10.0.0.10,fe80::1"
+
 	xcvrPartNumber := "SFP-10G-SR"
 	limit := int(100)
 	sort := "timestamp"
 
-	apiResponse, err := sitesStatsPorts.SearchSiteSwOrGwPorts(ctx, siteId, &deviceType, nil, nil, &lteImsi, &lteIccid, &lteImei, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &xcvrPartNumber, &limit, &sort, nil)
+	apiResponse, err := sitesStatsPorts.SearchSiteSwOrGwPorts(ctx, siteId, &deviceType, nil, nil, &lteImsi, &lteIccid, &lteImei, nil, nil, nil, nil, nil, nil, nil, nil, nil, &portIps, nil, nil, nil, nil, nil, &xcvrPartNumber, &limit, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}
@@ -147,11 +149,13 @@ func TestSitesStatsPortsTestSearchSiteSwOrGwPorts1(t *testing.T) {
 	lteIccid := "89014103211118510720"
 	lteImei := "123456789012345"
 
+	portIps := "10.0.0.10,fe80::1"
+
 	xcvrPartNumber := "SFP-10G-SR"
 	limit := int(100)
 	sort := "timestamp"
 
-	apiResponse, err := sitesStatsPorts.SearchSiteSwOrGwPorts(ctx, siteId, &deviceType, nil, nil, &lteImsi, &lteIccid, &lteImei, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &xcvrPartNumber, &limit, &sort, nil)
+	apiResponse, err := sitesStatsPorts.SearchSiteSwOrGwPorts(ctx, siteId, &deviceType, nil, nil, &lteImsi, &lteIccid, &lteImei, nil, nil, nil, nil, nil, nil, nil, nil, nil, &portIps, nil, nil, nil, nil, nil, &xcvrPartNumber, &limit, &sort, nil)
 	if err != nil {
 		t.Errorf("Endpoint call failed: %v", err)
 	}

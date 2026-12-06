@@ -35,10 +35,12 @@ func main() {
         Page:                 68,
         Results:              []models.AuditLog{
             models.AuditLog{
+                ActingAdminId:        models.ToPointer(uuid.MustParse("456b7016-a916-a4b1-78dd-72b947c152b7")),
                 AdminId:              uuid.MustParse("456b7016-a916-a4b1-78dd-72b947c152b7"),
                 AdminName:            "admin_name4",
                 After:                models.ToPointer(interface{}("[key1, val1][key2, val2]")),
                 Before:               models.ToPointer(interface{}("[key1, val1][key2, val2]")),
+                Category:             models.ToPointer(models.AuditLogCategoryEnum_WIRELESSCONFIGCHANGE),
                 Id:                   uuid.MustParse("53f10664-3ce8-4c27-b382-0ef66432349f"),
                 Message:              "message6",
                 OrgId:                uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61"),

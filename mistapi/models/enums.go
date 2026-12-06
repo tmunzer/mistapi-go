@@ -29,6 +29,15 @@ const (
 	AamwProfileCategoryCategoryEnum_SCRIPT          AamwProfileCategoryCategoryEnum = "script"
 )
 
+// AccountInfobloxCloudNameEnum is a string enum.
+// Region keyword of the Infoblox CSP console the account lives in. enum: `eu`, `us` (default)
+type AccountInfobloxCloudNameEnum string
+
+const (
+	AccountInfobloxCloudNameEnum_EU AccountInfobloxCloudNameEnum = "eu"
+	AccountInfobloxCloudNameEnum_US AccountInfobloxCloudNameEnum = "us"
+)
+
 // AccountSkyatpCloudNameEnum is a string enum.
 // Sky ATP cloud name. enum: `www.amerskyatp.com`, `www.apacskyatp.com`, `www.euroskyatp.com`, `www.canadaskyatp.com`
 type AccountSkyatpCloudNameEnum string
@@ -38,6 +47,17 @@ const (
 	AccountSkyatpCloudNameEnum_ENUMWWWAPACSKYATPCOM   AccountSkyatpCloudNameEnum = "www.apacskyatp.com"
 	AccountSkyatpCloudNameEnum_ENUMWWWEUROSKYATPCOM   AccountSkyatpCloudNameEnum = "www.euroskyatp.com"
 	AccountSkyatpCloudNameEnum_ENUMWWWCANADASKYATPCOM AccountSkyatpCloudNameEnum = "www.canadaskyatp.com"
+)
+
+// AccountVmwareCloudNameEnum is a string enum.
+// Workspace ONE UEM datacenter. enum: `apac` (Tokyo, JP), `emea` (Frankfurt, DE), `na` (Virginia, US), `uat` (test)
+type AccountVmwareCloudNameEnum string
+
+const (
+	AccountVmwareCloudNameEnum_APAC AccountVmwareCloudNameEnum = "apac"
+	AccountVmwareCloudNameEnum_EMEA AccountVmwareCloudNameEnum = "emea"
+	AccountVmwareCloudNameEnum_NA   AccountVmwareCloudNameEnum = "na"
+	AccountVmwareCloudNameEnum_UAT  AccountVmwareCloudNameEnum = "uat"
 )
 
 // AclTagTypeEnum is a string enum.
@@ -186,7 +206,7 @@ const (
 )
 
 // ApEslTypeEnum is a string enum.
-// note: ble_config will be ignored if esl_config is enabled and with native mode. enum: `hanshow`, `imagotag`, `native`, `solum`
+// note: ble_config will be ignored if esl_config is enabled and with native mode. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`
 type ApEslTypeEnum string
 
 const (
@@ -194,6 +214,7 @@ const (
 	ApEslTypeEnum_IMAGOTAG ApEslTypeEnum = "imagotag"
 	ApEslTypeEnum_NATIVE   ApEslTypeEnum = "native"
 	ApEslTypeEnum_SOLUM    ApEslTypeEnum = "solum"
+	ApEslTypeEnum_VUSION   ApEslTypeEnum = "vusion"
 )
 
 // ApIotPullupEnum is a string enum.
@@ -293,11 +314,12 @@ const (
 )
 
 // ApRadioAntennaModeEnum is a string enum.
-// enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`
+// enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`
 type ApRadioAntennaModeEnum string
 
 const (
 	ApRadioAntennaModeEnum_ENUM1X1     ApRadioAntennaModeEnum = "1x1"
+	ApRadioAntennaModeEnum_ENUM1X4     ApRadioAntennaModeEnum = "1x4"
 	ApRadioAntennaModeEnum_ENUM2X2     ApRadioAntennaModeEnum = "2x2"
 	ApRadioAntennaModeEnum_ENUM3X3     ApRadioAntennaModeEnum = "3x3"
 	ApRadioAntennaModeEnum_ENUM4X4     ApRadioAntennaModeEnum = "4x4"
@@ -305,13 +327,14 @@ const (
 )
 
 // ApUsbTypeEnum is a string enum.
-// usb config type. enum: `hanshow`, `imagotag`, `solum`
+// usb config type. enum: `hanshow`, `imagotag`, `solum`, `vusion`
 type ApUsbTypeEnum string
 
 const (
 	ApUsbTypeEnum_HANSHOW  ApUsbTypeEnum = "hanshow"
 	ApUsbTypeEnum_IMAGOTAG ApUsbTypeEnum = "imagotag"
 	ApUsbTypeEnum_SOLUM    ApUsbTypeEnum = "solum"
+	ApUsbTypeEnum_VUSION   ApUsbTypeEnum = "vusion"
 )
 
 // ApUwbConfigTypeEnum is a string enum.
@@ -331,6 +354,24 @@ const (
 	ApZigbeeAllowJoinEnum_MANUAL ApZigbeeAllowJoinEnum = "manual"
 )
 
+// ApZigbeePowerModeEnum is a string enum.
+// enum: `custom`, `default`
+type ApZigbeePowerModeEnum string
+
+const (
+	ApZigbeePowerModeEnum_CUSTOM      ApZigbeePowerModeEnum = "custom"
+	ApZigbeePowerModeEnum_ENUMDEFAULT ApZigbeePowerModeEnum = "default"
+)
+
+// ApZigbeeTypeEnum is a string enum.
+// enum: `visionline`, `vostio`
+type ApZigbeeTypeEnum string
+
+const (
+	ApZigbeeTypeEnum_VISIONLINE ApZigbeeTypeEnum = "visionline"
+	ApZigbeeTypeEnum_VOSTIO     ApZigbeeTypeEnum = "vostio"
+)
+
 // AppProbingCustomAppProtocolEnum is a string enum.
 // Probe protocol for a custom application. enum: `http`, `icmp`
 type AppProbingCustomAppProtocolEnum string
@@ -338,6 +379,18 @@ type AppProbingCustomAppProtocolEnum string
 const (
 	AppProbingCustomAppProtocolEnum_HTTP AppProbingCustomAppProtocolEnum = "http"
 	AppProbingCustomAppProtocolEnum_ICMP AppProbingCustomAppProtocolEnum = "icmp"
+)
+
+// AuditLogCategoryEnum is a string enum.
+// Category of a configuration change. enum: `device_config_change`, `nac_change`, `wan_config_change`, `wired_config_change`, `wireless_config_change`
+type AuditLogCategoryEnum string
+
+const (
+	AuditLogCategoryEnum_DEVICECONFIGCHANGE   AuditLogCategoryEnum = "device_config_change"
+	AuditLogCategoryEnum_NACCHANGE            AuditLogCategoryEnum = "nac_change"
+	AuditLogCategoryEnum_WANCONFIGCHANGE      AuditLogCategoryEnum = "wan_config_change"
+	AuditLogCategoryEnum_WIREDCONFIGCHANGE    AuditLogCategoryEnum = "wired_config_change"
+	AuditLogCategoryEnum_WIRELESSCONFIGCHANGE AuditLogCategoryEnum = "wireless_config_change"
 )
 
 // AutoPlacementInfoStatusEnum is a string enum.
@@ -702,6 +755,15 @@ const (
 	ConfigSwitchLocalAccountsUserRoleEnum_READ     ConfigSwitchLocalAccountsUserRoleEnum = "read"
 )
 
+// ConstApplicationsDeviceTypeEnum is a string enum.
+// Device family used to filter the recognized applications. enum: `ap`, `gateway`
+type ConstApplicationsDeviceTypeEnum string
+
+const (
+	ConstApplicationsDeviceTypeEnum_AP      ConstApplicationsDeviceTypeEnum = "ap"
+	ConstApplicationsDeviceTypeEnum_GATEWAY ConstApplicationsDeviceTypeEnum = "gateway"
+)
+
 // ConstDeviceApBand24UsageEnum is a string enum.
 // enum: `24`, `5`, `6`
 type ConstDeviceApBand24UsageEnum string
@@ -926,6 +988,17 @@ const (
 	DeviceTypeSwitchEnum_ENUMSWITCH DeviceTypeSwitchEnum = "switch"
 )
 
+// DeviceVersionsTypeEnum is a string enum.
+// enum: `ap`, `gateway`, `router`, `switch`
+type DeviceVersionsTypeEnum string
+
+const (
+	DeviceVersionsTypeEnum_AP         DeviceVersionsTypeEnum = "ap"
+	DeviceVersionsTypeEnum_GATEWAY    DeviceVersionsTypeEnum = "gateway"
+	DeviceVersionsTypeEnum_ROUTER     DeviceVersionsTypeEnum = "router"
+	DeviceVersionsTypeEnum_ENUMSWITCH DeviceVersionsTypeEnum = "switch"
+)
+
 // DhcpdConfigOptionTypeEnum is a string enum.
 // enum: `boolean`, `hex`, `int16`, `int32`, `ip`, `string`, `uint16`, `uint32`
 type DhcpdConfigOptionTypeEnum string
@@ -964,6 +1037,21 @@ const (
 	DhcpdConfigVendorOptionTypeEnum_ENUMSTRING DhcpdConfigVendorOptionTypeEnum = "string"
 	DhcpdConfigVendorOptionTypeEnum_ENUMUINT16 DhcpdConfigVendorOptionTypeEnum = "uint16"
 	DhcpdConfigVendorOptionTypeEnum_ENUMUINT32 DhcpdConfigVendorOptionTypeEnum = "uint32"
+)
+
+// DiscoveredDeviceTypeEnum is a string enum.
+// Type of the discovered device. enum: `ap`, `camera`, `digital_signage`, `endpoint`, `gateway`, `switch`, `unknown`, `voip`
+type DiscoveredDeviceTypeEnum string
+
+const (
+	DiscoveredDeviceTypeEnum_AP             DiscoveredDeviceTypeEnum = "ap"
+	DiscoveredDeviceTypeEnum_CAMERA         DiscoveredDeviceTypeEnum = "camera"
+	DiscoveredDeviceTypeEnum_DIGITALSIGNAGE DiscoveredDeviceTypeEnum = "digital_signage"
+	DiscoveredDeviceTypeEnum_ENDPOINT       DiscoveredDeviceTypeEnum = "endpoint"
+	DiscoveredDeviceTypeEnum_GATEWAY        DiscoveredDeviceTypeEnum = "gateway"
+	DiscoveredDeviceTypeEnum_ENUMSWITCH     DiscoveredDeviceTypeEnum = "switch"
+	DiscoveredDeviceTypeEnum_UNKNOWN        DiscoveredDeviceTypeEnum = "unknown"
+	DiscoveredDeviceTypeEnum_VOIP           DiscoveredDeviceTypeEnum = "voip"
 )
 
 // DiscoveredSwitchMetricTypeEnum is a string enum.
@@ -1282,12 +1370,13 @@ const (
 )
 
 // GatewayPortUsageEnum is a string enum.
-// port usage name. enum: `ha_control`, `ha_data`, `lan`, `wan`
+// port usage name. enum: `ha_control`, `ha_data`, `ha_link`, `lan`, `wan`
 type GatewayPortUsageEnum string
 
 const (
 	GatewayPortUsageEnum_HACONTROL GatewayPortUsageEnum = "ha_control"
 	GatewayPortUsageEnum_HADATA    GatewayPortUsageEnum = "ha_data"
+	GatewayPortUsageEnum_HALINK    GatewayPortUsageEnum = "ha_link"
 	GatewayPortUsageEnum_LAN       GatewayPortUsageEnum = "lan"
 	GatewayPortUsageEnum_WAN       GatewayPortUsageEnum = "wan"
 )
@@ -1646,6 +1735,14 @@ type MapJibestreamVendorNameEnum string
 
 const (
 	MapJibestreamVendorNameEnum_JIBESTREAM MapJibestreamVendorNameEnum = "jibestream"
+)
+
+// MapMazeMapVendorNameEnum is a string enum.
+// The vendor ‘maze_map’. enum: `maze_map`
+type MapMazeMapVendorNameEnum string
+
+const (
+	MapMazeMapVendorNameEnum_MAZEMAP MapMazeMapVendorNameEnum = "maze_map"
 )
 
 // MapMicelloVendorNameEnum is a string enum.
@@ -2122,11 +2219,12 @@ const (
 )
 
 // OauthAppNameEnum is a string enum.
-// enum: `crowdstrike`, `intune`, `jamf`, `mobicontrol`, `prisma`, `sentinelone`, `teams`, `vmware`, `zdx`, `zoom`
+// enum: `crowdstrike`, `infoblox`, `intune`, `jamf`, `mobicontrol`, `prisma`, `sentinelone`, `teams`, `vmware`, `zdx`, `zoom`
 type OauthAppNameEnum string
 
 const (
 	OauthAppNameEnum_CROWDSTRIKE OauthAppNameEnum = "crowdstrike"
+	OauthAppNameEnum_INFOBLOX    OauthAppNameEnum = "infoblox"
 	OauthAppNameEnum_INTUNE      OauthAppNameEnum = "intune"
 	OauthAppNameEnum_JAMF        OauthAppNameEnum = "jamf"
 	OauthAppNameEnum_MOBICONTROL OauthAppNameEnum = "mobicontrol"
@@ -2164,16 +2262,25 @@ const (
 )
 
 // OrgAssetCountDistinctEnum is a string enum.
-// enum: `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `site_id`
+// enum: `altbeacon_major`, `altbeacon_minor`, `altbeacon_uuid`, `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`, `site_id`
 type OrgAssetCountDistinctEnum string
 
 const (
-	OrgAssetCountDistinctEnum_IBEACONMAJOR OrgAssetCountDistinctEnum = "ibeacon_major"
-	OrgAssetCountDistinctEnum_IBEACONMINOR OrgAssetCountDistinctEnum = "ibeacon_minor"
-	OrgAssetCountDistinctEnum_IBEACONUUID  OrgAssetCountDistinctEnum = "ibeacon_uuid"
-	OrgAssetCountDistinctEnum_MAC          OrgAssetCountDistinctEnum = "mac"
-	OrgAssetCountDistinctEnum_MAPID        OrgAssetCountDistinctEnum = "map_id"
-	OrgAssetCountDistinctEnum_SITEID       OrgAssetCountDistinctEnum = "site_id"
+	OrgAssetCountDistinctEnum_ALTBEACONMAJOR        OrgAssetCountDistinctEnum = "altbeacon_major"
+	OrgAssetCountDistinctEnum_ALTBEACONMINOR        OrgAssetCountDistinctEnum = "altbeacon_minor"
+	OrgAssetCountDistinctEnum_ALTBEACONUUID         OrgAssetCountDistinctEnum = "altbeacon_uuid"
+	OrgAssetCountDistinctEnum_BY                    OrgAssetCountDistinctEnum = "by"
+	OrgAssetCountDistinctEnum_DEVICENAME            OrgAssetCountDistinctEnum = "device_name"
+	OrgAssetCountDistinctEnum_EDDYSTONEUIDINSTANCE  OrgAssetCountDistinctEnum = "eddystone_uid_instance"
+	OrgAssetCountDistinctEnum_EDDYSTONEUIDNAMESPACE OrgAssetCountDistinctEnum = "eddystone_uid_namespace"
+	OrgAssetCountDistinctEnum_EDDYSTONEURL          OrgAssetCountDistinctEnum = "eddystone_url"
+	OrgAssetCountDistinctEnum_IBEACONMAJOR          OrgAssetCountDistinctEnum = "ibeacon_major"
+	OrgAssetCountDistinctEnum_IBEACONMINOR          OrgAssetCountDistinctEnum = "ibeacon_minor"
+	OrgAssetCountDistinctEnum_IBEACONUUID           OrgAssetCountDistinctEnum = "ibeacon_uuid"
+	OrgAssetCountDistinctEnum_MAC                   OrgAssetCountDistinctEnum = "mac"
+	OrgAssetCountDistinctEnum_MAPID                 OrgAssetCountDistinctEnum = "map_id"
+	OrgAssetCountDistinctEnum_NAME                  OrgAssetCountDistinctEnum = "name"
+	OrgAssetCountDistinctEnum_SITEID                OrgAssetCountDistinctEnum = "site_id"
 )
 
 // OrgClientSessionsCountDistinctEnum is a string enum.
@@ -2284,12 +2391,13 @@ const (
 )
 
 // OrgLogsCountDistinctEnum is a string enum.
-// enum: `admin_id`, `admin_name`, `message`, `site_id`
+// enum: `admin_id`, `admin_name`, `category`, `message`, `site_id`
 type OrgLogsCountDistinctEnum string
 
 const (
 	OrgLogsCountDistinctEnum_ADMINID   OrgLogsCountDistinctEnum = "admin_id"
 	OrgLogsCountDistinctEnum_ADMINNAME OrgLogsCountDistinctEnum = "admin_name"
+	OrgLogsCountDistinctEnum_CATEGORY  OrgLogsCountDistinctEnum = "category"
 	OrgLogsCountDistinctEnum_MESSAGE   OrgLogsCountDistinctEnum = "message"
 	OrgLogsCountDistinctEnum_SITEID    OrgLogsCountDistinctEnum = "site_id"
 )
@@ -2394,7 +2502,9 @@ const (
 )
 
 // OrgScepEventsSearchTypeEnum is a string enum.
-// enum: `failure`, `success`
+// Filter by event type. enum:
+// * `failure`: PKI operation failed, e.g. invalid CN, invalid/expired challenge, CA rejection
+// * `success`: PKI operation succeeded, certificate issued successfully
 type OrgScepEventsSearchTypeEnum string
 
 const (
@@ -2878,11 +2988,12 @@ const (
 )
 
 // RadioBandAntennaModeEnum is a string enum.
-// enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`
+// enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`
 type RadioBandAntennaModeEnum string
 
 const (
 	RadioBandAntennaModeEnum_ENUM1X1     RadioBandAntennaModeEnum = "1x1"
+	RadioBandAntennaModeEnum_ENUM1X4     RadioBandAntennaModeEnum = "1x4"
 	RadioBandAntennaModeEnum_ENUM2X2     RadioBandAntennaModeEnum = "2x2"
 	RadioBandAntennaModeEnum_ENUM3X3     RadioBandAntennaModeEnum = "3x3"
 	RadioBandAntennaModeEnum_ENUM4X4     RadioBandAntennaModeEnum = "4x4"
@@ -3322,10 +3433,13 @@ const (
 )
 
 // SiteAssetsCountDistinctEnum is a string enum.
-// enum: `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`
+// enum: `altbeacon_major`, `altbeacon_minor`, `altbeacon_uuid`, `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`, `site_id`
 type SiteAssetsCountDistinctEnum string
 
 const (
+	SiteAssetsCountDistinctEnum_ALTBEACONMAJOR        SiteAssetsCountDistinctEnum = "altbeacon_major"
+	SiteAssetsCountDistinctEnum_ALTBEACONMINOR        SiteAssetsCountDistinctEnum = "altbeacon_minor"
+	SiteAssetsCountDistinctEnum_ALTBEACONUUID         SiteAssetsCountDistinctEnum = "altbeacon_uuid"
 	SiteAssetsCountDistinctEnum_BY                    SiteAssetsCountDistinctEnum = "by"
 	SiteAssetsCountDistinctEnum_DEVICENAME            SiteAssetsCountDistinctEnum = "device_name"
 	SiteAssetsCountDistinctEnum_EDDYSTONEUIDINSTANCE  SiteAssetsCountDistinctEnum = "eddystone_uid_instance"
@@ -3337,6 +3451,7 @@ const (
 	SiteAssetsCountDistinctEnum_MAC                   SiteAssetsCountDistinctEnum = "mac"
 	SiteAssetsCountDistinctEnum_MAPID                 SiteAssetsCountDistinctEnum = "map_id"
 	SiteAssetsCountDistinctEnum_NAME                  SiteAssetsCountDistinctEnum = "name"
+	SiteAssetsCountDistinctEnum_SITEID                SiteAssetsCountDistinctEnum = "site_id"
 )
 
 // SiteAutoUpgradeVersionEnum is a string enum.
@@ -3432,13 +3547,16 @@ const (
 )
 
 // SiteDiscoveredSwitchesCountDistinctEnum is a string enum.
-// enum: `mgmt_addr`, `model`, `system_name`, `version`
+// enum: `device_type`, `hostname`, `mgmt_addr`, `model`, `system_name`, `vendor`, `version`
 type SiteDiscoveredSwitchesCountDistinctEnum string
 
 const (
+	SiteDiscoveredSwitchesCountDistinctEnum_DEVICETYPE SiteDiscoveredSwitchesCountDistinctEnum = "device_type"
+	SiteDiscoveredSwitchesCountDistinctEnum_HOSTNAME   SiteDiscoveredSwitchesCountDistinctEnum = "hostname"
 	SiteDiscoveredSwitchesCountDistinctEnum_MGMTADDR   SiteDiscoveredSwitchesCountDistinctEnum = "mgmt_addr"
 	SiteDiscoveredSwitchesCountDistinctEnum_MODEL      SiteDiscoveredSwitchesCountDistinctEnum = "model"
 	SiteDiscoveredSwitchesCountDistinctEnum_SYSTEMNAME SiteDiscoveredSwitchesCountDistinctEnum = "system_name"
+	SiteDiscoveredSwitchesCountDistinctEnum_VENDOR     SiteDiscoveredSwitchesCountDistinctEnum = "vendor"
 	SiteDiscoveredSwitchesCountDistinctEnum_VERSION    SiteDiscoveredSwitchesCountDistinctEnum = "version"
 )
 
@@ -4778,6 +4896,17 @@ const (
 	UpgradeInfoStatusEnum_SUCCESS    UpgradeInfoStatusEnum = "success"
 )
 
+// UpgradeOrgDevicesDeviceTypeEnum is a string enum.
+// Device family selected for the organization upgrade. `router` is for Junos MX devices. enum: `ap`, `gateway`, `router`, `switch`
+type UpgradeOrgDevicesDeviceTypeEnum string
+
+const (
+	UpgradeOrgDevicesDeviceTypeEnum_AP         UpgradeOrgDevicesDeviceTypeEnum = "ap"
+	UpgradeOrgDevicesDeviceTypeEnum_GATEWAY    UpgradeOrgDevicesDeviceTypeEnum = "gateway"
+	UpgradeOrgDevicesDeviceTypeEnum_ROUTER     UpgradeOrgDevicesDeviceTypeEnum = "router"
+	UpgradeOrgDevicesDeviceTypeEnum_ENUMSWITCH UpgradeOrgDevicesDeviceTypeEnum = "switch"
+)
+
 // UpgradeOrgDevicesDownloadStrategyEnum is a string enum.
 // enum:
 // * `big_bang`: download all at once, no orchestration
@@ -4985,6 +5114,18 @@ type VrrpGroupAuthTypeEnum string
 const (
 	VrrpGroupAuthTypeEnum_MD5    VrrpGroupAuthTypeEnum = "md5"
 	VrrpGroupAuthTypeEnum_SIMPLE VrrpGroupAuthTypeEnum = "simple"
+)
+
+// VtepPeerStatsCountDistinctEnum is a string enum.
+// enum: `ip`, `mac`, `peer_ip`, `peer_mac`, `site_id`
+type VtepPeerStatsCountDistinctEnum string
+
+const (
+	VtepPeerStatsCountDistinctEnum_IP      VtepPeerStatsCountDistinctEnum = "ip"
+	VtepPeerStatsCountDistinctEnum_MAC     VtepPeerStatsCountDistinctEnum = "mac"
+	VtepPeerStatsCountDistinctEnum_PEERIP  VtepPeerStatsCountDistinctEnum = "peer_ip"
+	VtepPeerStatsCountDistinctEnum_PEERMAC VtepPeerStatsCountDistinctEnum = "peer_mac"
+	VtepPeerStatsCountDistinctEnum_SITEID  VtepPeerStatsCountDistinctEnum = "site_id"
 )
 
 // WanTunnelProtocolEnum is a string enum.
@@ -5284,6 +5425,15 @@ type WebhookRssizoneTopicEnum string
 
 const (
 	WebhookRssizoneTopicEnum_RSSIZONE WebhookRssizoneTopicEnum = "rssizone"
+)
+
+// WebhookRuleActionEnum is a string enum.
+// enum: `accept`, `drop`
+type WebhookRuleActionEnum string
+
+const (
+	WebhookRuleActionEnum_ACCEPT WebhookRuleActionEnum = "accept"
+	WebhookRuleActionEnum_DROP   WebhookRuleActionEnum = "drop"
 )
 
 // WebhookSdkclientScanDataTopicEnum is a string enum.
@@ -5601,7 +5751,7 @@ const (
 )
 
 // WxlanTagMatchEnum is a string enum.
-// required if `type`==`match`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`
+// required if `type`==`match`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`
 type WxlanTagMatchEnum string
 
 const (
@@ -5609,6 +5759,7 @@ const (
 	WxlanTagMatchEnum_APP            WxlanTagMatchEnum = "app"
 	WxlanTagMatchEnum_ASSETMAC       WxlanTagMatchEnum = "asset_mac"
 	WxlanTagMatchEnum_CLIENTMAC      WxlanTagMatchEnum = "client_mac"
+	WxlanTagMatchEnum_GBPTAG         WxlanTagMatchEnum = "gbp_tag"
 	WxlanTagMatchEnum_HOSTNAME       WxlanTagMatchEnum = "hostname"
 	WxlanTagMatchEnum_IPRANGESUBNET  WxlanTagMatchEnum = "ip_range_subnet"
 	WxlanTagMatchEnum_PORT           WxlanTagMatchEnum = "port"
@@ -5632,16 +5783,17 @@ const (
 )
 
 // WxlanTagTypeEnum is a string enum.
-// enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`
+// enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`
 type WxlanTagTypeEnum string
 
 const (
-	WxlanTagTypeEnum_CLIENT   WxlanTagTypeEnum = "client"
-	WxlanTagTypeEnum_MATCH    WxlanTagTypeEnum = "match"
-	WxlanTagTypeEnum_RESOURCE WxlanTagTypeEnum = "resource"
-	WxlanTagTypeEnum_SPEC     WxlanTagTypeEnum = "spec"
-	WxlanTagTypeEnum_SUBNET   WxlanTagTypeEnum = "subnet"
-	WxlanTagTypeEnum_VLAN     WxlanTagTypeEnum = "vlan"
+	WxlanTagTypeEnum_CLIENT      WxlanTagTypeEnum = "client"
+	WxlanTagTypeEnum_GBPRESOURCE WxlanTagTypeEnum = "gbp_resource"
+	WxlanTagTypeEnum_MATCH       WxlanTagTypeEnum = "match"
+	WxlanTagTypeEnum_RESOURCE    WxlanTagTypeEnum = "resource"
+	WxlanTagTypeEnum_SPEC        WxlanTagTypeEnum = "spec"
+	WxlanTagTypeEnum_SUBNET      WxlanTagTypeEnum = "subnet"
+	WxlanTagTypeEnum_VLAN        WxlanTagTypeEnum = "vlan"
 )
 
 // WxlanTunnelSessionEthertypeEnum is a string enum.
@@ -5671,4 +5823,39 @@ type ZoneTypeEnum string
 const (
 	ZoneTypeEnum_RSSIZONES ZoneTypeEnum = "rssizones"
 	ZoneTypeEnum_ZONES     ZoneTypeEnum = "zones"
+)
+
+// CodeChallengeMethodEnum is a string enum.
+type CodeChallengeMethodEnum string
+
+const (
+	CodeChallengeMethodEnum_S256 CodeChallengeMethodEnum = "S256"
+)
+
+// ErrorEnum is a string enum.
+// Error code. enum: `login_required`
+type ErrorEnum string
+
+const (
+	ErrorEnum_LOGINREQUIRED ErrorEnum = "login_required"
+)
+
+// ResponseTypeEnum is a string enum.
+type ResponseTypeEnum string
+
+const (
+	ResponseTypeEnum_CODE ResponseTypeEnum = "code"
+)
+
+// OAuthProviderErrorEnum is a string enum.
+// OAuth 2 Authorization error codes
+type OAuthProviderErrorEnum string
+
+const (
+	OAuthProviderErrorEnum_INVALIDREQUEST       OAuthProviderErrorEnum = "invalid_request"
+	OAuthProviderErrorEnum_INVALIDCLIENT        OAuthProviderErrorEnum = "invalid_client"
+	OAuthProviderErrorEnum_INVALIDGRANT         OAuthProviderErrorEnum = "invalid_grant"
+	OAuthProviderErrorEnum_UNAUTHORIZEDCLIENT   OAuthProviderErrorEnum = "unauthorized_client"
+	OAuthProviderErrorEnum_UNSUPPORTEDGRANTTYPE OAuthProviderErrorEnum = "unsupported_grant_type"
+	OAuthProviderErrorEnum_INVALIDSCOPE         OAuthProviderErrorEnum = "invalid_scope"
 )

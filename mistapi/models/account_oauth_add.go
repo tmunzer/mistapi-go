@@ -19,6 +19,7 @@ type AccountOauthAdd struct {
 	isAccountCrowdstrikeConfig bool
 	isAccountPrismaConfig      bool
 	isAccountSentineloneConfig bool
+	isAccountInfobloxConfig    bool
 }
 
 // String implements the fmt.Stringer interface for AccountOauthAdd,
@@ -55,6 +56,8 @@ func (a *AccountOauthAdd) toMap() any {
 		return obj.toMap()
 	case *AccountSentineloneConfig:
 		return obj.toMap()
+	case *AccountInfobloxConfig:
+		return obj.toMap()
 	}
 	return nil
 }
@@ -70,6 +73,7 @@ func (a *AccountOauthAdd) UnmarshalJSON(input []byte) error {
 		NewTypeHolder(&AccountCrowdstrikeConfig{}, false, &a.isAccountCrowdstrikeConfig),
 		NewTypeHolder(&AccountPrismaConfig{}, false, &a.isAccountPrismaConfig),
 		NewTypeHolder(&AccountSentineloneConfig{}, false, &a.isAccountSentineloneConfig),
+		NewTypeHolder(&AccountInfobloxConfig{}, false, &a.isAccountInfobloxConfig),
 	)
 
 	a.value = result
@@ -139,6 +143,15 @@ func (a *AccountOauthAdd) AsAccountSentineloneConfig() (
 	return a.value.(*AccountSentineloneConfig), true
 }
 
+func (a *AccountOauthAdd) AsAccountInfobloxConfig() (
+	*AccountInfobloxConfig,
+	bool) {
+	if !a.isAccountInfobloxConfig {
+		return nil, false
+	}
+	return a.value.(*AccountInfobloxConfig), true
+}
+
 // internalAccountOauthAdd represents a accountOauthAdd struct.
 // Account configuration payload for adding a supported OAuth-linked application
 type internalAccountOauthAdd struct{}
@@ -177,5 +190,10 @@ func (a *internalAccountOauthAdd) FromAccountPrismaConfig(val AccountPrismaConfi
 
 // The internalAccountOauthAdd instance, wrapping the provided AccountSentineloneConfig value.
 func (a *internalAccountOauthAdd) FromAccountSentineloneConfig(val AccountSentineloneConfig) AccountOauthAdd {
+	return AccountOauthAdd{value: &val}
+}
+
+// The internalAccountOauthAdd instance, wrapping the provided AccountInfobloxConfig value.
+func (a *internalAccountOauthAdd) FromAccountInfobloxConfig(val AccountInfobloxConfig) AccountOauthAdd {
 	return AccountOauthAdd{value: &val}
 }

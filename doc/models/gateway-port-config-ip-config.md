@@ -17,6 +17,7 @@ Junos IP configuration for a gateway port interface
 | `Gateway6` | `*string` | Optional | Except for out-of_band interface (vme/em0/fxp0). Interface Default Gateway IPv6 Address (i.e. "2001:db8::1") or a Variable (i.e. "{{myvar}}") |
 | `Ip` | `*string` | Optional | Interface IP address (i.e. "192.168.1.8") or a Variable (i.e. "{{myvar}}") |
 | `Ip6` | `*string` | Optional | Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}") |
+| `MnhaVip` | `*string` | Optional | For SRX MNHA only. Virtual IP address shared by the two nodes on this interface |
 | `Netmask` | `*string` | Optional | Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}") |
 | `Netmask6` | `*string` | Optional | Used only if `subnet` is not specified in `networks`. Interface IPv6 Netmask (i.e. "/64") or a Variable (i.e. "{{myvar}}") |
 | `Network` | `*string` | Optional | Optional, the network to be used for mgmt |
@@ -47,6 +48,7 @@ func main() {
         Gateway6:             models.ToPointer("2001:db8::1"),
         Ip:                   models.ToPointer("192.168.1.8"),
         Ip6:                  models.ToPointer("2001:db8::123"),
+        MnhaVip:              models.ToPointer("203.0.113.1"),
         Netmask:              models.ToPointer("/24"),
         Netmask6:             models.ToPointer("/64"),
         PppoeAuth:            models.ToPointer(models.GatewayWanPpoeAuthEnum_NONE),

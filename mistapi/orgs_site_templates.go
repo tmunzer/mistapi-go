@@ -41,6 +41,7 @@ func (o *OrgsSiteTemplates) ListOrgSiteTemplates(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -70,8 +71,9 @@ func (o *OrgsSiteTemplates) ListOrgSiteTemplates(
 // CreateOrgSiteTemplate takes context, orgId, body as parameters and
 // returns an models.ApiResponse with models.SiteTemplate data and
 // an error if there was an issue with the request or response.
-// Create a site template with automatic upgrade settings and template
-// variables available to WLAN configuration.
+// Create a site template with automatic upgrade settings, template
+// variables available to WLAN configuration, and optionally a collection of device-type template ids and sitegroups.
+// When a site references a site template via its `sitetemplate_id`, each template id the site has not set itself is backfilled from the site template (the site's own assignment always wins), and the template `sitegroup_ids` are added to the site's sitegroup membership.
 // To assign a Site template to a site, use the [Update Site]($e/Sites/updateSiteInfo) endpoint and specify the Site template ID in the `sitetemplate_id` field of the request body.'
 func (o *OrgsSiteTemplates) CreateOrgSiteTemplate(
 	ctx context.Context,
@@ -85,6 +87,7 @@ func (o *OrgsSiteTemplates) CreateOrgSiteTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -125,6 +128,7 @@ func (o *OrgsSiteTemplates) DeleteOrgSiteTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -158,6 +162,7 @@ func (o *OrgsSiteTemplates) GetOrgSiteTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -181,7 +186,7 @@ func (o *OrgsSiteTemplates) GetOrgSiteTemplate(
 // UpdateOrgSiteTemplate takes context, orgId, sitetemplateId, body as parameters and
 // returns an models.ApiResponse with models.SiteTemplate data and
 // an error if there was an issue with the request or response.
-// Update a site template's automatic upgrade settings and template variables available to WLAN configuration.
+// Update a site template's automatic upgrade settings, template variables available to WLAN configuration, device-type template ids and sitegroups.
 func (o *OrgsSiteTemplates) UpdateOrgSiteTemplate(
 	ctx context.Context,
 	orgId uuid.UUID,
@@ -195,6 +200,7 @@ func (o *OrgsSiteTemplates) UpdateOrgSiteTemplate(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{

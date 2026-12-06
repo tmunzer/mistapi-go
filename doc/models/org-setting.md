@@ -56,7 +56,7 @@ Organization-wide feature, integration, management, and security settings
 | `SimpleAlert` | [`*models.SimpleAlert`](../../doc/models/simple-alert.md) | Optional | Heuristic alert thresholds used when a Marvis subscription is unavailable |
 | `Ssr` | [`*models.SettingSsr`](../../doc/models/setting-ssr.md) | Optional | SSR management settings for device onboarding and connectivity |
 | `Switch` | [`*models.OrgSettingSwitch`](../../doc/models/org-setting-switch.md) | Optional | Configuration defaults for switches in this organization |
-| `SwitchMgmt` | [`*models.OrgSettingSwitchMgmt`](../../doc/models/org-setting-switch-mgmt.md) | Optional | Organization-level switch management settings |
+| `SwitchMgmt` | [`*models.SwitchMgmt`](../../doc/models/switch-mgmt.md) | Optional | Switch management-plane access and proxy settings |
 | `SwitchUpdownThreshold` | `models.Optional[int]` | Optional | Enable threshold-based device down delivery for Switch devices only. When configured it takes effect for SW devices and `device_updown_threshold` is ignored.<br><br>**Default**: `0` |
 | `SyntheticTest` | [`*models.SynthetictestConfig`](../../doc/models/synthetictest-config.md) | Optional | Synthetic test configuration for Marvis Minis |
 | `Tags` | `[]string` | Optional | Labels associated with these organization settings |

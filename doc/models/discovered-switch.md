@@ -15,7 +15,9 @@ Switch discovered from AP uplink LLDP data and site switch discovery
 | `ApRedundancy` | [`*models.ApRedundancy`](../../doc/models/ap-redundancy.md) | Optional | AP switch redundancy coverage summary |
 | `Aps` | [`[]models.DiscoveredSwitchAp`](../../doc/models/discovered-switch-ap.md) | Optional | AP attachments observed on a discovered switch<br><br>**Constraints**: *Unique Items Required* |
 | `ChassisId` | `[]string` | Optional | Unique string values returned or accepted by this schema<br><br>**Constraints**: *Unique Items Required* |
+| `DeviceType` | [`*models.DiscoveredDeviceTypeEnum`](../../doc/models/discovered-device-type-enum.md) | Optional | Type of the discovered device. enum: `ap`, `camera`, `digital_signage`, `endpoint`, `gateway`, `switch`, `unknown`, `voip` |
 | `ForSite` | `*bool` | Optional, Read-only | Whether the discovered switch is associated with the requested site |
+| `Hostname` | `*string` | Optional | Hostname reported by the discovered device |
 | `MgmtAddr` | `*string` | Optional | Management IP address advertised by the discovered switch |
 | `Model` | `*string` | Optional | Switch model reported for the discovered switch |
 | `OrgId` | `*uuid.UUID` | Optional, Read-only | Unique identifier of a Mist organization |
@@ -66,6 +68,8 @@ func main() {
             "chassis_id2",
             "chassis_id3",
         },
+        DeviceType:           models.ToPointer(models.DiscoveredDeviceTypeEnum_UNKNOWN),
+        Hostname:             models.ToPointer("mist-lab-ex2300c"),
         OrgId:                models.ToPointer(uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61")),
         SiteId:               models.ToPointer(uuid.MustParse("441a1214-6928-442a-8e92-e1d34b8ec6a6")),
     }

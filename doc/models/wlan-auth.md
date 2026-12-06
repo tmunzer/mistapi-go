@@ -12,6 +12,7 @@ WLAN client authentication settings
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `AnticlogThreshold` | `*int` | Optional | SAE anti-clogging token threshold<br><br>**Default**: `16`<br><br>**Constraints**: `>= 16`, `<= 32` |
+| `DisableGtkRekey` | `*bool` | Optional | Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15<br><br>**Default**: `false` |
 | `EapReauth` | `*bool` | Optional | Whether to trigger EAP reauth when the session ends<br><br>**Default**: `false` |
 | `EnableBeaconProtection` | `*bool` | Optional | Enable Beacon Protection; default is false for better compatibility<br><br>**Default**: `false` |
 | `EnableGcmp256` | `*bool` | Optional | Enable GCMP-256 encryption suite; default is false for better compatibility<br><br>**Default**: `false` |
@@ -38,6 +39,7 @@ import (
 func main() {
     wlanAuth := models.WlanAuth{
         AnticlogThreshold:      models.ToPointer(16),
+        DisableGtkRekey:        models.ToPointer(false),
         EapReauth:              models.ToPointer(false),
         EnableBeaconProtection: models.ToPointer(false),
         EnableGcmp256:          models.ToPointer(false),

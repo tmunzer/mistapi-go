@@ -43,6 +43,10 @@ func main() {
                 NeighborSystemName:   models.ToPointer("CORP-D-SW-2"),
                 OrgId:                uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61"),
                 PortId:               "ge-0/0/0",
+                PortIps:              []string{
+                    "10.0.0.10",
+                    "fe80::1",
+                },
                 PortMac:              models.ToPointer("5c4527a96580"),
                 PortUsage:            models.ToPointer("lan"),
                 RxBps:                models.NewOptional(models.ToPointer(int64(60003))),

@@ -35,6 +35,7 @@ Switch port statistics record returned by stats APIs
 | `PoeOn` | `*bool` | Optional, Read-only | Is the device attached to POE |
 | `PoePriority` | [`*models.PoePriorityEnum`](../../doc/models/poe-priority-enum.md) | Optional | PoE priority. enum: `low`, `high` |
 | `PortId` | `string` | Required, Read-only | Identifier of the port reporting these statistics |
+| `PortIps` | `[]string` | Optional, Read-only | IP addresses on this interface |
 | `PortMac` | `*string` | Optional, Read-only | MAC address assigned to the interface |
 | `PortUsage` | `*string` | Optional | Logical usage assigned to the port |
 | `PowerDraw` | `*float64` | Optional, Read-only | Amount of power being used by the interface at the time the command is executed. Unit in watts. |
@@ -82,6 +83,10 @@ func main() {
         NeighborSystemName:   models.ToPointer("CORP-D-SW-2"),
         OrgId:                uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61"),
         PortId:               "ge-0/0/0",
+        PortIps:              []string{
+            "10.0.0.10",
+            "fe80::1",
+        },
         PortMac:              models.ToPointer("5c4527a96580"),
         PortUsage:            models.ToPointer("lan"),
         RxBps:                models.NewOptional(models.ToPointer(int64(60003))),

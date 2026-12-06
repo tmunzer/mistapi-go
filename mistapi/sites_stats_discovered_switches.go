@@ -50,6 +50,7 @@ func (s *SitesStatsDiscoveredSwitches) SearchSiteDiscoveredSwitchesMetrics(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -94,7 +95,7 @@ func (s *SitesStatsDiscoveredSwitches) SearchSiteDiscoveredSwitchesMetrics(
 	return models.NewApiResponse(result, resp), err
 }
 
-// CountSiteDiscoveredSwitches takes context, siteId, distinct, start, end, duration, limit as parameters and
+// CountSiteDiscoveredSwitches takes context, siteId, distinct, deviceType, start, end, duration, limit as parameters and
 // returns an models.ApiResponse with models.ResponseCount data and
 // an error if there was an issue with the request or response.
 // Count Discovered Switches
@@ -102,6 +103,7 @@ func (s *SitesStatsDiscoveredSwitches) CountSiteDiscoveredSwitches(
 	ctx context.Context,
 	siteId uuid.UUID,
 	distinct *models.SiteDiscoveredSwitchesCountDistinctEnum,
+	deviceType *models.DiscoveredDeviceTypeEnum,
 	start *string,
 	end *string,
 	duration *string,
@@ -118,6 +120,7 @@ func (s *SitesStatsDiscoveredSwitches) CountSiteDiscoveredSwitches(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -129,6 +132,9 @@ func (s *SitesStatsDiscoveredSwitches) CountSiteDiscoveredSwitches(
 	})
 	if distinct != nil {
 		req.QueryParam("distinct", *distinct)
+	}
+	if deviceType != nil {
+		req.QueryParam("device_type", *deviceType)
 	}
 	if start != nil {
 		req.QueryParam("start", *start)
@@ -174,6 +180,7 @@ func (s *SitesStatsDiscoveredSwitches) ListSiteDiscoveredSwitchesMetrics(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -200,7 +207,7 @@ func (s *SitesStatsDiscoveredSwitches) ListSiteDiscoveredSwitchesMetrics(
 	return models.NewApiResponse(result, resp), err
 }
 
-// SearchSiteDiscoveredSwitches takes context, siteId, adopted, systemName, hostname, vendor, model, version, limit, start, end, duration, sort, searchAfter as parameters and
+// SearchSiteDiscoveredSwitches takes context, siteId, adopted, systemName, hostname, vendor, model, version, deviceType, limit, start, end, duration, sort, searchAfter as parameters and
 // returns an models.ApiResponse with models.ResponseDiscoveredSwitches data and
 // an error if there was an issue with the request or response.
 // Search Discovered Switches
@@ -213,6 +220,7 @@ func (s *SitesStatsDiscoveredSwitches) SearchSiteDiscoveredSwitches(
 	vendor *string,
 	model *string,
 	version *string,
+	deviceType *models.DiscoveredDeviceTypeEnum,
 	limit *int,
 	start *string,
 	end *string,
@@ -231,6 +239,7 @@ func (s *SitesStatsDiscoveredSwitches) SearchSiteDiscoveredSwitches(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -257,6 +266,9 @@ func (s *SitesStatsDiscoveredSwitches) SearchSiteDiscoveredSwitches(
 	}
 	if version != nil {
 		req.QueryParam("version", *version)
+	}
+	if deviceType != nil {
+		req.QueryParam("device_type", *deviceType)
 	}
 	if limit != nil {
 		req.QueryParam("limit", *limit)

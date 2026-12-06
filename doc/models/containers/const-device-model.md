@@ -59,6 +59,8 @@ value := models.ConstDeviceModelContainer.FromConstDeviceAp(models.ConstDeviceAp
 ```go
 value := models.ConstDeviceModelContainer.FromConstDeviceSwitch(models.ConstDeviceSwitch{
     Alias:                models.ToPointer("EX4100-48P-CHAS"),
+    AoscxDevice:          models.ToPointer(true),
+    CxL2Only:             models.ToPointer(false),
     Description:          models.ToPointer("Juniper EX4100 Series"),
     Display:              models.ToPointer("EX4100-48P"),
     EvolvedOs:            models.ToPointer(false),
@@ -72,6 +74,7 @@ value := models.ConstDeviceModelContainer.FromConstDeviceSwitch(models.ConstDevi
     HasPoeOut:            models.ToPointer(true),
     HasSnapshot:          models.ToPointer(true),
     HasVc:                models.ToPointer(true),
+    MaxSlots:             models.ToPointer(5),
     Model:                models.ToPointer("EX4100-48P"),
     Modular:              models.ToPointer(false),
     NoShapingRate:        models.ToPointer(false),
@@ -83,6 +86,10 @@ value := models.ConstDeviceModelContainer.FromConstDeviceSwitch(models.ConstDevi
         "0": "ge*48",
         "1": "qsfp+*4",
         "2": "sfp+*4 (uplink)",
+    },
+    Skus:                 []string{
+        "R0X24A",
+        "R0X24C",
     },
     Type:                 "switch",
 })

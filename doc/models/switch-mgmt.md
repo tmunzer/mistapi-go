@@ -11,12 +11,13 @@ Switch management-plane access and proxy settings
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `ApAffinityThreshold` | `*int` | Optional | AP affinity threshold for switch management. If set in both site settings and organization settings, the site setting value is used.<br><br>**Default**: `10` |
+| `ApAffinityThreshold` | `*int` | Optional | AP affinity threshold for switch management. If set in both site settings and organization settings, the site setting value is used.<br><br>**Default**: `12` |
 | `CliBanner` | `*string` | Optional | Set Banners for switches. Allows markup formatting |
 | `CliIdleTimeout` | `*int` | Optional | Sets timeout for switches<br><br>**Constraints**: `>= 1`, `<= 60` |
 | `ConfigRevertTimer` | `*int` | Optional | Rollback timer for commit confirmed<br><br>**Default**: `10`<br><br>**Constraints**: `>= 1`, `<= 30` |
 | `DhcpOptionFqdn` | `*bool` | Optional | Enable to provide the FQDN with DHCP option 81<br><br>**Default**: `false` |
 | `DisableOobDownAlarm` | `*bool` | Optional | Whether to suppress alarms when the switch out-of-band management interface is down |
+| `EnableHwResourceMonitor` | `*bool` | Optional | Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic<br><br>**Default**: `false` |
 | `FipsEnabled` | `*bool` | Optional | Whether FIPS mode is enabled on the switch<br><br>**Default**: `false` |
 | `LocalAccounts` | [`map[string]models.ConfigSwitchLocalAccountsUser`](../../doc/models/config-switch-local-accounts-user.md) | Optional | Property key is the user name. For Local user authentication |
 | `MxedgeProxyHost` | `*string` | Optional | IP address or FQDN of the Mist Edge used to proxy the switch management traffic to the Mist Cloud |
@@ -39,13 +40,14 @@ import (
 
 func main() {
     switchMgmt := models.SwitchMgmt{
-        ApAffinityThreshold:   models.ToPointer(10),
-        CliBanner:             models.ToPointer("\\t\\tWELCOME!"),
-        CliIdleTimeout:        models.ToPointer(60),
-        ConfigRevertTimer:     models.ToPointer(10),
-        DhcpOptionFqdn:        models.ToPointer(false),
-        FipsEnabled:           models.ToPointer(false),
-        RemoveExistingConfigs: models.ToPointer(false),
+        ApAffinityThreshold:     models.ToPointer(12),
+        CliBanner:               models.ToPointer("\\t\\tWELCOME!"),
+        CliIdleTimeout:          models.ToPointer(60),
+        ConfigRevertTimer:       models.ToPointer(10),
+        DhcpOptionFqdn:          models.ToPointer(false),
+        EnableHwResourceMonitor: models.ToPointer(false),
+        FipsEnabled:             models.ToPointer(false),
+        RemoveExistingConfigs:   models.ToPointer(false),
     }
 
 }

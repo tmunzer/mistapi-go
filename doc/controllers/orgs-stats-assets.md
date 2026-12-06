@@ -17,7 +17,7 @@ orgsStatsAssets := client.OrgsStatsAssets()
 
 # Count Org Assets by Distance Field
 
-Count organization asset statistics grouped by a distinct asset attribute, such as MAC address, site, map, iBeacon UUID, iBeacon major, or iBeacon minor.
+Count organization asset statistics grouped by a distinct asset attribute, such as MAC address, site, map, iBeacon, AltBeacon or Eddystone identifiers, asset name, device name, or the source that identified the asset. Defaults to `site_id`.
 
 ```go
 CountOrgAssetsByDistanceField(
@@ -31,14 +31,14 @@ CountOrgAssetsByDistanceField(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `orgId` | `uuid.UUID` | Template, Required | - |
-| `distinct` | [`*models.OrgAssetCountDistinctEnum`](../../doc/models/org-asset-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `site_id` |
+| `distinct` | [`*models.OrgAssetCountDistinctEnum`](../../doc/models/org-asset-count-distinct-enum.md) | Query, Optional | Field used to group this count response. enum: `altbeacon_major`, `altbeacon_minor`, `altbeacon_uuid`, `by`, `device_name`, `eddystone_uid_instance`, `eddystone_uid_namespace`, `eddystone_url`, `ibeacon_major`, `ibeacon_minor`, `ibeacon_uuid`, `mac`, `map_id`, `name`, `site_id`<br><br>**Default**: `"site_id"` |
 | `limit` | `*int` | Query, Optional | Maximum number of results to return per page<br><br>**Default**: `100`<br><br>**Constraints**: `>= 0` |
 
 ## Response Type
@@ -54,9 +54,11 @@ ctx := context.Background()
 
 orgId := uuid.MustParse("000000ab-00ab-00ab-00ab-0000000000ab")
 
+distinct := models.OrgAssetCountDistinctEnum_SITEID
+
 limit := 100
 
-apiResponse, err := orgsStatsAssets.CountOrgAssetsByDistanceField(ctx, orgId, nil, &limit)
+apiResponse, err := orgsStatsAssets.CountOrgAssetsByDistanceField(ctx, orgId, &distinct, &limit)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:
@@ -127,7 +129,7 @@ ListOrgAssetsStats(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -247,7 +249,7 @@ if err != nil {
 
 # Search Org Assets
 
-Search BLE asset statistics with filters for site, MAC address, asset name, map, iBeacon or Eddystone identifiers, reporting AP MAC address, RSSI, beam, and time range. Supports pagination and sorting.
+Search BLE asset statistics with filters for site, MAC address, asset name, map, iBeacon, AltBeacon or Eddystone identifiers, the source that identified the asset, reporting AP MAC address, RSSI, beam, and time range. Supports pagination and sorting.
 
 ```go
 SearchOrgAssets(
@@ -261,9 +263,13 @@ SearchOrgAssets(
     ibeaconUuid *string,
     ibeaconMajor *string,
     ibeaconMinor *string,
+    altbeaconUuid *string,
+    altbeaconMajor *string,
+    altbeaconMinor *string,
     eddystoneUidNamespace *string,
     eddystoneUidInstance *string,
     eddystoneUrl *string,
+    by *string,
     apMac *string,
     beam *int,
     rssi *int,
@@ -279,7 +285,7 @@ SearchOrgAssets(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -294,9 +300,13 @@ This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **O
 | `ibeaconUuid` | `*string` | Query, Optional | Filter asset results by iBeacon UUID. Accepts multiple comma-separated values. |
 | `ibeaconMajor` | `*string` | Query, Optional | Filter asset results by iBeacon major value. Accepts multiple comma-separated values. |
 | `ibeaconMinor` | `*string` | Query, Optional | Filter asset results by iBeacon minor value. Accepts multiple comma-separated values. |
+| `altbeaconUuid` | `*string` | Query, Optional | Filter asset results by AltBeacon UUID. Accepts multiple comma-separated values. |
+| `altbeaconMajor` | `*string` | Query, Optional | Filter asset results by AltBeacon major value. Accepts multiple comma-separated values. |
+| `altbeaconMinor` | `*string` | Query, Optional | Filter asset results by AltBeacon minor value. Accepts multiple comma-separated values. |
 | `eddystoneUidNamespace` | `*string` | Query, Optional | Filter asset results by Eddystone UID namespace |
 | `eddystoneUidInstance` | `*string` | Query, Optional | Filter asset results by Eddystone UID instance |
 | `eddystoneUrl` | `*string` | Query, Optional | Filter asset results by Eddystone URL |
+| `by` | `*string` | Query, Optional | Filter asset results by the source that identified the asset (e.g. `assetfilter`) |
 | `apMac` | `*string` | Query, Optional | Filter asset results by reporting AP MAC address. Accepts multiple comma-separated values. |
 | `beam` | `*int` | Query, Optional | Filter asset results by beam value. Accepts multiple comma-separated integer values. |
 | `rssi` | `*int` | Query, Optional | Filter asset results by RSSI value. Accepts multiple comma-separated integer values. |
@@ -330,6 +340,14 @@ ibeaconMajor := "59788,902"
 
 ibeaconMinor := "8385,4432"
 
+altbeaconUuid := "00000000-0000-0000-0000-000000000001,00000000-0000-0000-0000-000000000002"
+
+altbeaconMajor := "59788,902"
+
+altbeaconMinor := "8385,4432"
+
+by := "assetfilter"
+
 apMac := "5c5b53010101,5c5b53020202"
 
 limit := 100
@@ -338,7 +356,7 @@ duration := "10m"
 
 sort := "-site_id"
 
-apiResponse, err := orgsStatsAssets.SearchOrgAssets(ctx, orgId, nil, &mac, nil, &name, nil, &ibeaconUuid, &ibeaconMajor, &ibeaconMinor, nil, nil, nil, &apMac, nil, nil, &limit, nil, nil, &duration, &sort, nil)
+apiResponse, err := orgsStatsAssets.SearchOrgAssets(ctx, orgId, nil, &mac, nil, &name, nil, &ibeaconUuid, &ibeaconMajor, &ibeaconMinor, &altbeaconUuid, &altbeaconMajor, &altbeaconMinor, nil, nil, nil, &by, &apMac, nil, nil, &limit, nil, nil, &duration, &sort, nil)
 if err != nil {
     switch typedErr := err.(type) {
         case *errors.ResponseHttp400:

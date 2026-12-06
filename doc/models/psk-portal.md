@@ -38,6 +38,7 @@ Self-service portal configuration for issuing personal PSKs
 | `Type` | [`*models.PskPortalTypeEnum`](../../doc/models/psk-portal-type-enum.md) | Optional | for personal psk portal. enum: `admin`, `byod` |
 | `UiUrl` | `*string` | Optional | Public URL where users access the PSK portal |
 | `VlanId` | [`*models.VlanIdWithVariable`](../../doc/models/containers/vlan-id-with-variable.md) | Optional | VLAN ID, either numeric or expressed as a template variable string |
+| `VlanName` | `*string` | Optional | Optional. VLAN name returned for clients using PSKs from this portal. `vlan_id` takes precedence when both are set |
 | `AdditionalProperties` | `map[string]interface{}` | Optional | - |
 
 ## Example
@@ -64,6 +65,7 @@ func main() {
         NotifyOnCreateOrEdit:         models.ToPointer(false),
         OrgId:                        models.ToPointer(uuid.MustParse("a97c1b22-a4e9-411e-9bfd-d8695a0f9e61")),
         Ssid:                         "ssid8",
+        VlanName:                     models.ToPointer("employee"),
         AdditionalProperties:         map[string]interface{}{
             "exampleAdditionalProperty": interface{}("[key1, val1][key2, val2]"),
         },

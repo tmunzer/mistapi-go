@@ -29,7 +29,7 @@ GetSiteRunningSpectrumAnalysis(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -125,6 +125,8 @@ the same websocket stream, session is introduced for demux.
   "channel": "/sites/4ac1dcf4-9d8b-7211-65c4-057819f0862b/analyze_spectrum",
   "data": {
       "session": "session_id",
+      "device_id": "00000000-0000-0000-1000-5c5b35000000",
+      "sweep": 1,
 
       "fft_samples": [
           {
@@ -148,6 +150,8 @@ the same websocket stream, session is introduced for demux.
 }     
 ```
 
+`device_id` is the device running the analysis and `sweep` is the sweep number of the analysis the samples belong to
+
 ```go
 InitiateSiteAnalyzeSpectrum(
     ctx context.Context,
@@ -159,7 +163,7 @@ InitiateSiteAnalyzeSpectrum(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 
@@ -246,7 +250,7 @@ ListSiteSpectrumAnalysis(
 
 ## Authentication
 
-This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md)
+This endpoint requires [apiToken](../../doc/auth/custom-header-signature.md) **OR** [csrfToken](../../doc/auth/custom-header-signature-1.md) **OR** [oauth2](../../doc/auth/oauth-2-authorization-code-grant.md)
 
 ## Parameters
 

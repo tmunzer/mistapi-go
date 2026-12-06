@@ -1,7 +1,7 @@
 
 # Ap Usb Type Enum
 
-usb config type. enum: `hanshow`, `imagotag`, `solum`
+usb config type. enum: `hanshow`, `imagotag`, `solum`, `vusion`
 
 ## Enumeration
 
@@ -14,6 +14,7 @@ usb config type. enum: `hanshow`, `imagotag`, `solum`
 | `hanshow` |
 | `imagotag` |
 | `solum` |
+| `vusion` |
 
 ## Example
 
@@ -25,7 +26,7 @@ import (
 )
 
 func main() {
-    apUsbType := models.ApUsbTypeEnum_HANSHOW
+    apUsbType := models.ApUsbTypeEnum_SOLUM
 
 }
 ```

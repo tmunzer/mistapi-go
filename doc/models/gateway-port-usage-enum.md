@@ -1,7 +1,7 @@
 
 # Gateway Port Usage Enum
 
-port usage name. enum: `ha_control`, `ha_data`, `lan`, `wan`
+port usage name. enum: `ha_control`, `ha_data`, `ha_link`, `lan`, `wan`
 
 ## Enumeration
 
@@ -13,6 +13,7 @@ port usage name. enum: `ha_control`, `ha_data`, `lan`, `wan`
 |  --- |
 | `ha_control` |
 | `ha_data` |
+| `ha_link` |
 | `lan` |
 | `wan` |
 
@@ -26,7 +27,7 @@ import (
 )
 
 func main() {
-    gatewayPortUsage := models.GatewayPortUsageEnum_LAN
+    gatewayPortUsage := models.GatewayPortUsageEnum_WAN
 
 }
 ```

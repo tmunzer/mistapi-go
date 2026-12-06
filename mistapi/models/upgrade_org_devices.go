@@ -15,8 +15,8 @@ type UpgradeOrgDevices struct {
 	AllSites *bool `json:"all_sites,omitempty"`
 	// Only if `strategy`==`canary`. Phases for canary deployment. Each phase represents percentage of devices that need to be upgraded in that phase. default is [1, 10, 50, 100]
 	CanaryPhases []int `json:"canary_phases,omitempty"`
-	// enum: `ap`, `gateway`, `switch`
-	DeviceType *DeviceTypeEnum `json:"device_type,omitempty"`
+	// Device family selected for the organization upgrade. `router` is for Junos MX devices. enum: `ap`, `gateway`, `router`, `switch`
+	DeviceType *UpgradeOrgDevicesDeviceTypeEnum `json:"device_type,omitempty"`
 	// enum:
 	// * `big_bang`: download all at once, no orchestration
 	// * `serial`: one at a time'
@@ -231,7 +231,7 @@ func (u *UpgradeOrgDevices) UnmarshalJSON(input []byte) error {
 type tempUpgradeOrgDevices struct {
 	AllSites                *bool                                  `json:"all_sites,omitempty"`
 	CanaryPhases            []int                                  `json:"canary_phases,omitempty"`
-	DeviceType              *DeviceTypeEnum                        `json:"device_type,omitempty"`
+	DeviceType              *UpgradeOrgDevicesDeviceTypeEnum       `json:"device_type,omitempty"`
 	DownloadStrategy        *UpgradeOrgDevicesDownloadStrategyEnum `json:"download_strategy,omitempty"`
 	EnableP2p               *bool                                  `json:"enable_p2p,omitempty"`
 	MaxFailurePercentage    *int                                   `json:"max_failure_percentage,omitempty"`

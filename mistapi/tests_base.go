@@ -2,6 +2,11 @@
 // Copyright \xA9 2024 Juniper Networks, Inc. All rights reserved
 package mistapi
 
+import (
+	"context"
+	"fmt"
+)
+
 var admins Admins
 
 var adminsLogin AdminsLogin
@@ -23,6 +28,8 @@ var msPsAdmins MSPsAdmins
 var orgsSecIntelProfiles OrgsSecIntelProfiles
 
 var sitesSecIntelProfiles SitesSecIntelProfiles
+
+var sitesSecurityZones SitesSecurityZones
 
 var msPsInventory MSPsInventory
 
@@ -166,11 +173,15 @@ var orgsStatsTunnels OrgsStatsTunnels
 
 var orgsStatsVpnPeers OrgsStatsVPNPeers
 
+var orgsStatsVtepPeers OrgsStatsVTEPPeers
+
 var orgsNacRules OrgsNACRules
 
 var orgsNetworkTemplates OrgsNetworkTemplates
 
 var orgsNetworks OrgsNetworks
+
+var orgsOAuth2 OrgsOAuth2
 
 var orgsPremiumAnalytics OrgsPremiumAnalytics
 
@@ -227,6 +238,8 @@ var orgsWxRules OrgsWxRules
 var orgsWxTags OrgsWxTags
 
 var orgsWxTunnels OrgsWxTunnels
+
+var orgsZonePolicies OrgsZonePolicies
 
 var sitesSpectrumAnalysis SitesSpectrumAnalysis
 
@@ -354,6 +367,8 @@ var sitesWxTunnels SitesWxTunnels
 
 var sitesZones SitesZones
 
+var sitesZonePolicies SitesZonePolicies
+
 var sitesStats SitesStats
 
 var sitesStatsApps SitesStatsApps
@@ -377,6 +392,8 @@ var sitesStatsMxEdges SitesStatsMxEdges
 var sitesStatsOspf SitesStatsOspf
 
 var sitesStatsPorts SitesStatsPorts
+
+var sitesStatsVtepPeers SitesStatsVTEPPeers
 
 var sitesStatsWxRules SitesStatsWxRules
 
@@ -433,6 +450,20 @@ func init() {
 
 	client := NewClient(config)
 
+	ctx := context.Background()
+
+	oauth2Token, err := client.Oauth2Manager().FetchToken(ctx, "authorizationCode")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	client = client.CloneWithConfiguration(
+		WithOauth2Credentials(
+			config.Oauth2Credentials().
+				WithOAuthToken(oauth2Token),
+		),
+	)
 	admins = *client.Admins()
 	adminsLogin = *client.AdminsLogin()
 	adminsLogout = *client.AdminsLogout()
@@ -444,6 +475,7 @@ func init() {
 	msPsAdmins = *client.MSPsAdmins()
 	orgsSecIntelProfiles = *client.OrgsSecIntelProfiles()
 	sitesSecIntelProfiles = *client.SitesSecIntelProfiles()
+	sitesSecurityZones = *client.SitesSecurityZones()
 	msPsInventory = *client.MSPsInventory()
 	msPsLogo = *client.MSPsLogo()
 	msPsLogs = *client.MSPsLogs()
@@ -515,9 +547,11 @@ func init() {
 	orgsStatsSites = *client.OrgsStatsSites()
 	orgsStatsTunnels = *client.OrgsStatsTunnels()
 	orgsStatsVpnPeers = *client.OrgsStatsVPNPeers()
+	orgsStatsVtepPeers = *client.OrgsStatsVTEPPeers()
 	orgsNacRules = *client.OrgsNACRules()
 	orgsNetworkTemplates = *client.OrgsNetworkTemplates()
 	orgsNetworks = *client.OrgsNetworks()
+	orgsOAuth2 = *client.OrgsOAuth2()
 	orgsPremiumAnalytics = *client.OrgsPremiumAnalytics()
 	orgsPsks = *client.OrgsPsks()
 	orgsPskPortals = *client.OrgsPskPortals()
@@ -546,6 +580,7 @@ func init() {
 	orgsWxRules = *client.OrgsWxRules()
 	orgsWxTags = *client.OrgsWxTags()
 	orgsWxTunnels = *client.OrgsWxTunnels()
+	orgsZonePolicies = *client.OrgsZonePolicies()
 	sitesSpectrumAnalysis = *client.SitesSpectrumAnalysis()
 	sites = *client.Sites()
 	sitesAlarms = *client.SitesAlarms()
@@ -609,6 +644,7 @@ func init() {
 	sitesWxTags = *client.SitesWxTags()
 	sitesWxTunnels = *client.SitesWxTunnels()
 	sitesZones = *client.SitesZones()
+	sitesZonePolicies = *client.SitesZonePolicies()
 	sitesStats = *client.SitesStats()
 	sitesStatsApps = *client.SitesStatsApps()
 	sitesStatsAssets = *client.SitesStatsAssets()
@@ -621,6 +657,7 @@ func init() {
 	sitesStatsMxEdges = *client.SitesStatsMxEdges()
 	sitesStatsOspf = *client.SitesStatsOspf()
 	sitesStatsPorts = *client.SitesStatsPorts()
+	sitesStatsVtepPeers = *client.SitesStatsVTEPPeers()
 	sitesStatsWxRules = *client.SitesStatsWxRules()
 	sitesStatsZones = *client.SitesStatsZones()
 	sitesStatsDiscoveredSwitches = *client.SitesStatsDiscoveredSwitches()

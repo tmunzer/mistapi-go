@@ -37,6 +37,7 @@ func (c *ConstantsDefinitions) ListApChannels(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -72,6 +73,7 @@ func (c *ConstantsDefinitions) ListApLEslVersions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -104,6 +106,7 @@ func (c *ConstantsDefinitions) ListApLedDefinition(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -136,6 +139,7 @@ func (c *ConstantsDefinitions) ListAppCategoryDefinitions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -168,6 +172,7 @@ func (c *ConstantsDefinitions) ListAppSubCategoryDefinitions(ctx context.Context
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -187,11 +192,13 @@ func (c *ConstantsDefinitions) ListAppSubCategoryDefinitions(ctx context.Context
 	return models.NewApiResponse(result, resp), err
 }
 
-// ListApplications takes context as parameters and
+// ListApplications takes context, deviceType as parameters and
 // returns an models.ApiResponse with []models.ConstApplicationDefinition data and
 // an error if there was an issue with the request or response.
-// Return applications recognized by Juniper Mist devices for traffic classification and application analytics.
-func (c *ConstantsDefinitions) ListApplications(ctx context.Context) (
+// Return applications recognized by Juniper Mist devices for traffic classification and application analytics. When `device_type` is omitted, the full recognized list is returned.
+func (c *ConstantsDefinitions) ListApplications(
+	ctx context.Context,
+	deviceType *models.ConstApplicationsDeviceTypeEnum) (
 	models.ApiResponse[[]models.ConstApplicationDefinition],
 	error) {
 	req := c.prepareRequest(ctx, "GET", "/api/v1/const/applications")
@@ -200,6 +207,7 @@ func (c *ConstantsDefinitions) ListApplications(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -209,6 +217,9 @@ func (c *ConstantsDefinitions) ListApplications(ctx context.Context) (
 		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
 		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
 	})
+	if deviceType != nil {
+		req.QueryParam("device_type", *deviceType)
+	}
 	var result []models.ConstApplicationDefinition
 	decoder, resp, err := req.CallAsJson()
 	if err != nil {
@@ -234,6 +245,7 @@ func (c *ConstantsDefinitions) ListCountryCodes(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -269,6 +281,7 @@ func (c *ConstantsDefinitions) ListFingerprintTypes(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -301,6 +314,7 @@ func (c *ConstantsDefinitions) ListGatewayApplications(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -333,6 +347,7 @@ func (c *ConstantsDefinitions) ListInsightMetrics(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -365,6 +380,7 @@ func (c *ConstantsDefinitions) ListSiteLanguages(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -397,6 +413,7 @@ func (c *ConstantsDefinitions) ListLicenseTypes(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -429,6 +446,7 @@ func (c *ConstantsDefinitions) ListMarvisClientEventsDefinitions(ctx context.Con
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -461,6 +479,7 @@ func (c *ConstantsDefinitions) ListMarvisClientVersions(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -495,6 +514,7 @@ func (c *ConstantsDefinitions) ListStates(
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -528,6 +548,7 @@ func (c *ConstantsDefinitions) ListTrafficTypes(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
@@ -560,6 +581,7 @@ func (c *ConstantsDefinitions) ListWebhookTopics(ctx context.Context) (
 		NewOrAuth(
 			NewAuth("apiToken"),
 			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
 		),
 	)
 	req.AppendErrors(map[string]https.ErrorBuilder[error]{
