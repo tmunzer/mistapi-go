@@ -20,6 +20,7 @@ Switch RADIUS authentication and accounting configuration
 | `AuthServersTimeout` | `*int` | Optional | RADIUS auth session timeout<br><br>**Default**: `5` |
 | `CoaEnabled` | `*bool` | Optional | Whether RADIUS Change of Authorization (CoA) is enabled<br><br>**Default**: `false` |
 | `CoaPort` | [`*models.RadiusCoaPort`](../../doc/models/containers/radius-coa-port.md) | Optional | RADIUS CoA Port, value from 1 to 65535, default is 3799 |
+| `Enabled` | `*bool` | Optional | Whether port-access RADIUS is enabled |
 | `FastDot1xTimers` | `*bool` | Optional | Whether fast 802.1X timers are enabled for RADIUS authentication<br><br>**Default**: `false` |
 | `Network` | `*string` | Optional | Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip |
 | `NoResolveRadiusHostname` | `*bool` | Optional | By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname<br><br>**Default**: `false` |

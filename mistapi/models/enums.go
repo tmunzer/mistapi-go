@@ -1925,7 +1925,7 @@ const (
 
 // MxclusterTuntermHostsSelectionEnum is a string enum.
 // Ordering of tunterm_hosts for Mist Edge within the same mxcluster. enum:
-// * `shuffle`: the ordering of tunterm_hosts is randomized by the device”s MAC
+// * `shuffle`: the ordering of tunterm_hosts is randomized by the device''s MAC
 // * `shuffle-by-site`: shuffle by site_id+tunnel_id (so when client connects to a specific Tunnel, it will go to the same (order of) mxedge, and we load-balancing between tunnels)
 // * `ordered`: order decided by tunterm_hosts_order
 type MxclusterTuntermHostsSelectionEnum string
@@ -3709,7 +3709,7 @@ const (
 )
 
 // SystemDefinedPortUsagesEnum is a string enum.
-// system-default port usages. enum: `ap`, `iot`, `uplink“
+// system-default port usages. enum: `ap`, `iot`, `uplink``
 type SystemDefinedPortUsagesEnum string
 
 const (
@@ -4489,6 +4489,18 @@ const (
 	SwitchPortUsageDynamicRuleSrcEnum_RADIUSUSERNAME        SwitchPortUsageDynamicRuleSrcEnum = "radius_username"
 )
 
+// SwitchPortUsageFamilyEnum is a string enum.
+// Switch platform(s) this port usage is applied to. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`
+type SwitchPortUsageFamilyEnum string
+
+const (
+	SwitchPortUsageFamilyEnum_AOS            SwitchPortUsageFamilyEnum = "aos"
+	SwitchPortUsageFamilyEnum_AOSCX          SwitchPortUsageFamilyEnum = "aoscx"
+	SwitchPortUsageFamilyEnum_ALL            SwitchPortUsageFamilyEnum = "all"
+	SwitchPortUsageFamilyEnum_JUNOS          SwitchPortUsageFamilyEnum = "junos"
+	SwitchPortUsageFamilyEnum_ENUMJUNOSAOSCX SwitchPortUsageFamilyEnum = "junos+aoscx"
+)
+
 // SwitchPortUsageMacAuthProtocolEnum is a string enum.
 // Only if `mode`!=`dynamic` and `enable_mac_auth` ==`true`. When Mist NAC is enabled, this is forced to `pap`, unless the Org `mist_nac.enable_eap_md5_for_mab` setting is enabled: in that case `eap-md5` is kept and the port still performs MAB (mac-radius) but sends the request as EAP-MD5. enum: `eap-md5`, `eap-peap`, `pap`
 type SwitchPortUsageMacAuthProtocolEnum string
@@ -4965,7 +4977,7 @@ const (
 // * `full`: Upload 1 file with output of `request support information`, 1 file that concatenates all `/var/log/outbound-ssh.log*` files, all core dump files, the 5 most recent `/var/log/messages*` files, and Mist agent logs
 // * `messages`: Upload 1 to 10 `/var/log/messages*` files
 // * `outbound-ssh`: Upload 1 file that concatenates all `/var/log/outbound-ssh.log*` files
-// * `process`: Upload 1 file with output of show `system processes extensive“
+// * `process`: Upload 1 file with output of show `system processes extensive``
 // * `var-logs`: Upload all non-empty files in the `/var/log/` directory
 type UtilsSendSupportLogsInfoEnum string
 
