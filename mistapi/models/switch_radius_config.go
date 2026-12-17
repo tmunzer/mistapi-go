@@ -28,6 +28,8 @@ type SwitchRadiusConfig struct {
 	CoaEnabled *bool `json:"coa_enabled,omitempty"`
 	// RADIUS CoA Port, value from 1 to 65535, default is 3799
 	CoaPort *RadiusCoaPort `json:"coa_port,omitempty"`
+	// Whether port-access RADIUS is enabled
+	Enabled *bool `json:"enabled,omitempty"`
 	// Whether fast 802.1X timers are enabled for RADIUS authentication
 	FastDot1xTimers *bool `json:"fast_dot1x_timers,omitempty"`
 	// Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
@@ -43,8 +45,8 @@ type SwitchRadiusConfig struct {
 // providing a human-readable string representation useful for logging, debugging or displaying information.
 func (s SwitchRadiusConfig) String() string {
 	return fmt.Sprintf(
-		"SwitchRadiusConfig[AcctImmediateUpdate=%v, AcctInterimInterval=%v, AcctServers=%v, AuthServerSelection=%v, AuthServers=%v, AuthServersRetries=%v, AuthServersTimeout=%v, CoaEnabled=%v, CoaPort=%v, FastDot1xTimers=%v, Network=%v, NoResolveRadiusHostname=%v, SourceIp=%v, AdditionalProperties=%v]",
-		s.AcctImmediateUpdate, s.AcctInterimInterval, s.AcctServers, s.AuthServerSelection, s.AuthServers, s.AuthServersRetries, s.AuthServersTimeout, s.CoaEnabled, s.CoaPort, s.FastDot1xTimers, s.Network, s.NoResolveRadiusHostname, s.SourceIp, s.AdditionalProperties)
+		"SwitchRadiusConfig[AcctImmediateUpdate=%v, AcctInterimInterval=%v, AcctServers=%v, AuthServerSelection=%v, AuthServers=%v, AuthServersRetries=%v, AuthServersTimeout=%v, CoaEnabled=%v, CoaPort=%v, Enabled=%v, FastDot1xTimers=%v, Network=%v, NoResolveRadiusHostname=%v, SourceIp=%v, AdditionalProperties=%v]",
+		s.AcctImmediateUpdate, s.AcctInterimInterval, s.AcctServers, s.AuthServerSelection, s.AuthServers, s.AuthServersRetries, s.AuthServersTimeout, s.CoaEnabled, s.CoaPort, s.Enabled, s.FastDot1xTimers, s.Network, s.NoResolveRadiusHostname, s.SourceIp, s.AdditionalProperties)
 }
 
 // MarshalJSON implements the json.Marshaler interface for SwitchRadiusConfig.
@@ -53,7 +55,7 @@ func (s SwitchRadiusConfig) MarshalJSON() (
 	[]byte,
 	error) {
 	if err := DetectConflictingProperties(s.AdditionalProperties,
-		"acct_immediate_update", "acct_interim_interval", "acct_servers", "auth_server_selection", "auth_servers", "auth_servers_retries", "auth_servers_timeout", "coa_enabled", "coa_port", "fast_dot1x_timers", "network", "no_resolve_radius_hostname", "source_ip"); err != nil {
+		"acct_immediate_update", "acct_interim_interval", "acct_servers", "auth_server_selection", "auth_servers", "auth_servers_retries", "auth_servers_timeout", "coa_enabled", "coa_port", "enabled", "fast_dot1x_timers", "network", "no_resolve_radius_hostname", "source_ip"); err != nil {
 		return []byte{}, err
 	}
 	return json.Marshal(s.toMap())
@@ -90,6 +92,9 @@ func (s SwitchRadiusConfig) toMap() map[string]any {
 	if s.CoaPort != nil {
 		structMap["coa_port"] = s.CoaPort.toMap()
 	}
+	if s.Enabled != nil {
+		structMap["enabled"] = s.Enabled
+	}
 	if s.FastDot1xTimers != nil {
 		structMap["fast_dot1x_timers"] = s.FastDot1xTimers
 	}
@@ -113,7 +118,7 @@ func (s *SwitchRadiusConfig) UnmarshalJSON(input []byte) error {
 	if err != nil {
 		return err
 	}
-	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "acct_immediate_update", "acct_interim_interval", "acct_servers", "auth_server_selection", "auth_servers", "auth_servers_retries", "auth_servers_timeout", "coa_enabled", "coa_port", "fast_dot1x_timers", "network", "no_resolve_radius_hostname", "source_ip")
+	additionalProperties, err := ExtractAdditionalProperties[interface{}](input, "acct_immediate_update", "acct_interim_interval", "acct_servers", "auth_server_selection", "auth_servers", "auth_servers_retries", "auth_servers_timeout", "coa_enabled", "coa_port", "enabled", "fast_dot1x_timers", "network", "no_resolve_radius_hostname", "source_ip")
 	if err != nil {
 		return err
 	}
@@ -128,6 +133,7 @@ func (s *SwitchRadiusConfig) UnmarshalJSON(input []byte) error {
 	s.AuthServersTimeout = temp.AuthServersTimeout
 	s.CoaEnabled = temp.CoaEnabled
 	s.CoaPort = temp.CoaPort
+	s.Enabled = temp.Enabled
 	s.FastDot1xTimers = temp.FastDot1xTimers
 	s.Network = temp.Network
 	s.NoResolveRadiusHostname = temp.NoResolveRadiusHostname
@@ -146,6 +152,7 @@ type tempSwitchRadiusConfig struct {
 	AuthServersTimeout      *int                                       `json:"auth_servers_timeout,omitempty"`
 	CoaEnabled              *bool                                      `json:"coa_enabled,omitempty"`
 	CoaPort                 *RadiusCoaPort                             `json:"coa_port,omitempty"`
+	Enabled                 *bool                                      `json:"enabled,omitempty"`
 	FastDot1xTimers         *bool                                      `json:"fast_dot1x_timers,omitempty"`
 	Network                 *string                                    `json:"network,omitempty"`
 	NoResolveRadiusHostname *bool                                      `json:"no_resolve_radius_hostname,omitempty"`

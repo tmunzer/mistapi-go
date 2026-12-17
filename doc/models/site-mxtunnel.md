@@ -12,7 +12,7 @@ Site Mist Tunnel configuration for tunneling AP user VLANs to Mist Edge tunnel p
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `AdditionalMxtunnels` | [`map[string]models.SiteMxtunnelAdditionalMxtunnel`](../../doc/models/site-mxtunnel-additional-mxtunnel.md) | Optional | Additional named Mist Tunnel definitions keyed by tunnel name |
-| `ApSubnets` | `[]string` | Optional | List of subnets where we allow AP to establish Mist Tunnels from |
+| `ApSubnets` | [`*models.SiteMxtunnelApSubnets`](../../doc/models/containers/site-mxtunnel-ap-subnets.md) | Optional | List of subnets where we allow AP to establish Mist Tunnels from. Also accepts an empty string when the Mist UI leaves the field unset (it writes "" instead of null). |
 | `AutoPreemption` | [`*models.AutoPreemption`](../../doc/models/auto-preemption.md) | Optional | Schedule to preempt AP tunnels that are not connected to their preferred peer |
 | `Clusters` | [`[]models.SiteMxtunnelCluster`](../../doc/models/site-mxtunnel-cluster.md) | Optional | Tunnel peer cluster definitions APs use for the site Mist Tunnel |
 | `CreatedTime` | `*float64` | Optional, Read-only | When the object has been created, in epoch |
@@ -113,11 +113,10 @@ func main() {
                 },
             },
         },
-        ApSubnets:            []string{
-            "ap_subnets2",
-            "ap_subnets3",
-            "ap_subnets4",
-        },
+        ApSubnets:            models.ToPointer(models.SiteMxtunnelApSubnetsContainer.FromArrayOfString([]string{
+            "String8",
+            "String9",
+        })),
         AutoPreemption:       models.ToPointer(models.AutoPreemption{
             DayOfWeek:            models.ToPointer(models.DayOfWeekEnum_MON),
             Enabled:              models.ToPointer(false),

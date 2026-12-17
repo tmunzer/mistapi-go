@@ -13,8 +13,8 @@ import (
 type SiteMxtunnel struct {
 	// Additional named Mist Tunnel definitions keyed by tunnel name
 	AdditionalMxtunnels map[string]SiteMxtunnelAdditionalMxtunnel `json:"additional_mxtunnels,omitempty"`
-	// List of subnets where we allow AP to establish Mist Tunnels from
-	ApSubnets []string `json:"ap_subnets,omitempty"`
+	// List of subnets where we allow AP to establish Mist Tunnels from. Also accepts an empty string when the Mist UI leaves the field unset (it writes "" instead of null).
+	ApSubnets *SiteMxtunnelApSubnets `json:"ap_subnets,omitempty"`
 	// Schedule to preempt AP tunnels that are not connected to their preferred peer
 	AutoPreemption *AutoPreemption `json:"auto_preemption,omitempty"`
 	// Tunnel peer cluster definitions APs use for the site Mist Tunnel
@@ -78,7 +78,7 @@ func (s SiteMxtunnel) toMap() map[string]any {
 		structMap["additional_mxtunnels"] = s.AdditionalMxtunnels
 	}
 	if s.ApSubnets != nil {
-		structMap["ap_subnets"] = s.ApSubnets
+		structMap["ap_subnets"] = s.ApSubnets.toMap()
 	}
 	if s.AutoPreemption != nil {
 		structMap["auto_preemption"] = s.AutoPreemption.toMap()
@@ -169,7 +169,7 @@ func (s *SiteMxtunnel) UnmarshalJSON(input []byte) error {
 // tempSiteMxtunnel is a temporary struct used for validating the fields of SiteMxtunnel.
 type tempSiteMxtunnel struct {
 	AdditionalMxtunnels map[string]SiteMxtunnelAdditionalMxtunnel `json:"additional_mxtunnels,omitempty"`
-	ApSubnets           []string                                  `json:"ap_subnets,omitempty"`
+	ApSubnets           *SiteMxtunnelApSubnets                    `json:"ap_subnets,omitempty"`
 	AutoPreemption      *AutoPreemption                           `json:"auto_preemption,omitempty"`
 	Clusters            []SiteMxtunnelCluster                     `json:"clusters,omitempty"`
 	CreatedTime         *float64                                  `json:"created_time,omitempty"`

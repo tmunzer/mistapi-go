@@ -25,6 +25,7 @@ Junos switch port usage template and authentication settings
 | `DynamicVlanNetworks` | `[]string` | Optional | Only if `mode`!=`dynamic` and `port_auth`==`dot1x`, if dynamic vlan is used, specify the possible networks/vlans RADIUS can return |
 | `EnableMacAuth` | `*bool` | Optional | Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Whether to enable MAC Auth<br><br>**Default**: `false` |
 | `EnableQos` | `*bool` | Optional | Only if `mode`!=`dynamic`<br><br>**Default**: `false` |
+| `Family` | [`models.Optional[models.SwitchPortUsageFamilyEnum]`](../../doc/models/switch-port-usage-family-enum.md) | Optional | Switch platform(s) this port usage is applied to. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx` |
 | `GuestNetwork` | `models.Optional[string]` | Optional | Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed) |
 | `InterIsolationNetworkLink` | `*bool` | Optional | Only if `mode`!=`dynamic`. `inter_isolation_network_link` is used together with `isolation` under networks, signaling that this port connects to isolated networks<br><br>**Default**: `false` |
 | `InterSwitchLink` | `*bool` | Optional | Only if `mode`!=`dynamic`. `inter_switch_link` is used together with `isolation` under networks. NOTE: `inter_switch_link` works only between Juniper devices. This has to be applied to both ports connected together<br><br>**Default**: `false` |
@@ -41,6 +42,7 @@ Junos switch port usage template and authentication settings
 | `PersistMac` | `*bool` | Optional | Only if `mode`==`access` and `port_auth`!=`dot1x`. Whether the port should retain dynamically learned MAC addresses<br><br>**Default**: `false` |
 | `PoeDisabled` | `*bool` | Optional | Only if `mode`!=`dynamic`. Whether PoE capabilities are disabled for a port<br><br>**Default**: `false` |
 | `PoeKeepStateWhenReboot` | `*bool` | Optional | Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots<br><br>**Default**: `false` |
+| `PoeLegacyPd` | `*bool` | Optional | Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poe_disabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support |
 | `PoePriority` | [`*models.PoePriorityEnum`](../../doc/models/poe-priority-enum.md) | Optional | PoE priority. enum: `low`, `high` |
 | `PortAuth` | [`models.Optional[models.SwitchPortUsageDot1xEnum]`](../../doc/models/switch-port-usage-dot-1-x-enum.md) | Optional | Only if `mode`!=`dynamic`. If dot1x is desired, set to dot1x. enum: `dot1x` |
 | `PortNetwork` | `*string` | Optional | Only if `mode`!=`dynamic`. Native network/vlan for untagged traffic |

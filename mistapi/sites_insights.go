@@ -148,6 +148,67 @@ func (s *SitesInsights) GetSiteInsightMetricsForAP(
 	return models.NewApiResponse(result, resp), err
 }
 
+// GetSiteInsightCallMetrics takes context, siteId, app, wired, start, end, duration, interval as parameters and
+// returns an models.ApiResponse with models.ResponseSiteCallMetrics data and
+// an error if there was an issue with the request or response.
+// Get Site Call Metrics
+// Time series of the number of calls and the number of distinct clients in calls. The metric definition lists `5m` (max age 24 hours) and `1h` (max age 14 days) intervals.
+func (s *SitesInsights) GetSiteInsightCallMetrics(
+	ctx context.Context,
+	siteId uuid.UUID,
+	app *string,
+	wired *bool,
+	start *string,
+	end *string,
+	duration *string,
+	interval *string) (
+	models.ApiResponse[models.ResponseSiteCallMetrics],
+	error) {
+	req := s.prepareRequest(ctx, "GET", "/api/v1/sites/%v/insights/call-metrics")
+	req.AppendTemplateParams(siteId)
+	req.Authenticate(
+		NewOrAuth(
+			NewAuth("apiToken"),
+			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
+		),
+	)
+	req.AppendErrors(map[string]https.ErrorBuilder[error]{
+		"400": {Message: "Bad Syntax", Unmarshaller: errors.NewResponseHttp400},
+		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
+		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
+		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
+		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
+	})
+	if app != nil {
+		req.QueryParam("app", *app)
+	}
+	if wired != nil {
+		req.QueryParam("wired", *wired)
+	}
+	if start != nil {
+		req.QueryParam("start", *start)
+	}
+	if end != nil {
+		req.QueryParam("end", *end)
+	}
+	if duration != nil {
+		req.QueryParam("duration", *duration)
+	}
+	if interval != nil {
+		req.QueryParam("interval", *interval)
+	}
+
+	var result models.ResponseSiteCallMetrics
+	decoder, resp, err := req.CallAsJson()
+	if err != nil {
+		return models.NewApiResponse(result, resp), err
+	}
+
+	result, err = utilities.DecodeResults[models.ResponseSiteCallMetrics](decoder)
+	return models.NewApiResponse(result, resp), err
+}
+
 // GetSiteInsightMetricsForClient takes context, siteId, clientMac, metrics, start, end, duration, interval, limit, page as parameters and
 // returns an models.ApiResponse with models.InsightMetrics data and
 // an error if there was an issue with the request or response.
@@ -409,6 +470,77 @@ func (s *SitesInsights) GetSiteInsightMetricsForMxEdge(
 	}
 
 	result, err = utilities.DecodeResults[models.ResponseDeviceMetrics](decoder)
+	return models.NewApiResponse(result, resp), err
+}
+
+// GetSiteInsightMetricsForSite takes context, siteId, metrics, wired, deviceType, start, end, duration, interval, limit, page as parameters and
+// returns an models.ApiResponse with models.ResponseSiteInsightStats data and
+// an error if there was an issue with the request or response.
+// Get Site Insight Metrics
+// The site ID is repeated in the path, as for the other `/insights/{scope}/{scope_id}/stats` endpoints.
+func (s *SitesInsights) GetSiteInsightMetricsForSite(
+	ctx context.Context,
+	siteId uuid.UUID,
+	metrics string,
+	wired *bool,
+	deviceType *string,
+	start *string,
+	end *string,
+	duration *string,
+	interval *string,
+	limit *int,
+	page *int) (
+	models.ApiResponse[models.ResponseSiteInsightStats],
+	error) {
+	req := s.prepareRequest(ctx, "GET", "/api/v1/sites/%v/insights/site/%v/stats")
+	req.AppendTemplateParams(siteId, siteId)
+	req.Authenticate(
+		NewOrAuth(
+			NewAuth("apiToken"),
+			NewAuth("csrfToken"),
+			NewAuth("oauth2"),
+		),
+	)
+	req.AppendErrors(map[string]https.ErrorBuilder[error]{
+		"400": {Message: "Bad Syntax", Unmarshaller: errors.NewResponseHttp400},
+		"401": {Message: "Unauthorized", Unmarshaller: errors.NewResponseHttp401},
+		"403": {Message: "Permission Denied", Unmarshaller: errors.NewResponseHttp403},
+		"404": {Message: "Not found. The API endpoint doesn’t exist or resource doesn’ t exist", Unmarshaller: errors.NewResponseHttp404},
+		"429": {Message: "Too Many Request. The API Token used for the request reached the 5000 API Calls per hour threshold", Unmarshaller: errors.NewResponseHttp429},
+	})
+	req.QueryParam("metrics", metrics)
+	if wired != nil {
+		req.QueryParam("wired", *wired)
+	}
+	if deviceType != nil {
+		req.QueryParam("device_type", *deviceType)
+	}
+	if start != nil {
+		req.QueryParam("start", *start)
+	}
+	if end != nil {
+		req.QueryParam("end", *end)
+	}
+	if duration != nil {
+		req.QueryParam("duration", *duration)
+	}
+	if interval != nil {
+		req.QueryParam("interval", *interval)
+	}
+	if limit != nil {
+		req.QueryParam("limit", *limit)
+	}
+	if page != nil {
+		req.QueryParam("page", *page)
+	}
+
+	var result models.ResponseSiteInsightStats
+	decoder, resp, err := req.CallAsJson()
+	if err != nil {
+		return models.NewApiResponse(result, resp), err
+	}
+
+	result, err = utilities.DecodeResults[models.ResponseSiteInsightStats](decoder)
 	return models.NewApiResponse(result, resp), err
 }
 
